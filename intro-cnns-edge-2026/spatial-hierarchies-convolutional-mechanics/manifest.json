@@ -1,0 +1,405 @@
+{
+  "id": "spatial-hierarchies-convolutional-mechanics",
+  "title": "Spatial Hierarchies and the Mechanics of the Convolutional Layer",
+  "week": 1,
+  "learning_objectives": [
+    "Explain the mathematical operation of 2D convolution and its role in spatial feature extraction",
+    "Calculate output dimensions and parameter counts for layers given specific kernels, strides, and padding",
+    "Distinguish between translational invariance and translational equivariance in vision systems",
+    "Analyse the computational advantages of weight sharing compared to fully connected layers"
+  ],
+  "segments": [
+    {
+      "id": "bio-foundations",
+      "title": "Biological Foundations and Local Connectivity",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "To understand why modern vision systems work the way they do, we have to look back to nineteen sixty two. David Hubel and Torsten Wiesel performed groundbreaking experiments on the primary visual cortex of cats. They discovered that neurons in the visual system do not just look at the whole world at once. Instead, individual neurons are only sensitive to very specific, small sub regions of the visual field. They called these regions receptive fields. Some neurons, which they termed simple cells, were especially picky, firing only when they saw an edge or a line at a specific orientation. This biological discovery is the direct ancestor of the convolutional layer. In a standard fully connected neural network, every neuron in one layer talks to every single pixel in the input image. If you have a high resolution image, that is millions of connections for just one neuron. But in a convolutional neural network, we adopt the biological strategy of local connectivity. Each output neuron only looks at a small patch of the input, like a three by three or five by five pixel square. This allows the network to focus on extracting local features like edges, blobs, and orientations in the early layers, mirroring how the mammalian brain begins the process of sight. By stacking these layers, we allow the network to slowly build a complex understanding of the image, moving from simple lines to textures, then to parts of objects, and finally to the objects themselves.",
+          "audio_path": "audio/seg00_blk00.mp3",
+          "transcript": "To understand why modern vision systems work the way they do, we have to look back to nineteen sixty two. David Hubel and Torsten Wiesel performed groundbreaking experiments on the primary visual cortex of cats. They discovered that neurons in the visual system do not just look at the whole world at once. Instead, individual neurons are only sensitive to very specific, small sub regions of the visual field. They called these regions receptive fields. Some neurons, which they termed simple cells, were especially picky, firing only when they saw an edge or a line at a specific orientation. This biological discovery is the direct ancestor of the convolutional layer. In a standard fully connected neural network, every neuron in one layer talks to every single pixel in the input image. If you have a high resolution image, that is millions of connections for just one neuron. But in a convolutional neural network, we adopt the biological strategy of local connectivity. Each output neuron only looks at a small patch of the input, like a three by three or five by five pixel square. This allows the network to focus on extracting local features like edges, blobs, and orientations in the early layers, mirroring how the mammalian brain begins the process of sight. By stacking these layers, we allow the network to slowly build a complex understanding of the image, moving from simple lines to textures, then to parts of objects, and finally to the objects themselves."
+        },
+        {
+          "type": "text",
+          "content": "## From Biology to Architecture\n\nThe research by **Hubel & Wiesel (1962)** provided the blueprint for the **Neocognitron** (Fukushima, 1980), which eventually evolved into the modern Convolutional Neural Network (CNN). The key takeaway is the transition from global to local processing.\n\n### Key Concepts:\n- **Receptive Field**: The specific region of the input space that a particular feature (neuron) is looking at.\n- **Local Connectivity**: Unlike Fully Connected (FC) layers, where each output is a function of all inputs, a convolutional output is a function of only a small, local neighborhood.\n- **Hierarchical Feature Extraction**:\n    1. **Low-level**: Edges, corners, color gradients.\n    2. **Mid-level**: Textures, patterns, object parts (e.g., a wheel or an eye).\n    3. **High-level**: Full objects, scenes, and semantic categories."
+        }
+      ]
+    },
+    {
+      "id": "mechanics-convolution",
+      "title": "The Mechanics of 2D Convolution",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "### The Sliding Window Operation\n\nIn deep learning, the term \"convolution\" is used, but the operation performed is technically **cross-correlation**. A **kernel** (or filter)—a small matrix of learnable weights—slides across the input image. \n\nAt every possible position $(i, j)$, the network performs a **Multiply-Accumulate (MAC)** operation:\n1.  Take the kernel and place it over a patch of the input (the local receptive field).\n2.  Perform element-wise multiplication between the kernel weights and the input pixel values.\n3.  Sum all these products together and add a **bias** term.\n4.  The result is a single scalar value stored in the **output feature map**.\n\n$$\\text{Output}(i, j) = \\sum_{m} \\sum_{n} \\text{Input}(i+m, j+n) \\times \\text{Kernel}(m, n) + \\text{bias}$$\n\n**Note on Terminology**: Mathematical convolution involves flipping the kernel $180^\\circ$ before the sliding window. Since the weights are learned through backpropagation, the network simply learns the \"flipped\" weights anyway, making the mathematical distinction functionally irrelevant in deep learning libraries like PyTorch or TensorFlow."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNGQUZBRkEiIC8+CiAgCiAgPCEtLSBQcm9qZWN0aW9uIExpbmVzIChCb3R0b20gTGF5ZXIpIC0tPgogIDxwYXRoIGQ9Ik0gMTQwIDE4MCBMIDM1NSAxMzUgTSAyNjAgMTgwIEwgNDQ1IDEzNSBNIDI2MCAzMDAgTCA0NDUgMjI1IE0gMTQwIDMwMCBMIDM1NSAyMjUiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI0LDIiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNiIgLz4KICA8cGF0aCBkPSJNIDM1NSAxMzUgTCA2NjAgMjgwIE0gNDQ1IDEzNSBMIDcwMCAyODAgTSA0NDUgMjI1IEwgNzAwIDMyMCBNIDM1NSAyMjUgTCA2NjAgMzIwIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCwyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjYiIC8+CgogIDwhLS0gSW5wdXQgSW1hZ2UgR3JpZCAtLT4KICA8cmVjdCB4PSI2MCIgeT0iMTAwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjI4MCIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBWZXJ0aWNhbCBMaW5lcyAtLT4KICA8cGF0aCBkPSJNIDEwMCAxMDAgViAzODAgTSAxNDAgMTAwIFYgMzgwIE0gMTgwIDEwMCBWIDM4MCBNIDIyMCAxMDAgViAzODAgTSAyNjAgMTAwIFYgMzgwIE0gMzAwIDEwMCBWIDM4MCIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBIb3Jpem9udGFsIExpbmVzIC0tPgogIDxwYXRoIGQ9Ik0gNjAgMTQwIEggMzQwIE0gNjAgMTgwIEggMzQwIE0gNjAgMjIwIEggMzQwIE0gNjAgMjYwIEggMzQwIE0gNjAgMzAwIEggMzQwIE0gNjAgMzQwIEggMzQwIiBzdHJva2U9IiNDQkQ1RTEiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAKICA8IS0tIExvY2FsIFJlY2VwdGl2ZSBGaWVsZCBIaWdobGlnaHQgLS0+CiAgPHJlY3QgeD0iMTQwIiB5PSIxODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjRkVGM0M3IiBmaWxsLW9wYWNpdHk9IjAuNiIgc3Ryb2tlPSIjRjU5RTBCIiBzdHJva2Utd2lkdGg9IjIiIC8+CgogIDwhLS0gS2VybmVsIC8gRmlsdGVyIEdyaWQgLS0+CiAgPHJlY3QgeD0iMzU1IiB5PSIxMzUiIHdpZHRoPSI5MCIgaGVpZ2h0PSI5MCIgZmlsbD0iI0RDRkNFNyIgc3Ryb2tlPSIjMjJDNTVFIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHBhdGggZD0iTSAzODUgMTM1IFYgMjI1IE0gNDE1IDEzNSBWIDIyNSIgc3Ryb2tlPSIjMjJDNTVFIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPHBhdGggZD0iTSAzNTUgMTY1IEggNDQ1IE0gMzU1IDE5NSBIIDQ0NSIgc3Ryb2tlPSIjMjJDNTVFIiBzdHJva2Utd2lkdGg9IjEiIC8+CgogIDwhLS0gT3V0cHV0IEZlYXR1cmUgTWFwIEdyaWQgLS0+CiAgPHJlY3QgeD0iNTgwIiB5PSIyMDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRkRGNEZGIiBzdHJva2U9IiNBODU1RjciIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8IS0tIFZlcnRpY2FsIExpbmVzIC0tPgogIDxwYXRoIGQ9Ik0gNjIwIDIwMCBWIDQwMCBNIDY2MCAyMDAgViA0MDAgTSA3MDAgMjAwIFYgNDAwIE0gNzQwIDIwMCBWIDQwMCIgc3Ryb2tlPSIjRDhCNEZFIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBIb3Jpem9udGFsIExpbmVzIC0tPgogIDxwYXRoIGQ9Ik0gNTgwIDI0MCBIIDc4MCBNIDU4MCAyODAgSCA3ODAgTSA1ODAgMzIwIEggNzgwIE0gNTgwIDM2MCBIIDc4MCIgc3Ryb2tlPSIjRDhCNEZFIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgCiAgPCEtLSBUYXJnZXQgT3V0cHV0IFBpeGVsIEhpZ2hsaWdodCAtLT4KICA8cmVjdCB4PSI2NjAiIHk9IjI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRDhCNEZFIiBzdHJva2U9IiNBODU1RjciIHN0cm9rZS13aWR0aD0iMiIgLz4KCiAgPCEtLSBTbGlkaW5nIFdpbmRvdyBBcnJvdyAtLT4KICA8cGF0aCBkPSJNIDMwMCAxMjAgTCAzMzAgMTIwIiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3doZWFkIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iMCIgcmVmWT0iMy41IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAgMCwgMTAgMy41LCAwIDciIGZpbGw9IiM2NDc0OEIiIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CgogIDwhLS0gTnVtYmVyZWQgTWFya2VycyAtLT4KICA8IS0tIE1hcmtlciAxOiBJbnB1dCBJbWFnZSAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMTIwIiB5PSIzMDAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjE8L3RleHQ+CiAgCiAgPCEtLSBNYXJrZXIgMjogTG9jYWwgUmVjZXB0aXZlIEZpZWxkIC0tPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjI0MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIyMDAiIHk9IjI0MCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+MjwvdGV4dD4KICAKICA8IS0tIE1hcmtlciAzOiBLZXJuZWwgLyBGaWx0ZXIgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMTgwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4zPC90ZXh0PgogIAogIDwhLS0gTWFya2VyIDQ6IE91dHB1dCBGZWF0dXJlIE1hcCAtLT4KICA8Y2lyY2xlIGN4PSI2ODAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNjgwIiB5PSIzMDAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjQ8L3RleHQ+Cjwvc3ZnPg==",
+          "instruction": "Identify the components of the 2D convolution sliding window operation.",
+          "targets": [
+            {
+              "id": "t1",
+              "x_pct": 15.0,
+              "y_pct": 50.0,
+              "correct_label": "Input Image"
+            },
+            {
+              "id": "t2",
+              "x_pct": 25.0,
+              "y_pct": 40.0,
+              "correct_label": "Local Receptive Field"
+            },
+            {
+              "id": "t3",
+              "x_pct": 50.0,
+              "y_pct": 30.0,
+              "correct_label": "Kernel / Filter"
+            },
+            {
+              "id": "t4",
+              "x_pct": 85.0,
+              "y_pct": 50.0,
+              "correct_label": "Output Feature Map"
+            }
+          ],
+          "word_bank": [
+            "Input Image",
+            "Local Receptive Field",
+            "Kernel / Filter",
+            "Output Feature Map",
+            "Fully Connected Layer",
+            "Pooling Layer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spatial-math",
+      "title": "Calculating Dimensions and Parameters",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "### Quantitative Mechanics\n\nDesigning a CNN requires precise calculation of the spatial dimensions and the memory footprint (parameters). \n\n#### 1. Output Dimension Formula\nTo determine the size of the feature map after a convolution, use the following formula for an input size $I$, kernel size $K$, stride $S$, and padding $P$:\n\n$$O = \\left\\lfloor \\frac{I - K + 2P}{S} \\right\\rfloor + 1$$\n\n#### 2. Parameter Count Formula\nFor a layer with $C_{in}$ input channels, $C_{out}$ output channels (number of filters), and a kernel size of $K \\times K$:\n\n$$\\text{Parameters} = \\left[ (K \\times K \\times C_{in}) + 1 \\right] \\times C_{out}$$\n\n### Worked Example\n**Scenario**: A standard first layer processing a $224 \\times 224$ RGB image.\n- **Input**: $224 \\times 224 \\times 3$\n- **Layer**: 64 filters, kernel size $7 \\times 7$, stride 2, padding 3.\n\n**Step 1: Calculate Output Width/Height**\n$$O = \\left\\lfloor \\frac{224 - 7 + (2 \\times 3)}{2} \\right\\rfloor + 1 = \\left\\lfloor \\frac{223}{2} \\right\\rfloor + 1 = 111 + 1 = 112$$\n*Resulting Feature Map: $112 \\times 112$.*\n\n**Step 2: Calculate Parameters**\n$$\\text{Params} = [ (7 \\times 7 \\times 3) + 1 ] \\times 64 = [ 147 + 1 ] \\times 64 = 9,472$$\n\n**Comparison**: A fully connected layer mapping that same input to the same number of output activations would require roughly **120 billion parameters**. This reduction is the heart of CNN efficiency."
+        },
+        {
+          "type": "mcq",
+          "question": "If you have an input of $32 \\times 32$, use a $3 \\times 3$ kernel with a stride of 1 and no padding ($P=0$), what is the output dimension?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$32 \\times 32$"
+            },
+            {
+              "id": "b",
+              "text": "$30 \\times 30$"
+            },
+            {
+              "id": "c",
+              "text": "$31 \\times 31$"
+            },
+            {
+              "id": "d",
+              "text": "$28 \\times 28$"
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "Using the formula: $O = (32 - 3 + 2(0))/1 + 1 = 29 + 1 = 30$. Without padding, the output size shrinks because the kernel cannot 'center' on the edge pixels without going out of bounds."
+        }
+      ]
+    },
+    {
+      "id": "equivariance-invariance",
+      "title": "Translational Equivariance vs. Invariance",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "One of the most misunderstood aspects of convolutional layers is how they handle movement within an image. There is a common misconception that CNNs are naturally invariant to translation, meaning the network doesn't care where an object is. This is not strictly true for the convolutional layer itself. What the convolutional layer actually possesses is a property called translational equivariance. This means if the input shifts, the output activation in the feature map shifts by the exact same amount. If you are building an autonomous vehicle and a pedestrian moves five pixels to the left in the camera frame, the high activation signal representing that pedestrian in the feature map will also move five pixels to the left. This is incredibly useful because it preserves the spatial structure of the scene. So where does invariance come from? Invariance is the ability of the system to produce the exact same label regardless of position. If you want the network to simply say 'pedestrian' no matter where they are, you usually have to discard the spatial information. This is done later in the network architecture through pooling layers or global average pooling. These operations summarize the presence of a feature across a region, effectively saying, 'I found a pedestrian somewhere in this area.' Understanding the difference is vital: convolution provides equivariance, while pooling provides invariance.",
+          "audio_path": "audio/seg03_blk00.mp3",
+          "transcript": "One of the most misunderstood aspects of convolutional layers is how they handle movement within an image. There is a common misconception that CNNs are naturally invariant to translation, meaning the network doesn't care where an object is. This is not strictly true for the convolutional layer itself. What the convolutional layer actually possesses is a property called translational equivariance. This means if the input shifts, the output activation in the feature map shifts by the exact same amount. If you are building an autonomous vehicle and a pedestrian moves five pixels to the left in the camera frame, the high activation signal representing that pedestrian in the feature map will also move five pixels to the left. This is incredibly useful because it preserves the spatial structure of the scene. So where does invariance come from? Invariance is the ability of the system to produce the exact same label regardless of position. If you want the network to simply say 'pedestrian' no matter where they are, you usually have to discard the spatial information. This is done later in the network architecture through pooling layers or global average pooling. These operations summarize the presence of a feature across a region, effectively saying, 'I found a pedestrian somewhere in this area.' Understanding the difference is vital: convolution provides equivariance, while pooling provides invariance."
+        },
+        {
+          "type": "essay",
+          "prompt": "Explain why translational equivariance is a desirable property for an object detection system (like YOLO) used in autonomous driving, and contrast it with the goal of translational invariance in a simple image classification task.",
+          "min_words": 150,
+          "max_words": 350,
+          "rubric": "1. Correct definition of translational equivariance (30 points). 2. Application to object detection / bounding boxes (30 points). 3. Contrast with classification invariance (20 points). 4. Use of appropriate technical terminology (20 points)."
+        }
+      ]
+    },
+    {
+      "id": "weight-sharing-efficiency",
+      "title": "Computational Advantages: Weight Sharing and Sparsity",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "### Why CNNs Scale\n\nCNNs are far more efficient than Fully Connected (FC) networks for two primary reasons:\n\n#### 1. Weight Sharing\nIn a convolutional layer, the **same weights** (the kernel) are reused for every position in the image. This is based on the assumption of **stationary statistics**: if a vertical edge detector is useful in the top-left corner of an image, it is likely just as useful in the bottom-right corner. \n- **Memory Efficiency**: Instead of learning a separate detector for every pixel location, we learn one detector and apply it everywhere.\n\n#### 2. Sparsity of Connections\nIn an FC layer, every output neuron is connected to every input pixel. In a CNN, an output neuron is only connected to $K \\times K$ pixels. This **sparsity** reduces the number of Multiply-Accumulate (MAC) operations significantly.\n\n### Hardware Impact\nModern **Neural Processing Units (NPUs)**, such as the Apple M4 or ARM Ethos-U series, are specifically architected to accelerate these MAC operations. Because convolution uses a fixed, predictable memory access pattern (sliding window), hardware can pre-fetch data into cache, achieving up to **10x higher energy efficiency** than a CPU performing the same calculations."
+        },
+        {
+          "type": "quiz",
+          "title": "Summary quiz",
+          "questions": [
+            {
+              "type": "mcq",
+              "question": "What core assumption justifies the use of weight sharing in CNNs?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The input images are always square."
+                },
+                {
+                  "id": "b",
+                  "text": "Stationary statistics: features are useful regardless of their location."
+                },
+                {
+                  "id": "c",
+                  "text": "The network will eventually be converted to a fully connected layer."
+                },
+                {
+                  "id": "d",
+                  "text": "Padding will be applied to keep the image size constant."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Weight sharing assumes that a feature (like an edge) detected in one part of the image is relevant in any other part."
+            },
+            {
+              "type": "mcq",
+              "question": "Why is 'padding' used in convolutional layers?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "To increase the number of parameters in the model."
+                },
+                {
+                  "id": "b",
+                  "text": "To ensure edge pixels are processed as many times as central pixels."
+                },
+                {
+                  "id": "c",
+                  "text": "To convert the operation into cross-correlation."
+                },
+                {
+                  "id": "d",
+                  "text": "To allow the kernel to rotate during the sliding window."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Without padding, pixels at the borders are 'touched' fewer times than central pixels, leading to information loss at the boundaries. Padding also helps maintain spatial dimensions."
+            },
+            {
+              "type": "mcq",
+              "question": "An output neuron in a CNN layer with a $5 \\times 5$ kernel is connected to how many input pixels?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "All pixels in the input image."
+                },
+                {
+                  "id": "b",
+                  "text": "25"
+                },
+                {
+                  "id": "c",
+                  "text": "5"
+                },
+                {
+                  "id": "d",
+                  "text": "It depends on the stride."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Due to local connectivity, each output neuron only connects to the $5 \\times 5$ patch (25 pixels) in its receptive field."
+            },
+            {
+              "type": "mcq",
+              "question": "Which hardware component is specifically optimized for MAC operations in convolution?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Standard RISC CPU"
+                },
+                {
+                  "id": "b",
+                  "text": "Neural Processing Unit (NPU)"
+                },
+                {
+                  "id": "c",
+                  "text": "SRAM module"
+                },
+                {
+                  "id": "d",
+                  "text": "Hard Disk Drive"
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "NPUs are specialized hardware designed to handle the high-throughput Multiply-Accumulate operations central to CNNs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effective-receptive-field",
+      "title": "Hierarchies and the Effective Receptive Field",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "While we have established that a single three by three kernel only sees nine pixels, the magic of CNNs happens when we stack them. This brings us to the concept of the Effective Receptive Field, or ERF. Imagine Layer One has a three by three kernel. Each neuron there sees a three by three patch of pixels. Now, imagine Layer Two also has a three by three kernel. But this kernel is looking at the output of Layer One. Because each point in Layer One already represents a three by three area of the original image, a neuron in Layer Two actually sees a five by five area of the original pixels. As we go deeper and deeper into the network, the Effective Receptive Field grows. By the time you reach the final layers of a deep network like ResNet or MobileNet, a single activation might have an ERF that covers the entire two hundred and twenty four pixel width of the input image. This hierarchical structure is what allows a network to understand context. A small receptive field in the first layer might see a curve; a larger receptive field in the middle layers sees that curve as part of a circle; and the final layer's massive receptive field understands that the circle is a wheel on a car. This spatial hierarchy is fundamental to how computer vision systems resolve the ambiguity of individual pixels into the clarity of object recognition.",
+          "audio_path": "audio/seg05_blk00.mp3",
+          "transcript": "While we have established that a single three by three kernel only sees nine pixels, the magic of CNNs happens when we stack them. This brings us to the concept of the Effective Receptive Field, or ERF. Imagine Layer One has a three by three kernel. Each neuron there sees a three by three patch of pixels. Now, imagine Layer Two also has a three by three kernel. But this kernel is looking at the output of Layer One. Because each point in Layer One already represents a three by three area of the original image, a neuron in Layer Two actually sees a five by five area of the original pixels. As we go deeper and deeper into the network, the Effective Receptive Field grows. By the time you reach the final layers of a deep network like ResNet or MobileNet, a single activation might have an ERF that covers the entire two hundred and twenty four pixel width of the input image. This hierarchical structure is what allows a network to understand context. A small receptive field in the first layer might see a curve; a larger receptive field in the middle layers sees that curve as part of a circle; and the final layer's massive receptive field understands that the circle is a wheel on a car. This spatial hierarchy is fundamental to how computer vision systems resolve the ambiguity of individual pixels into the clarity of object recognition."
+        }
+      ]
+    }
+  ],
+  "summary_quiz": {
+    "type": "quiz",
+    "title": "Comprehensive Review: Convolutional Mechanics",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "In a CNN, the property $f(T(x)) = T(f(x))$ refers to:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Translational Invariance"
+          },
+          {
+            "id": "b",
+            "text": "Translational Equivariance"
+          },
+          {
+            "id": "c",
+            "text": "Weight Sharing"
+          },
+          {
+            "id": "d",
+            "text": "Local Connectivity"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Equivariance means the output transforms (shifts) in the same way as the input."
+      },
+      {
+        "type": "mcq",
+        "question": "Calculate the number of parameters for a $3 \\times 3$ convolutional layer with 16 input channels and 32 output channels (including bias).",
+        "options": [
+          {
+            "id": "a",
+            "text": "4,608"
+          },
+          {
+            "id": "b",
+            "text": "4,640"
+          },
+          {
+            "id": "c",
+            "text": "2,304"
+          },
+          {
+            "id": "d",
+            "text": "512"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "$[(3 \\times 3 \\times 16) + 1] \\times 32 = [144 + 1] \\times 32 = 145 \\times 32 = 4,640$."
+      },
+      {
+        "type": "mcq",
+        "question": "Which operation is typically responsible for introducing 'Invariance' into a CNN architecture?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Convolution"
+          },
+          {
+            "id": "b",
+            "text": "Zero-Padding"
+          },
+          {
+            "id": "c",
+            "text": "Max Pooling"
+          },
+          {
+            "id": "d",
+            "text": "Batch Normalization"
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Pooling layers summarize spatial regions, making the exact location of a feature less important to the final label."
+      },
+      {
+        "type": "mcq",
+        "question": "If an input image is $100 \\times 100$ and we apply a $5 \\times 5$ kernel with stride 2 and padding 0, what is the output size?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50"
+          },
+          {
+            "id": "b",
+            "text": "48"
+          },
+          {
+            "id": "c",
+            "text": "47"
+          },
+          {
+            "id": "d",
+            "text": "49"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "$\\lfloor (100 - 5 + 0)/2 \\rfloor + 1 = \\lfloor 95/2 \\rfloor + 1 = 47 + 1 = 48$."
+      },
+      {
+        "type": "mcq",
+        "question": "What does the 'Effective Receptive Field' (ERF) describe?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The number of weights in a single kernel."
+          },
+          {
+            "id": "b",
+            "text": "The total area of the original input that affects a specific deeper activation."
+          },
+          {
+            "id": "c",
+            "text": "The speed at which a kernel slides across the image."
+          },
+          {
+            "id": "d",
+            "text": "The amount of zero-padding at the edge of a map."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "ERF measures how much of the original raw input pixels a deep neuron can 'see' through the hierarchy of layers."
+      },
+      {
+        "type": "mcq",
+        "question": "Hubel and Wiesel's 'simple cells' are most analogous to which part of a CNN?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The Softmax layer"
+          },
+          {
+            "id": "b",
+            "text": "Early-layer edge-detecting kernels"
+          },
+          {
+            "id": "c",
+            "text": "Global Average Pooling"
+          },
+          {
+            "id": "d",
+            "text": "Fully Connected layers"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Simple cells detect local orientations and edges, exactly like the filters in the first few layers of a CNN."
+      }
+    ]
+  }
+}

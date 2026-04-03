@@ -1,0 +1,416 @@
+{
+  "id": "npu-acceleration-real-time-inference",
+  "title": "Hardware-Software Co-Design for NPU-Accelerated Edge Inference",
+  "week": 5,
+  "learning_objectives": [
+    "Explain the dataflow architecture of Neural Processing Units (NPUs) and their advantage over general-purpose CPUs",
+    "Analyze the integration of CNN backbones with light-weight Vision Transformer (ViT) blocks for 2026-era edge vision",
+    "Evaluate the deployment pipeline from high-level frameworks to hardware-specific runtimes (e.g., CoreML, TensorRT, OpenVINO)",
+    "Design a real-time inference strategy that accounts for thermal throttling and power consumption on mobile SoCs"
+  ],
+  "segments": [
+    {
+      "id": "s1-npu-architecture",
+      "title": "The Dataflow Revolution: NPU vs. CPU",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "To understand the state of edge computing in 2026, we first have to look at why our traditional hardware fell short. For decades, the CPU has been the brain of the computer, operating on a von Neumann architecture. In this setup, the process is linear: you fetch an instruction, you decode it, you execute it, and then you write the result back to global memory. While this is great for general logic and multitasking, it is remarkably inefficient for the billions of simple additions and multiplications required by a neural network. This is where the Neural Processing Unit, or NPU, comes in. Unlike CPUs, 2026-era NPUs like the Qualcomm Snapdragon 8 Gen 5 or the Apple A19 Pro Neural Engine utilize a dataflow architecture. Instead of moving data back and forth from the memory to the processor for every single operation, the NPU moves the instructions to the data. It uses a grid of processing elements known as a systolic array. Think of this like a pulse. Data flows through the grid, being transformed at each step and passed immediately to the neighbor without ever hitting the main memory. One of the most critical advances in modern NPUs is something called Micro Tile Inferencing, or MTI. In older systems, every time you finished a convolution layer, you had to write the result back to the slow LPDDR5X DRAM. MTI allows us to fuse up to ten or more layers, like convolutions, batch normalization, and ReLU activations, into a single execution pass. By keeping the intermediate results in a software-managed SRAM cache right on the chip, we can eliminate roughly eighty percent of the energy consumption typically lost to memory traffic. This shift from instruction-centric to data-centric design is what allows a modern smartphone to process complex vision tasks at over one hundred frames per second with cycle-accurate determinism, a level of predictability that a general-purpose CPU simply cannot match due to its reliance on branch prediction and operating system context switching.",
+          "audio_path": "audio/seg00_blk00.mp3",
+          "transcript": "To understand the state of edge computing in 2026, we first have to look at why our traditional hardware fell short. For decades, the CPU has been the brain of the computer, operating on a von Neumann architecture. In this setup, the process is linear: you fetch an instruction, you decode it, you execute it, and then you write the result back to global memory. While this is great for general logic and multitasking, it is remarkably inefficient for the billions of simple additions and multiplications required by a neural network. This is where the Neural Processing Unit, or NPU, comes in. Unlike CPUs, 2026-era NPUs like the Qualcomm Snapdragon 8 Gen 5 or the Apple A19 Pro Neural Engine utilize a dataflow architecture. Instead of moving data back and forth from the memory to the processor for every single operation, the NPU moves the instructions to the data. It uses a grid of processing elements known as a systolic array. Think of this like a pulse. Data flows through the grid, being transformed at each step and passed immediately to the neighbor without ever hitting the main memory. One of the most critical advances in modern NPUs is something called Micro Tile Inferencing, or MTI. In older systems, every time you finished a convolution layer, you had to write the result back to the slow LPDDR5X DRAM. MTI allows us to fuse up to ten or more layers, like convolutions, batch normalization, and ReLU activations, into a single execution pass. By keeping the intermediate results in a software-managed SRAM cache right on the chip, we can eliminate roughly eighty percent of the energy consumption typically lost to memory traffic. This shift from instruction-centric to data-centric design is what allows a modern smartphone to process complex vision tasks at over one hundred frames per second with cycle-accurate determinism, a level of predictability that a general-purpose CPU simply cannot match due to its reliance on branch prediction and operating system context switching."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmRmZGZkIiAvPgoKICA8IS0tIEdyaWQgUGF0dGVybiBmb3IgYWVzdGhldGljIC0tPgogIDxkZWZzPgogICAgPHBhdHRlcm4gaWQ9InNtYWxsR3JpZCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTSAyMCAwIEwgMCAwIDAgMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwZjBmMCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz4KICAgIDwvcGF0dGVybj4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGVHcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0YTkwZTI7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzM1N2FiZDtzdG9wLW9wYWNpdHk6MSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNyYW1HcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZTFlNWVhO3N0b3Atb3BhY2l0eToxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNjZWQ0ZGE7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJtdGlHcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojNmM1Y2U3O3N0b3Atb3BhY2l0eToxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNhMjliZmU7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNzbWFsbEdyaWQpIiAvPgoKICA8IS0tIERhdGFmbG93IGFycm93cyAoYmFja2dyb3VuZCBsYXllcikgLS0+CiAgPHBhdGggZD0iTSAxNjAgMjUwIEwgMTYwIDMwMCBMIDI1MCAzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NiZDVlMCIgc3Ryb2tlLXdpZHRoPSI4IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+CiAgPHBhdGggZD0iTSA0MDAgMTYwIEwgNDAwIDI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2JkNWUwIiBzdHJva2Utd2lkdGg9IjgiIC8+CiAgPHBhdGggZD0iTSA2NDAgNDUwIEwgNjQwIDMwMCBMIDU1MCAzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NiZDVlMCIgc3Ryb2tlLXdpZHRoPSI4IiAvPgoKICA8IS0tIE1hcmtlciAzOiBEUkFNIEludGVyZmFjZSAoQm90dG9tIFJpZ2h0KSAtLT4KICA8cmVjdCB4PSI1NDAiIHk9IjQ0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4MCIgcng9IjQiIGZpbGw9IiMyZDM0MzYiIC8+CiAgPGcgb3BhY2l0eT0iMC4zIj4KICAgIDxyZWN0IHg9IjU1MCIgeT0iNDUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNjAiIGZpbGw9IiNmZmYiIC8+CiAgICA8cmVjdCB4PSI1NzAiIHk9IjQ1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjZmZmIiAvPgogICAgPHJlY3QgeD0iNTkwIiB5PSI0NTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2ZmZiIgLz4KICAgIDxyZWN0IHg9IjYxMCIgeT0iNDUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNjAiIGZpbGw9IiNmZmYiIC8+CiAgICA8cmVjdCB4PSI2MzAiIHk9IjQ1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjZmZmIiAvPgogICAgPHJlY3QgeD0iNjUwIiB5PSI0NTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2ZmZiIgLz4KICAgIDxyZWN0IHg9IjY3MCIgeT0iNDUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNjAiIGZpbGw9IiNmZmYiIC8+CiAgPC9nPgoKICA8IS0tIE1hcmtlciAyOiBTUkFNIEJsb2NrcyAoVG9wIExlZnQgQXJlYSkgLS0+CiAgPHJlY3QgeD0iNjAiIHk9IjEwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNjAiIHJ4PSI4IiBmaWxsPSJ1cmwoI3NyYW1HcmFkaWVudCkiIHN0cm9rZT0iI2FkYjViZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxyZWN0IHg9Ijc1IiB5PSIxMTUiIHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgcng9IjIiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC42IiAvPgogIDxyZWN0IHg9IjE2NSIgeT0iMTE1IiB3aWR0aD0iODAiIGhlaWdodD0iNjAiIHJ4PSIyIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNiIgLz4KICA8cmVjdCB4PSI3NSIgeT0iMTg1IiB3aWR0aD0iODAiIGhlaWdodD0iNjAiIHJ4PSIyIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNiIgLz4KICA8cmVjdCB4PSIxNjUiIHk9IjE4NSIgd2lkdGg9IjgwIiBoZWlnaHQ9IjYwIiByeD0iMiIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjYiIC8+CgogIDwhLS0gTWFya2VyIDQ6IE1USSBFbmdpbmUgKFRvcCBDZW50ZXIpIC0tPgogIDxyZWN0IHg9IjMyMCIgeT0iODAiIHdpZHRoPSIxNjAiIGhlaWdodD0iODAiIHJ4PSIxMCIgZmlsbD0idXJsKCNtdGlHcmFkaWVudCkiIHN0cm9rZT0iIzVmMjdjZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjEyMCIgcj0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIiAvPgogIDxyZWN0IHg9IjM5MCIgeT0iMTA1IiB3aWR0aD0iNjAiIGhlaWdodD0iMzAiIHJ4PSI0IiBmaWxsPSJ3aGl0ZSIgZmlsbC1vcGFjaXR5PSIwLjIiIC8+CgogIDwhLS0gTWFya2VyIDE6IFN5c3RvbGljIEFycmF5IChDZW50ZXIpIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MCwgMjQwKSI+CiAgICA8IS0tIEdyaWQgb2YgUEVzIC0tPgogICAgPCEtLSBSb3cgMSAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSI0NSIgeT0iMCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjkwIiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTgwIiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMjI1IiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPCEtLSBSb3cgMiAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iNDUiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iOTAiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSI0NSIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjE4MCIgeT0iNDUiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSIyMjUiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPCEtLSBSb3cgMyAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iNDUiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iOTAiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSI5MCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjE4MCIgeT0iOTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSIyMjUiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPCEtLSBSb3cgNCAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjEzNSIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjQ1IiB5PSIxMzUiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSI5MCIgeT0iMTM1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSIxMzUiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSIxODAiIHk9IjEzNSIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjIyNSIgeT0iMTM1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgoKICAgIDwhLS0gQ29ubmVjdGluZyB3aXJlcyAoaG9yaXpvbnRhbCkgLS0+CiAgICA8bGluZSB4MT0iMzUiIHkxPSIxNyIgeDI9IjQ1IiB5Mj0iMTciIHN0cm9rZT0iIzM1N2FiZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGxpbmUgeDE9IjgwIiB5MT0iMTciIHgyPSI5MCIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIxMjUiIHkxPSIxNyIgeDI9IjEzNSIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIxNzAiIHkxPSIxNyIgeDI9IjE4MCIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIyMTUiIHkxPSIxNyIgeDI9IjIyNSIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KCiAgICA8bGluZSB4MT0iMzUiIHkxPSI2MiIgeDI9IjQ1IiB5Mj0iNjIiIHN0cm9rZT0iIzM1N2FiZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGxpbmUgeDE9IjgwIiB5MT0iNjIiIHgyPSI5MCIgeTI9IjYyIiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIxMjUiIHkxPSI2MiIgeDI9IjEzNSIgeTI9IjYyIiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDwhLS0gQ29ubmVjdGluZyB3aXJlcyAodmVydGljYWwpIC0tPgogICAgPGxpbmUgeDE9IjE3IiB5MT0iMzUiIHgyPSIxNyIgeTI9IjQ1IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSI2MiIgeTE9IjM1IiB4Mj0iNjIiIHkyPSI0NSIgc3Ryb2tlPSIjMzU3YWJkIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8bGluZSB4MT0iMTA3IiB5MT0iMzUiIHgyPSIxMDciIHkyPSI0NSIgc3Ryb2tlPSIjMzU3YWJkIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPC9nPgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciAxIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjMwNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciAyIC0tPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjE4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIxNjAiIHk9IjE4NSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciAzIC0tPgogIDxjaXJjbGUgY3g9IjY0MCIgY3k9IjQ4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2NDAiIHk9IjQ4NSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0PgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciA0IC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEyNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0Pgo8L3N2Zz4=",
+          "instruction": "Label the components of a 2026-era NPU Systolic Array and Dataflow pipeline.",
+          "targets": [
+            {
+              "id": "t1",
+              "x_pct": 50.0,
+              "y_pct": 50.0,
+              "correct_label": "Systolic Array (MAC Units)"
+            },
+            {
+              "id": "t2",
+              "x_pct": 20.0,
+              "y_pct": 30.0,
+              "correct_label": "Software-Managed SRAM (L0/L1)"
+            },
+            {
+              "id": "t3",
+              "x_pct": 80.0,
+              "y_pct": 80.0,
+              "correct_label": "LPDDR5X DRAM Interface"
+            },
+            {
+              "id": "t4",
+              "x_pct": 50.0,
+              "y_pct": 20.0,
+              "correct_label": "Micro Tile Inferencing (MTI) Engine"
+            }
+          ],
+          "word_bank": [
+            "Systolic Array (MAC Units)",
+            "Software-Managed SRAM (L0/L1)",
+            "LPDDR5X DRAM Interface",
+            "Micro Tile Inferencing (MTI) Engine",
+            "Branch Predictor",
+            "Instruction Decoder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-precision-memory",
+      "title": "Precision-Adaptive Inference and the Memory Wall",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## Overcoming the Memory Wall\n\nA common misconception is that a higher **TOPS** (Tera Operations Per Second) rating always results in faster inference. However, peak TOPS is a theoretical maximum. Real-world performance is frequently bottlenecked by the **Memory Wall**—the speed at which data can be moved from the LPDDR5X memory to the NPU's processing elements.\n\nFor example, the **Apple A19 Pro** supports memory bandwidths up to $76.8$ GB/s. While impressive, a model with 500 million parameters running at high frame rates can easily saturate this bandwidth. To mitigate this, 2026 NPUs utilize **Precision-Adaptive Inference**.\n\n### Mixed-Precision Support\nModern systolic arrays support a variety of data types, allowing developers to trade off numerical precision for throughput:\n\n- **FP16/FP8:** Used for sensitive layers like the Softmax in Vision Transformers or final regression heads to prevent accuracy collapse.\n- **INT8:** The standard for bulk convolutional layers, offering a balance of 99%+ accuracy retention and high efficiency.\n- **INT4/INT2:** Used in weight-only quantization (W4A8), where weights are compressed to 4 bits to save bandwidth but activations are upsampled to 8 bits during computation.\n\n| Precision | Relative Throughput | Memory Footprint (per weight) |\n| :--- | :--- | :--- |\n| FP16 | $1.0\\times$ | 16 bits |\n| INT8 | $2.0\\times$ - $4.0\\times$ | 8 bits |\n| INT4 | $4.0\\times$ - $8.0\\times$ | 4 bits |\n\nBy using **Post-Training Quantization (PTQ)** and **Quantization-Aware Training (QAT)**, the accuracy loss from moving to INT8 is often less than $0.5\\%$, while the energy efficiency gains are an order of magnitude higher than CPU-based execution."
+        },
+        {
+          "type": "mcq",
+          "question": "A developer finds that their 50 TOPS NPU is underperforming despite the model having low FLOP counts. The model utilizes large, uncompressed high-resolution feature maps. What is the most likely bottleneck?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Instruction decoding delay in the CPU"
+            },
+            {
+              "id": "b",
+              "text": "Memory Bandwidth (The Memory Wall)"
+            },
+            {
+              "id": "c",
+              "text": "Lack of FP64 support in the systolic array"
+            },
+            {
+              "id": "d",
+              "text": "Insufficient MAC units for the compute intensity"
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "High TOPS only measures computational capacity. If a model requires moving massive amounts of data (like large feature maps) relative to the number of operations performed, the LPDDR memory bandwidth becomes the bottleneck, not the compute units themselves. This is the definition of the Memory Wall."
+        }
+      ]
+    },
+    {
+      "id": "s3-hybrid-architectures",
+      "title": "Hybrid CNN-ViT: The 2026 Vision Standard",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "In the world of 2026 edge vision, the debate between CNNs and Vision Transformers has largely been settled by the emergence of hybrid architectures. Pure CNNs, like the older MobileNet models, are fantastic at extracting local features, like edges and textures, because they use a sliding window approach that inherently understands spatial relationships. However, they struggle with global context. They cannot easily 'see' how a foot at the bottom of an image relates to a head at the top. On the other hand, pure Vision Transformers, or ViTs, are excellent at capturing this global context through self-attention mechanisms. But they have a major flaw: their computational complexity grows quadratically with the number of pixels. If you double the resolution, the compute requirement quadruples. To solve this, we now use a CNN-Stem plus Transformer-Body approach. In models like MobileViT version three or NeuroFusion-ViT, we use depthwise separable convolutions in the early stages to handle the high-resolution local features. Then, we replace the deepest, lowest-resolution layers with something called Separable Self-Attention, or SSA. SSA is a game-changer because it factorizes the attention matrix, reducing that quadratic complexity down to a linear relationship. This means we can get the global understanding of a Transformer with the efficiency and spatial inductive bias of a CNN. Furthermore, we use mechanisms like Gated Cross-Attention, which allows the fine-grained CNN feature maps to query the global tokens from the ViT blocks. This ensures that the model doesn't just know there is a car in the image; it knows exactly where the car's edges are in relation to the entire street scene. These hybrid models, such as MobileViT-XS, are now outperforming pure CNNs in accuracy while maintaining nearly identical latency on modern NPUs.",
+          "audio_path": "audio/seg02_blk00.mp3",
+          "transcript": "In the world of 2026 edge vision, the debate between CNNs and Vision Transformers has largely been settled by the emergence of hybrid architectures. Pure CNNs, like the older MobileNet models, are fantastic at extracting local features, like edges and textures, because they use a sliding window approach that inherently understands spatial relationships. However, they struggle with global context. They cannot easily 'see' how a foot at the bottom of an image relates to a head at the top. On the other hand, pure Vision Transformers, or ViTs, are excellent at capturing this global context through self-attention mechanisms. But they have a major flaw: their computational complexity grows quadratically with the number of pixels. If you double the resolution, the compute requirement quadruples. To solve this, we now use a CNN-Stem plus Transformer-Body approach. In models like MobileViT version three or NeuroFusion-ViT, we use depthwise separable convolutions in the early stages to handle the high-resolution local features. Then, we replace the deepest, lowest-resolution layers with something called Separable Self-Attention, or SSA. SSA is a game-changer because it factorizes the attention matrix, reducing that quadratic complexity down to a linear relationship. This means we can get the global understanding of a Transformer with the efficiency and spatial inductive bias of a CNN. Furthermore, we use mechanisms like Gated Cross-Attention, which allows the fine-grained CNN feature maps to query the global tokens from the ViT blocks. This ensures that the model doesn't just know there is a car in the image; it knows exactly where the car's edges are in relation to the entire street scene. These hybrid models, such as MobileViT-XS, are now outperforming pure CNNs in accuracy while maintaining nearly identical latency on modern NPUs."
+        },
+        {
+          "type": "mcq",
+          "question": "What is the primary computational benefit of using Separable Self-Attention (SSA) in hybrid models?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It eliminates the need for any convolutional layers in the model."
+            },
+            {
+              "id": "b",
+              "text": "It reduces the complexity from quadratic $O(n^2)$ to linear/factorized $O(n \\cdot k)$."
+            },
+            {
+              "id": "c",
+              "text": "It allows the model to run entirely in L1 cache without using SRAM."
+            },
+            {
+              "id": "d",
+              "text": "It converts global tokens into local convolutional kernels automatically."
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "Standard self-attention requires calculating weights for every patch against every other patch, leading to $O(n^2)$ complexity. SSA factorizes this process, making it significantly more efficient for edge devices by reducing the complexity to a near-linear scale."
+        }
+      ]
+    },
+    {
+      "id": "s4-latency-quant",
+      "title": "Quantitative Latency Modeling",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## Calculating Inference Latency\n\nWhen designing a real-time system (e.g., 120 FPS obstacle avoidance), we must calculate the latency for each block to ensure it fits within our frame budget (e.g., $8.33$ ms for 120 FPS).\n\n### Mathematical Formulation\nFor a **MobileViT-XS** block with $N$ patches and embedding dimension $D$:\n\n1.  **Standard Attention FLOPs:** $\\approx 12ND^2 + 2N^2D$\n2.  **2026 Separable Attention FLOPs:** $\\approx 12ND^2 + 4ND$\n\nTotal Latency ($L$) is calculated as:\n$$L = \\frac{FLOPs_{total}}{TOPS \\cdot \\eta}$$\nWhere $\\eta$ represents the hardware utilization efficiency (typically $0.3$ to $0.6$ on modern NPUs).\n\n### Worked Example\nConsider an input image of $224 \\times 224$ pixels, resulting in $n = 196$ patches and $d = 144$ embedding dimensions. We are deploying on an NPU with $40$ TOPS and an efficiency $\\eta = 0.5$.\n\n**Step 1: Calculate Separable Attention FLOPs**\n$$FLOPs = 12(196)(144^2) + 4(196)(144)$$\n$$FLOPs = 12(196)(20736) + 112896$$\n$$FLOPs = 48,771,072 + 112,896 \\approx 48.9 \\text{ million ops}$$\n\n**Step 2: Calculate Latency per block**\n$$L = \\frac{48.9 \\times 10^6}{40 \\times 10^{12} \\cdot 0.5}$$\n$$L = \\frac{48.9 \\times 10^6}{20 \\times 10^{12}} = 2.445 \\times 10^{-6} \\text{ seconds}$$\n$$L \\approx 2.45 \\mu\\text{s}$$\n\n*Note: A complete model consists of many such blocks, but this illustrates how individual architectural choices like SSA drastically lower the compute floor compared to standard ViTs.*"
+        },
+        {
+          "type": "quiz",
+          "title": "Summary quiz",
+          "questions": [
+            {
+              "type": "mcq",
+              "question": "If the hardware efficiency ($\\eta$) drops from 0.5 to 0.25 due to poor memory optimization, what happens to the latency?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The latency is halved."
+                },
+                {
+                  "id": "b",
+                  "text": "The latency remains unchanged."
+                },
+                {
+                  "id": "c",
+                  "text": "The latency doubles."
+                },
+                {
+                  "id": "d",
+                  "text": "The latency quadruples."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "Latency is inversely proportional to efficiency. Since the efficiency is halved (0.5 to 0.25), the time required for the operation doubles."
+            },
+            {
+              "type": "mcq",
+              "question": "Which term in the FLOPs equation represents the 'Quadratic Bottleneck' that SSA successfully avoids?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "$12ND^2$"
+                },
+                {
+                  "id": "b",
+                  "text": "$2N^2D$"
+                },
+                {
+                  "id": "c",
+                  "text": "$4ND$"
+                },
+                {
+                  "id": "d",
+                  "text": "$TOPS \\cdot \\eta$"
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "$2N^2D$ contains the $N^2$ term, which means the computational cost grows with the square of the number of patches. SSA replaces this with $4ND$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-deployment-runtimes",
+      "title": "Deployment Pipelines and Unified Runtimes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## From PyTorch to Silicon\n\nThe 2026 deployment pipeline is highly automated but requires target-specific optimization. Most models start in **PyTorch** or **JAX**, are exported to **ONNX**, and then compiled for a specific runtime.\n\n### Key 2026 Runtimes\n\n1.  **OpenVINO 2026.0 (Intel):**\n    -   **Ahead-of-Time (AOT) Compilation:** Traditional runtimes compile the model at 'first run,' causing a massive lag. AOT allows developers to ship pre-compiled NPU binaries, reducing 'first-frame latency' from over 500ms to under 20ms.\n    -   Supports Intel Lunar Lake NPUs for industrial inspection tasks.\n\n2.  **CoreML (Apple A19 Pro):**\n    -   **Neural Accelerator GPU Offloading:** In a breakthrough for 2026, CoreML can now split a single model. The NPU handles the heavy Matrix Multiplications (MLP layers), while the GPU's fixed-function AI units handle the non-sequential Attention heads.\n\n3.  **TensorRT (NVIDIA Jetson):**\n    -   **W4A8 Quantization:** TensorRT excels in weight-only quantization. It keeps weights in 4-bit (to fit in small edge caches) but dynamically upsamples activations to 8-bit during the MAC operations to preserve accuracy.\n\n### The Deployment Workflow\n1.  **Optimization:** Pruning and Quantization (QAT).\n2.  **Conversion:** Export to ONNX / Intermediate Representation.\n3.  **Graph Fusion:** The runtime fuses layers (e.g., Conv + ReLU) into single MTI tiles.\n4.  **Execution:** Deployment on the target NPU/SoC."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkRGREZEIiAvPgoKICA8IS0tIENvbm5lY3RpbmcgQXJyb3dzIEZsb3cgLS0+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhcnJvd2hlYWQiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSI3IiByZWZYPSIwIiByZWZZPSIzLjUiIG9yaWVudD0iYXV0byI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMCAzLjUsIDAgNyIgZmlsbD0iIzg4OCIgLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KICA8bGluZSB4MT0iMTUwIiB5MT0iMzAwIiB4Mj0iMTkwIiB5Mj0iMzAwIiBzdHJva2U9IiNBQUEiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxsaW5lIHgxPSIzMjAiIHkxPSIzMDAiIHgyPSIzNjAiIHkyPSIzMDAiIHN0cm9rZT0iI0FBQSIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+CiAgPGxpbmUgeDE9IjUyMCIgeTE9IjMwMCIgeDI9IjU2MCIgeTI9IjMwMCIgc3Ryb2tlPSIjQUFBIiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KCiAgPCEtLSBGZWF0dXJlIDE6IFB5VG9yY2gvSkFYIE1vZGVsIFJlcHJlc2VudGF0aW9uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwLCAyMjApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTYwIiByeD0iOCIgZmlsbD0iI0U4RjBGRSIgc3Ryb2tlPSIjNDI4NUY0IiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8cmVjdCB4PSIxNSIgeT0iMjAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iIzQyODVGNCIgb3BhY2l0eT0iMC4zIiAvPgogICAgPHJlY3QgeD0iMTUiIHk9IjQwIiB3aWR0aD0iNTAiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiM0Mjg1RjQiIG9wYWNpdHk9IjAuMyIgLz4KICAgIDxyZWN0IHg9IjE1IiB5PSI2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjNDI4NUY0IiBvcGFjaXR5PSIwLjMiIC8+CiAgICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjExMCIgcj0iOCIgZmlsbD0iIzQyODVGNCIgLz4KICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iMTEwIiByPSI4IiBmaWxsPSIjNDI4NUY0IiAvPgogICAgPGNpcmNsZSBjeD0iNzAiIGN5PSIxMTAiIHI9IjgiIGZpbGw9IiM0Mjg1RjQiIC8+CiAgICA8bGluZSB4MT0iMzAiIHkxPSIxMTAiIHgyPSI1MCIgeTI9IjEzNSIgc3Ryb2tlPSIjNDI4NUY0IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgIDxsaW5lIHgxPSI3MCIgeTE9IjExMCIgeDI9IjUwIiB5Mj0iMTM1IiBzdHJva2U9IiM0Mjg1RjQiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgPGNpcmNsZSBjeD0iNTAiIGN5PSIxMzUiIHI9IjgiIGZpbGw9IiM0Mjg1RjQiIC8+CiAgPC9nPgoKICA8IS0tIEZlYXR1cmUgMjogT05OWCBFeHBvcnQgR3JhcGggLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLCAyMjApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTYwIiByeD0iOCIgZmlsbD0iI0ZGRjRFNSIgc3Ryb2tlPSIjRkY5ODAwIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjQwIiByPSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRjk4MDAiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iNDAiIHI9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGOTgwMCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGNpcmNsZSBjeD0iNTUiIGN5PSI4MCIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkY5ODAwIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8Y2lyY2xlIGN4PSI1NSIgY3k9IjEyMCIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkY5ODAwIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8cGF0aCBkPSJNMzAgNDYgTDUwIDc1IE04MCA0NiBMNjAgNzUgTTU1IDg2IEw1NSAxMTQiIHN0cm9rZT0iI0ZGOTgwMCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDwvZz4KCiAgPCEtLSBGZWF0dXJlIDM6IEFPVCBDb21waWxhdGlvbiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzAsIDIyMCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNjAiIHJ4PSI4IiBmaWxsPSIjRjFGOEU5IiBzdHJva2U9IiM0Q0FGNTAiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxwYXRoIGQ9Ik00MCA1MCBMMTAwIDUwIEwxMDAgMTEwIEw0MCAxMTAgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNENBRjUwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjQiIC8+CiAgICA8Y2lyY2xlIGN4PSI3MCIgY3k9IjgwIiByPSIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNENBRjUwIiBzdHJva2Utd2lkdGg9IjMiIC8+CiAgICA8cGF0aCBkPSJNNzAgNjAgTDcwIDEwMCBNNTAgODAgTDkwIDgwIiBzdHJva2U9IiM0Q0FGNTAiIHN0cm9rZS13aWR0aD0iMyIgLz4KICAgIDx0ZXh0IHg9IjcwIiB5PSIxMzUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiMyRTdEMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjAxMTAxMTAwMTA8L3RleHQ+CiAgICA8dGV4dCB4PSI3MCIgeT0iMTUwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEwIiBmaWxsPSIjMkU3RDMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDAxMDExMTAxPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBGZWF0dXJlIDQ6IE5QVSBNaWNyby1UaWxlIEV4ZWN1dGlvbiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OTAsIDIyMCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxNjAiIHJ4PSI0IiBmaWxsPSIjMzMzIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDwhLS0gTWljcm8tVGlsZSBHcmlkIC0tPgogICAgPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiM0NDQiIHN0cm9rZT0iIzY2NiIgLz4KICAgIDxyZWN0IHg9IjYwIiB5PSIyMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IiM2NjYiIG9wYWNpdHk9IjAuNiIgLz4KICAgIDxyZWN0IHg9IjEwMCIgeT0iMjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzQ0NCIgc3Ryb2tlPSIjNjY2IiAvPgogICAgPHJlY3QgeD0iMTQwIiB5PSIyMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICAKICAgIDxyZWN0IHg9IjIwIiB5PSI2MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICA8cmVjdCB4PSI2MCIgeT0iNjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzQ0NCIgc3Ryb2tlPSIjNjY2IiAvPgogICAgPHJlY3QgeD0iMTAwIiB5PSI2MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IiM2NjYiIG9wYWNpdHk9IjAuOSIgLz4KICAgIDxyZWN0IHg9IjE0MCIgeT0iNjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzQ0NCIgc3Ryb2tlPSIjNjY2IiAvPgogICAgCiAgICA8cmVjdCB4PSIyMCIgeT0iMTAwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0iIzY2NiIgb3BhY2l0eT0iMC40IiAvPgogICAgPHJlY3QgeD0iNjAiIHk9IjEwMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICA8cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICA8cmVjdCB4PSIxNDAiIHk9IjEwMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IiM2NjYiIG9wYWNpdHk9IjAuNyIgLz4KICA8L2c+CgogIDwhLS0gTnVtYmVyZWQgTWFya2VycyAtLT4KICA8IS0tIE1hcmtlciAxIC0tPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjgwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgMiAtLT4KICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMjQwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgMyAtLT4KICA8Y2lyY2xlIGN4PSI0NDAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDQwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNCAtLT4KICA8Y2lyY2xlIGN4PSI2ODAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNjgwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDwvdGV4dD4KPC9zdmc+",
+          "instruction": "Arrange the steps of the 2026 Edge Deployment Pipeline from high-level code to hardware execution.",
+          "targets": [
+            {
+              "id": "p1",
+              "x_pct": 10.0,
+              "y_pct": 50.0,
+              "correct_label": "PyTorch/JAX Model"
+            },
+            {
+              "id": "p2",
+              "x_pct": 30.0,
+              "y_pct": 50.0,
+              "correct_label": "ONNX Export"
+            },
+            {
+              "id": "p3",
+              "x_pct": 55.0,
+              "y_pct": 50.0,
+              "correct_label": "AOT Compilation"
+            },
+            {
+              "id": "p4",
+              "x_pct": 85.0,
+              "y_pct": 50.0,
+              "correct_label": "NPU Micro-Tile Execution"
+            }
+          ],
+          "word_bank": [
+            "PyTorch/JAX Model",
+            "ONNX Export",
+            "AOT Compilation",
+            "NPU Micro-Tile Execution",
+            "Cloud Storage",
+            "Manual Assembly Code"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-thermal-power",
+      "title": "Thermal Throttling and Power Management",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "The final, and perhaps most difficult, hurdle in edge AI is not pure math, but physics: heat. On a mobile SoC like the Snapdragon 8 Gen 5, we are dealing with extreme power density. The system's thermal governor is constantly monitoring the Junction Temperature, or T-j. If that temperature hits ninety-five degrees Celsius, the governor will slash the NPU's frequency—sometimes dropping it from one point two gigahertz down to just four hundred and fifty megahertz. But there is a second, more restrictive limit known as the Skin Temperature Ceiling. On the newest high-end smartphones, if the outer chassis temperature exceeds forty-five degrees Celsius, the operating system enforces a strict four-watt power cap on the entire SoC to prevent burning the user. This causes a massive performance cliff, where a model running at sixty frames per second might suddenly drop to thirty frames after only a few minutes of heavy use. To counter this, 2026 engineers use a 'Burst-and-Sleep' strategy powered by Agentic Gating. We don't run the primary NPU constantly. Instead, we use an ultra-low-power micro-NPU, like the Qualcomm Sensing Hub, which consumes milliwatts to monitor the camera for movement or scene changes. Only when a significant event is detected does the system 'wake' the main NPU for a high-fidelity inference burst. This preserves the thermal budget, ensuring that when the user actually needs high performance, the device isn't already throttled to its floor. This co-design of hardware-aware software is what separates laboratory AI from reliable, real-world edge products.",
+          "audio_path": "audio/seg05_blk00.mp3",
+          "transcript": "The final, and perhaps most difficult, hurdle in edge AI is not pure math, but physics: heat. On a mobile SoC like the Snapdragon 8 Gen 5, we are dealing with extreme power density. The system's thermal governor is constantly monitoring the Junction Temperature, or T-j. If that temperature hits ninety-five degrees Celsius, the governor will slash the NPU's frequency—sometimes dropping it from one point two gigahertz down to just four hundred and fifty megahertz. But there is a second, more restrictive limit known as the Skin Temperature Ceiling. On the newest high-end smartphones, if the outer chassis temperature exceeds forty-five degrees Celsius, the operating system enforces a strict four-watt power cap on the entire SoC to prevent burning the user. This causes a massive performance cliff, where a model running at sixty frames per second might suddenly drop to thirty frames after only a few minutes of heavy use. To counter this, 2026 engineers use a 'Burst-and-Sleep' strategy powered by Agentic Gating. We don't run the primary NPU constantly. Instead, we use an ultra-low-power micro-NPU, like the Qualcomm Sensing Hub, which consumes milliwatts to monitor the camera for movement or scene changes. Only when a significant event is detected does the system 'wake' the main NPU for a high-fidelity inference burst. This preserves the thermal budget, ensuring that when the user actually needs high performance, the device isn't already throttled to its floor. This co-design of hardware-aware software is what separates laboratory AI from reliable, real-world edge products."
+        },
+        {
+          "type": "essay",
+          "prompt": "You are designing an autonomous drone obstacle avoidance system using a hybrid CNN-ViT model. The drone must maintain 90 FPS for safety. However, thermal testing shows the NPU throttles from 1.0 GHz to 500 MHz after 2 minutes of flight. Propose a mitigation strategy using concepts like Agentic Gating, Mixed Precision, and Micro Tile Inferencing.",
+          "min_words": 150,
+          "max_words": 400,
+          "rubric": "1. Identification of the thermal bottleneck (20 points). 2. Application of Agentic Gating to reduce sustained load (30 points). 3. Use of Mixed Precision (INT4/INT8) to reduce power-per-op (30 points). 4. Explanation of how MTI reduces memory power (20 points)."
+        }
+      ]
+    }
+  ],
+  "summary_quiz": {
+    "type": "quiz",
+    "title": "Final Assessment: NPU-Accelerated Edge Inference",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Which architectural feature allows 2026 NPUs to eliminate up to 80% of energy consumption related to DRAM traffic?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Branch Prediction"
+          },
+          {
+            "id": "b",
+            "text": "Micro Tile Inferencing (MTI)"
+          },
+          {
+            "id": "c",
+            "text": "L1 Cache write-back loops"
+          },
+          {
+            "id": "d",
+            "text": "Global Memory Paging"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "MTI fuses layers and keeps intermediate results in SRAM, preventing the need to write back to the power-hungry LPDDR5X DRAM."
+      },
+      {
+        "type": "mcq",
+        "question": "In a Hybrid CNN-ViT architecture, what is the specific role of the 'CNN Stem'?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To provide global contextual understanding of the entire scene."
+          },
+          {
+            "id": "b",
+            "text": "To perform final classification using a fully connected layer."
+          },
+          {
+            "id": "c",
+            "text": "To extract high-resolution local features like edges and textures."
+          },
+          {
+            "id": "d",
+            "text": "To replace the Softmax layer with linear attention."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "CNN stems use depthwise convolutions to handle high-resolution spatial details where Transformers would be too computationally expensive."
+      },
+      {
+        "type": "mcq",
+        "question": "What is 'Skin Temperature Throttling' in the context of mobile SoC inference?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A hardware failure where the silicon melts at 45°C."
+          },
+          {
+            "id": "b",
+            "text": "A software cap enforced when the outer chassis becomes too hot for human contact."
+          },
+          {
+            "id": "c",
+            "text": "A mechanism to increase NPU voltage during cold weather."
+          },
+          {
+            "id": "d",
+            "text": "The temperature at which INT8 precision becomes unstable."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Modern OSs enforce a power cap (e.g., 4W) if the phone's exterior reaches roughly 45°C, even if the internal chip temperature (Tj) is within safe limits."
+      },
+      {
+        "type": "mcq",
+        "question": "How does AOT (Ahead-of-Time) compilation in OpenVINO 2026 improve the user experience?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It increases the peak TOPS of the NPU by 20%."
+          },
+          {
+            "id": "b",
+            "text": "It allows the model to run on CPUs without an NPU."
+          },
+          {
+            "id": "c",
+            "text": "It eliminates the initial startup delay (first-frame latency) by pre-compiling the model."
+          },
+          {
+            "id": "d",
+            "text": "It automatically converts FP32 models to INT4 without loss."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "AOT compilation bypasses the driver-level shader/kernel compilation that usually happens at runtime, making the application responsive immediately upon launch."
+      },
+      {
+        "type": "mcq",
+        "question": "Which memory standard provides the bandwidth necessary for 2026 flagship NPU performance?",
+        "options": [
+          {
+            "id": "a",
+            "text": "DDR4-3200"
+          },
+          {
+            "id": "b",
+            "text": "LPDDR5X-9600"
+          },
+          {
+            "id": "c",
+            "text": "SDR-SDRAM"
+          },
+          {
+            "id": "d",
+            "text": "HBM3 exclusively"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "LPDDR5X-9600 provides approximately 76.8 GB/s of bandwidth, which is the 2026 standard for high-end mobile SoCs like the A19 Pro."
+      },
+      {
+        "type": "mcq",
+        "question": "If a model uses INT4 weight-only quantization with 8-bit activations (W4A8), what is the primary benefit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It increases the mathematical precision of the model."
+          },
+          {
+            "id": "b",
+            "text": "It reduces the memory bandwidth requirement for loading model weights."
+          },
+          {
+            "id": "c",
+            "text": "It allows the model to bypass the NPU and run on the Sensing Hub."
+          },
+          {
+            "id": "d",
+            "text": "It eliminates the need for thermal management."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "W4A8 keeps weights in 4-bit, effectively halving the bandwidth required to fetch them from memory compared to INT8, while compute is performed at 8-bit to maintain accuracy."
+      }
+    ]
+  }
+}

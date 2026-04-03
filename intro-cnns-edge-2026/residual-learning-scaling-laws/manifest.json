@@ -1,0 +1,397 @@
+{
+  "id": "residual-learning-scaling-laws",
+  "title": "Residual Learning, Normalization, and Architecture Scaling Laws",
+  "week": 2,
+  "learning_objectives": [
+    "Apply skip connections and residual blocks to mitigate the vanishing gradient problem in deep networks",
+    "Evaluate the impact of Batch Normalization and Layer Normalization on training stability and convergence",
+    "Compare depthwise separable convolutions with standard convolutions in terms of FLOPs and parameter efficiency",
+    "Evaluate the Compound Scaling method used in EfficientNet to balance depth, width, and resolution"
+  ],
+  "segments": [
+    {
+      "id": "segment-1-degradation-problem",
+      "title": "The Depth Barrier and the Residual Solution",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "Welcome to week two. Today we address one of the most significant breakthroughs in deep learning history. Before the year 2015, the common wisdom was that deeper was always better. However, researchers hit a wall. When they tried to train very deep networks, say over 50 layers, they noticed something strange. It was not just that the networks stopped improving, they actually performed worse than shallower networks, even on training data. This was called the degradation problem. This is distinct from overfitting, where training error goes down but test error goes up. Here, even the training error was higher. The issue was twofold. First, the vanishing gradient problem meant that as the gradient was backpropagated, it shrank exponentially, leaving the early layers with virtually no signal to update their weights. Second, deep nonlinear transformations are mathematically difficult to optimize into simple identity mappings. In other words, if you add a layer to a network that is already doing well, it should be able to just pass the information through without changing it, but the optimizer struggles to find those specific weights. He and his colleagues at Microsoft Research proposed a radical fix, residual learning. Instead of asking a layer to learn the full underlying mapping, they asked it to learn just the difference, or the residual, between the input and the output. This is achieved through a shortcut or skip connection. This bypass allows the gradient to flow directly through the identity path, effectively keeping the path for gradient flow open even across hundreds of layers. By 2026, these bottleneck residual blocks have become the absolute standard for edge deployment, especially as they allow us to reduce computational load while maintaining the structural benefits of deep architecture.",
+          "audio_path": "audio/seg00_blk00.mp3",
+          "transcript": "Welcome to week two. Today we address one of the most significant breakthroughs in deep learning history. Before the year 2015, the common wisdom was that deeper was always better. However, researchers hit a wall. When they tried to train very deep networks, say over 50 layers, they noticed something strange. It was not just that the networks stopped improving, they actually performed worse than shallower networks, even on training data. This was called the degradation problem. This is distinct from overfitting, where training error goes down but test error goes up. Here, even the training error was higher. The issue was twofold. First, the vanishing gradient problem meant that as the gradient was backpropagated, it shrank exponentially, leaving the early layers with virtually no signal to update their weights. Second, deep nonlinear transformations are mathematically difficult to optimize into simple identity mappings. In other words, if you add a layer to a network that is already doing well, it should be able to just pass the information through without changing it, but the optimizer struggles to find those specific weights. He and his colleagues at Microsoft Research proposed a radical fix, residual learning. Instead of asking a layer to learn the full underlying mapping, they asked it to learn just the difference, or the residual, between the input and the output. This is achieved through a shortcut or skip connection. This bypass allows the gradient to flow directly through the identity path, effectively keeping the path for gradient flow open even across hundreds of layers. By 2026, these bottleneck residual blocks have become the absolute standard for edge deployment, especially as they allow us to reduce computational load while maintaining the structural benefits of deep architecture."
+        },
+        {
+          "type": "text",
+          "content": "## Understanding the Residual Mapping\n\nIn a traditional \"plain\" neural network, a layer or series of layers tries to learn a direct mapping denoted as $H(x)$. In a **Residual Network (ResNet)**, we rephrase the objective. We want the layers to learn the **residual function**:\n\n$$F(x) = H(x) - x$$\n\nRearranging this, the original mapping becomes:\n\n$$H(x) = F(x) + x$$\n\n### Why is this easier?\n- **Identity Mapping:** If the optimal transformation for a layer is to do nothing (the identity mapping), it is much easier for the optimizer to drive the weights in $F(x)$ toward zero than it is to find the exact combination of weights and non-linearities to recreate $x$ perfectly.\n- **Gradient Highway:** During backpropagation, the term $+x$ creates a direct path where the gradient can flow without being multiplied by small weight values. \n\n### Comparison to Highway Networks\nA common misconception is that ResNets are identical to **Highway Networks**. However, Highway Networks use *learned gating* (multiplicative gates) to control the flow of information. ResNets use a pure *identity shortcut* (additive). Empirically, the identity path is superior because it is \"always open,\" whereas gates in Highway Networks can close and re-introduce the vanishing gradient problem."
+        },
+        {
+          "type": "mcq",
+          "question": "What is the primary mathematical reason that residual blocks solve the 'degradation problem'?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They use multiplicative gates to prioritize important features."
+            },
+            {
+              "id": "b",
+              "text": "They force the network to learn a sparse representation by zeroing out redundant weights."
+            },
+            {
+              "id": "c",
+              "text": "The additive identity shortcut provides a path for gradients to flow without exponential decay."
+            },
+            {
+              "id": "d",
+              "text": "They reduce the number of parameters in each layer to avoid overfitting."
+            }
+          ],
+          "correct_id": "c",
+          "explanation": "Correct. The additive identity path ensures that gradients can flow through the network during backpropagation without being diminished by the repeated multiplications found in deep non-linear paths. Option A describes Highway Networks. Option B is incorrect as ResNets don't inherently enforce sparsity. Option D is incorrect; the degradation problem occurs even when the model isn't overfitting."
+        }
+      ]
+    },
+    {
+      "id": "segment-2-normalization",
+      "title": "Normalization: BatchNorm vs. LayerNorm for the Edge",
+      "blocks": [
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkNGQ0ZDIiAvPgoKICA8IS0tIFRlbnNvciBCb3ggU3RydWN0dXJlICgzRCBQcm9qZWN0aW9uKSAtLT4KICA8IS0tIEJhY2sgRmFjZSAtLT4KICA8cG9seWdvbiBwb2ludHM9IjMxMCwxMzAgNjEwLDEzMCA2MTAsMzkwIDMxMCwzOTAiIGZpbGw9IiNGMEYwRjAiIHN0cm9rZT0iI0JCQiIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDwhLS0gU2lkZSBGYWNlIChSaWdodCkgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSI1NTAsMTcwIDYxMCwxMzAgNjEwLDM5MCA1NTAsNDMwIiBmaWxsPSIjRThFOEU4IiBzdHJva2U9IiNCQkIiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8IS0tIFRvcCBGYWNlIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMjUwLDE3MCA1NTAsMTcwIDYxMCwxMzAgMzEwLDEzMCIgZmlsbD0iI0Y4RjhGOCIgc3Ryb2tlPSIjQkJCIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBGcm9udCBGYWNlIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMjUwLDE3MCA1NTAsMTcwIDU1MCw0MzAgMjUwLDQzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTk5IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KCiAgPCEtLSBJbnRlcm5hbCBHcmlkIExpbmVzIChTcGF0aWFsL0wgRGltZW5zaW9uIFNsYW50cykgLS0+CiAgPGxpbmUgeDE9IjI1MCIgeTE9IjE3MCIgeDI9IjMxMCIgeTI9IjEzMCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjI1MCIgeTE9IjQzMCIgeDI9IjMxMCIgeTI9IjM5MCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjU1MCIgeTE9IjE3MCIgeDI9IjYxMCIgeTI9IjEzMCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjU1MCIgeTE9IjQzMCIgeDI9IjYxMCIgeTI9IjM5MCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CgogIDwhLS0gR3JpZCBkaXZpc2lvbnMgZm9yIENoYW5uZWxzIChDKSAtLT4KICA8bGluZSB4MT0iMzEwIiB5MT0iMTcwIiB4Mj0iMzEwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iMzcwIiB5MT0iMTcwIiB4Mj0iMzcwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNDMwIiB5MT0iMTcwIiB4Mj0iNDMwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNDkwIiB5MT0iMTcwIiB4Mj0iNDkwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KCiAgPCEtLSBHcmlkIGRpdmlzaW9ucyBmb3IgQmF0Y2ggKE4pIC0tPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIyMjIiIHgyPSI1NTAiIHkyPSIyMjIiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIyNzQiIHgyPSI1NTAiIHkyPSIyNzQiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIzMjYiIHgyPSI1NTAiIHkyPSIzMjYiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIzNzgiIHgyPSI1NTAiIHkyPSIzNzgiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgoKICA8IS0tIE5vcm1hbGl6YXRpb24gU2xpY2VzIC0tPgogIAogIDwhLS0gTGF5ZXIgTm9ybWFsaXphdGlvbiBTbGljZSAoTWFya2VyIDQgcmVnaW9uKSAtIEhvcml6b250YWwgc2xhYiBhY3Jvc3MgQyBhbmQgTCBmb3Igb25lIHNhbXBsZSBOIC0tPgogIDwhLS0gVG9wIHN1cmZhY2Ugb2YgTE4gc2xhYiAtLT4KICA8cG9seWdvbiBwb2ludHM9IjI1MCwyNzQgNTUwLDI3NCA2MTAsMjM0IDMxMCwyMzQiIGZpbGw9IiNFMzVENUQiIG9wYWNpdHk9IjAuNCIgLz4KICA8IS0tIEZyb250IGZhY2Ugb2YgTE4gc2xhYiAtLT4KICA8cG9seWdvbiBwb2ludHM9IjI1MCwyNzQgNTUwLDI3NCA1NTAsMzI2IDI1MCwzMjYiIGZpbGw9IiNFMzVENUQiIG9wYWNpdHk9IjAuNSIgLz4KICA8IS0tIFNpZGUgZmFjZSAocmlnaHQpIG9mIExOIHNsYWIgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSI1NTAsMjc0IDYxMCwyMzQgNjEwLDI4NiA1NTAsMzI2IiBmaWxsPSIjRTM1RDVEIiBvcGFjaXR5PSIwLjYiIC8+CgogIDwhLS0gQmF0Y2ggTm9ybWFsaXphdGlvbiBTbGljZSAoTWFya2VyIDMgcmVnaW9uKSAtIFZlcnRpY2FsIHNsYWIgYWNyb3NzIE4gYW5kIEwgZm9yIG9uZSBjaGFubmVsIEMgLS0+CiAgPCEtLSBUb3Agc3VyZmFjZSBvZiBCTiBzbGFiIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzcwLDE3MCA0MzAsMTcwIDQ5MCwxMzAgNDMwLDEzMCIgZmlsbD0iIzRBOTBFMiIgb3BhY2l0eT0iMC40IiAvPgogIDwhLS0gRnJvbnQgZmFjZSBvZiBCTiBzbGFiIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzcwLDE3MCA0MzAsMTcwIDQzMCw0MzAgMzcwLDQzMCIgZmlsbD0iIzRBOTBFMiIgb3BhY2l0eT0iMC41IiAvPgogIDwhLS0gU2lkZSBmYWNlIChyaWdodCkgb2YgQk4gc2xhYiAtLT4KICA8cG9seWdvbiBwb2ludHM9IjQzMCwxNzAgNDkwLDEzMCA0OTAsMzkwIDQzMCw0MzAiIGZpbGw9IiM0QTkwRTIiIG9wYWNpdHk9IjAuNiIgLz4KCiAgPCEtLSBPdXRsaW5lIG9mIHRoZSB0ZW5zb3IgZm9yIGNsYXJpdHkgLS0+CiAgPHBhdGggZD0iTTI1MCwxNzAgTDU1MCwxNzAgTDU1MCw0MzAgTDI1MCw0MzAgWiBNNTUwLDE3MCBMNjEwLDEzMCBMNjEwLDM5MCBMNTUwLDQzMCBNNjEwLDEzMCBMMzEwLDEzMCBMMjUwLDE3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KCiAgPCEtLSBEaW1lbnNpb24gSW5kaWNhdG9yIEFycm93cyAtLT4KICA8IS0tIE4gRGltZW5zaW9uIChCYXRjaCkgLS0+CiAgPGxpbmUgeDE9IjIxMCIgeTE9IjE3MCIgeDI9IjIxMCIgeTI9IjQzMCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIiBtYXJrZXItc3RhcnQ9InVybCgjYXJyb3cpIiAvPgogIDwhLS0gQyBEaW1lbnNpb24gKENoYW5uZWwpIC0tPgogIDxsaW5lIHgxPSIyNTAiIHkxPSI0NjAiIHgyPSI1NTAiIHkyPSI0NjAiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgbWFya2VyLXN0YXJ0PSJ1cmwoI2Fycm93KSIgLz4KICA8IS0tIEwgRGltZW5zaW9uIChTcGF0aWFsKSAtLT4KICA8bGluZSB4MT0iNTgwIiB5MT0iNDMwIiB4Mj0iNjQwIiB5Mj0iMzkwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgLz4KCiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNCIgbWFya2VySGVpZ2h0PSI0IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzMzMyIgLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPCEtLSBOdW1iZXJlZCBNYXJrZXJzIC0tPgogIDwhLS0gTWFya2VyIDE6IEJhdGNoIERpbWVuc2lvbiAoTikgLS0+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjE2MCIgeT0iMzAwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4xPC90ZXh0PgoKICA8IS0tIE1hcmtlciAyOiBDaGFubmVsIERpbWVuc2lvbiAoQykgLS0+CiAgPGNpcmNsZSBjeD0iNjQwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjY0MCIgeT0iMzAwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBCYXRjaCBOb3JtYWxpemF0aW9uIFNsaWNlIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEyMCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNDogTGF5ZXIgTm9ybWFsaXphdGlvbiBTbGljZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSI0ODAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSI0ODAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjQ8L3RleHQ+Cjwvc3ZnPg==",
+          "instruction": "Identify the dimensions across which Batch Normalization and Layer Normalization operate within a 3D tensor representing (N: Batch, C: Channels, H*W: Spatial Features).",
+          "targets": [
+            {
+              "id": "t1",
+              "x_pct": 20.0,
+              "y_pct": 50.0,
+              "correct_label": "Batch Dimension (N)"
+            },
+            {
+              "id": "t2",
+              "x_pct": 80.0,
+              "y_pct": 50.0,
+              "correct_label": "Channel Dimension (C)"
+            },
+            {
+              "id": "t3",
+              "x_pct": 50.0,
+              "y_pct": 20.0,
+              "correct_label": "Batch Normalization Slice"
+            },
+            {
+              "id": "t4",
+              "x_pct": 50.0,
+              "y_pct": 80.0,
+              "correct_label": "Layer Normalization Slice"
+            }
+          ],
+          "word_bank": [
+            "Batch Dimension (N)",
+            "Channel Dimension (C)",
+            "Batch Normalization Slice",
+            "Layer Normalization Slice",
+            "Spatial Dimension (H/W)",
+            "Kernel Weight"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "## Comparative Normalization\n\nTo ensure stable training and faster convergence, modern architectures utilize normalization layers to combat **Internal Covariate Shift**—the phenomenon where the distribution of layer inputs changes as parameters of previous layers change.\n\n### 1. Batch Normalization (BN)\nBN calculates the mean ($\\mu_B$) and variance ($\\sigma_B^2$) across the entire mini-batch for each channel individually. \n- **Inference:** BN requires tracking running averages of mean and variance during training.\n- **Constraint:** It performs poorly with very small batch sizes (e.g., $N=1$ or $N=2$), as the statistics become noisy.\n\n### 2. Layer Normalization (LN)\nLN calculates statistics across all channel features for a single sample independently.\n- **Benefit:** It is entirely independent of the batch size.\n- **Edge AI (2026 Context):** In real-time edge inference, we often process a single image or video frame at a time (Batch Size = 1). BN is inefficient here because it requires loading pre-computed moving averages. LN is preferred for \"online\" inference and is a staple in CNN-Transformer hybrids like **ConvNeXt**.\n\n### Performance Data\nModern NPUs, such as the Snapdragon X Elite, show up to **30-40% better battery life** when using LN-based models for single-stream processing compared to BN-based equivalents that require complex statistic synchronization."
+        },
+        {
+          "type": "mcq",
+          "question": "Why is Layer Normalization often preferred over Batch Normalization for real-time edge deployment in 2026?",
+          "options": [
+            {
+              "id": "a",
+              "text": "LN reduces the total number of weights in the convolutional kernels."
+            },
+            {
+              "id": "b",
+              "text": "BN requires pre-computed statistics that are difficult to load for single-frame (batch size 1) inference."
+            },
+            {
+              "id": "c",
+              "text": "LN allows for much larger batch sizes during training on edge devices."
+            },
+            {
+              "id": "d",
+              "text": "BN is mathematically incompatible with ReLU activation functions."
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "Correct. BN relies on mini-batch statistics. At inference with a batch size of 1, it must use moving averages tracked during training. LN calculates statistics on the fly for each individual sample, making it more robust and efficient for the single-stream latency-sensitive tasks common on 2026 edge hardware."
+        }
+      ]
+    },
+    {
+      "id": "segment-3-dsc",
+      "title": "Efficiency through Factorization: Depthwise Separable Convolutions",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## Depthwise Separable Convolutions (DSC)\n\nStandard convolutions are computationally expensive because they perform spatial filtering and channel mixing simultaneously. **Depthwise Separable Convolutions** factorize this into two distinct steps to save FLOPs and parameters.\n\n1.  **Depthwise Convolution:** Apply a single $K \\times K$ filter to each input channel independently. This captures spatial features but ignores relationships between channels.\n2.  **Pointwise Convolution:** Apply a $1 \\times 1$ convolution to mix the information across channels.\n\n### The Efficiency Math\nGiven:\n- $M$: Input Channels\n- $N$: Output Channels\n- $K$: Kernel Size\n- $H, W$: Output Dimensions\n\n**Standard Conv FLOPs:** $M \\cdot N \\cdot K^2 \\cdot H \\cdot W$\n**DSC FLOPs:** $(M \\cdot K^2 \\cdot H \\cdot W) + (M \\cdot N \\cdot H \\cdot W)$\n\n**Reduction Ratio:**\n$$\\frac{\\text{DSC FLOPs}}{\\text{Standard FLOPs}} = \\frac{1}{N} + \frac{1}{K^2}$$\n\n### Worked Example\nAssume we have an input with $M=64$ channels, an output with $N=128$ channels, a $3 \\times 3$ kernel ($K=3$), and an output size of $112 \\times 112$.\n\n- **Standard Conv:** $64 \\times 128 \\times 9 \\times 12544 \\approx 924.7$ Million FLOPs.\n- **DSC (Depthwise):** $64 \\times 9 \\times 12544 \\approx 7.2$ Million FLOPs.\n- **DSC (Pointwise):** $64 \\times 128 \\times 12544 \\approx 102.8$ Million FLOPs.\n- **Total DSC:** $110.0$ Million FLOPs.\n\n**Result:** The DSC version is $\\approx 8.41$ times more efficient than the standard convolution."
+        },
+        {
+          "type": "essay",
+          "prompt": "While Depthwise Separable Convolutions (DSC) are mathematically more efficient in terms of FLOPs, some 2026 Neural Processing Units (NPUs) prefer 'Fused-MBConv' (standard convolutions) in the early layers of a network. Based on the research brief, explain the potential hardware-level bottleneck that causes this preference and how it affects architecture design.",
+          "min_words": 150,
+          "max_words": 300,
+          "rubric": "Explanation identifies the memory bandwidth bottleneck (25 points). Mentions the role of high channel counts in DSC (25 points). Explains the trade-off between theoretical FLOPs and actual hardware latency (25 points). Connects the concept to the Tan & Le (2021) finding on Fused-MBConv (25 points)."
+        }
+      ]
+    },
+    {
+      "id": "segment-4-efficientnet",
+      "title": "Scaling Laws and EfficientNet",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "As we design networks for different edge devices, from low-power drones to high-end smartphones, we often need to scale our models up or down. Historically, we did this naively. We either added more layers to make it deeper, added more channels to make it wider, or used higher-resolution input images. However, Tan and Le discovered in 2019 that these dimensions are not independent. If you increase the resolution of your input image, the network needs more layers to increase its receptive field and see the whole picture. It also needs more channels to capture the finer-grained patterns present in high-resolution data. This led to the Compound Scaling Method used in EfficientNet. Instead of picking one dimension to scale, they used a compound coefficient, often denoted by the Greek letter phi, to scale depth, width, and resolution simultaneously. They established a constraint where the product of the scaling factors ensures that if you increase the coefficient by one, the total FLOPs of the model approximately double. This principled approach allows EfficientNet to achieve much higher accuracy than traditional ResNets while using far fewer parameters. For instance, EfficientNet B7 can match the accuracy of massive ResNet models with 8 times fewer parameters. In 2026, we even see EfficientNet B0 models scaled with a coefficient of zero to fit the ultra-tight power envelopes of edge flight controllers, providing real-time obstacle avoidance on less than one watt of power.",
+          "audio_path": "audio/seg03_blk00.mp3",
+          "transcript": "As we design networks for different edge devices, from low-power drones to high-end smartphones, we often need to scale our models up or down. Historically, we did this naively. We either added more layers to make it deeper, added more channels to make it wider, or used higher-resolution input images. However, Tan and Le discovered in 2019 that these dimensions are not independent. If you increase the resolution of your input image, the network needs more layers to increase its receptive field and see the whole picture. It also needs more channels to capture the finer-grained patterns present in high-resolution data. This led to the Compound Scaling Method used in EfficientNet. Instead of picking one dimension to scale, they used a compound coefficient, often denoted by the Greek letter phi, to scale depth, width, and resolution simultaneously. They established a constraint where the product of the scaling factors ensures that if you increase the coefficient by one, the total FLOPs of the model approximately double. This principled approach allows EfficientNet to achieve much higher accuracy than traditional ResNets while using far fewer parameters. For instance, EfficientNet B7 can match the accuracy of massive ResNet models with 8 times fewer parameters. In 2026, we even see EfficientNet B0 models scaled with a coefficient of zero to fit the ultra-tight power envelopes of edge flight controllers, providing real-time obstacle avoidance on less than one watt of power."
+        },
+        {
+          "type": "text",
+          "content": "## The Compound Scaling Formulas\n\nEfficientNet scales the network dimensions using a compound coefficient $\\phi$:\n\n1. **Depth:** $d = \\alpha^\\phi$\n2. **Width:** $w = \\beta^\\phi$\n3. **Resolution:** $r = \\gamma^\\phi$\n\n### Constraints\nThe constants $\\alpha, \\beta, \\gamma$ are determined by a small grid search on the original model. They must satisfy:\n$$\\alpha \\cdot \\beta^2 \\cdot \\gamma^2 \\approx 2$$\n$$\\alpha \\ge 1, \\beta \\ge 1, \\gamma \\ge 1$$\n\n### Why $\\beta^2$ and $\\gamma^2$?\nDoubling the depth doubles the FLOPs. However, doubling the width or resolution **quadruples** the FLOPs (hence the squared terms). By following this rule, every integer increase in $\\phi$ doubles the total computational cost in a balanced way.\n\n| Model | Top-1 Accuracy | Parameters | \n| :--- | :--- | :--- |\n| ResNet-152 | 77.8% | 60M |\n| EfficientNet-B0 | 77.1% | 5.3M |\n| EfficientNet-B7 | 84.3% | 66M |\n\n*Note: EfficientNet-B0 provides ResNet-152 level performance with 11x fewer parameters.*"
+        },
+        {
+          "type": "mcq",
+          "question": "According to the Compound Scaling law, if we want to double the FLOPs of a model, why do we scale the width ($w$) by $\\beta^\\phi$ rather than just $\\beta$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Width is a 1D property and does not affect FLOPs exponentially."
+            },
+            {
+              "id": "b",
+              "text": "Scaling width and resolution has a squared effect on FLOPs, so they must be balanced via the compound coefficient."
+            },
+            {
+              "id": "c",
+              "text": "Width scaling is only necessary for Transformer architectures, not CNNs."
+            },
+            {
+              "id": "d",
+              "text": "Using a compound coefficient is just a heuristic and has no mathematical basis in FLOP calculation."
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "Correct. In a convolution, the width (number of channels) affects both the input and output dimensions of the operation, leading to a squared increase in FLOPs. The compound scaling method uses the coefficient $\\phi$ to ensure that depth, width, and resolution are scaled in a way that predictably increases total computation while maintaining architectural balance."
+        }
+      ]
+    },
+    {
+      "id": "segment-5-applications",
+      "title": "Case Studies: Edge AI in 2026",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## Real-world Applications\n\n### 1. MobileNetV3 and Video Calls\nIn 2026, background blur in video calls is executed on NPUs using **MobileNetV3**. This model utilizes DSC and **Hard-Swish** activations to achieve sub-5ms latency on hardware like the Apple M4. The efficiency of DSC allows these devices to run background blur for hours without overheating.\n\n### 2. ConvNeXt in Medical Imaging\nMedical imaging (MRI, CT scans) often deals with high-resolution 3D data. The memory overhead is so high that batch sizes are typically restricted to 1. **ConvNeXt** uses **Layer Normalization** and large $7 \\times 7$ kernels to achieve high accuracy in these environments where Batch Normalization would fail to converge.\n\n### 3. Drone Navigation\nAutonomous drones use **EfficientNet-B0** scaled down for ultra-low power envelopes. By using the scaling laws to reduce $\\phi$ below 1, engineers can fit complex object detection into the **1-watt** power budget required by flight controllers for obstacle avoidance."
+        },
+        {
+          "type": "quiz",
+          "title": "Summary quiz",
+          "questions": [
+            {
+              "type": "mcq",
+              "question": "In the context of 2026 hardware, why might a developer choose ConvNeXt over a traditional ResNet for medical MRI analysis?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "ConvNeXt uses Batch Normalization which is faster on GPUs."
+                },
+                {
+                  "id": "b",
+                  "text": "ConvNeXt uses Layer Normalization, which is more stable for the small batch sizes required by high-memory 3D data."
+                },
+                {
+                  "id": "c",
+                  "text": "ResNet lacks the ability to process 3D images."
+                },
+                {
+                  "id": "d",
+                  "text": "ConvNeXt is a Transformer model and does not use convolutions."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Correct. High-resolution medical data often necessitates a batch size of 1 due to memory constraints. ConvNeXt's use of Layer Normalization makes it independent of batch size, whereas ResNet's Batch Normalization would struggle with the resulting noise."
+            },
+            {
+              "type": "mcq",
+              "question": "What is a 'Bottleneck' residual block typically composed of in 2026 edge models?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A single 5x5 convolution followed by a pooling layer."
+                },
+                {
+                  "id": "b",
+                  "text": "A 1x1 convolution, followed by a 3x3 convolution, followed by another 1x1 convolution."
+                },
+                {
+                  "id": "c",
+                  "text": "Multiple 3x3 convolutions without any skip connections."
+                },
+                {
+                  "id": "d",
+                  "text": "A series of fully connected layers with dropout."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Correct. The bottleneck structure ($1 \\times 1 \\rightarrow 3 \\times 3 \\rightarrow 1 \\times 1$) is designed to reduce the number of channels (and thus FLOPs) before the expensive $3 \\times 3$ operation, and then restore them afterward."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary_quiz": {
+    "type": "quiz",
+    "title": "Final Review: Deep Learning Architectures",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Which problem does the identity skip connection primarily address?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Overfitting on small datasets."
+          },
+          {
+            "id": "b",
+            "text": "The degradation problem and vanishing gradients in deep networks."
+          },
+          {
+            "id": "c",
+            "text": "The high memory usage of large batch sizes."
+          },
+          {
+            "id": "d",
+            "text": "The inability of kernels to capture spatial features."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Correct. Skip connections allow gradients to flow through deep networks without being multiplied by small weight values, preventing the degradation in training accuracy seen in deep 'plain' networks."
+      },
+      {
+        "type": "mcq",
+        "question": "Calculate the approximate reduction in FLOPs if you replace a standard $3 \\times 3$ convolution with a Depthwise Separable Convolution in a layer with a large number of output channels ($N$).",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 times reduction"
+          },
+          {
+            "id": "b",
+            "text": "3 times reduction"
+          },
+          {
+            "id": "c",
+            "text": "9 times reduction"
+          },
+          {
+            "id": "d",
+            "text": "27 times reduction"
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Correct. The reduction ratio is $1/N + 1/K^2$. For a large $N$, the $1/N$ term becomes negligible, and for $K=3$, the ratio is roughly $1/3^2 = 1/9$, meaning a 9x reduction."
+      },
+      {
+        "type": "mcq",
+        "question": "In the EfficientNet compound scaling formula, why are $\\beta$ and $\\gamma$ squared but $\\alpha$ is not?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because depth has a linear effect on FLOPs, while width and resolution have a quadratic effect."
+          },
+          {
+            "id": "b",
+            "text": "Because width and resolution are more important than depth."
+          },
+          {
+            "id": "c",
+            "text": "It is a typo in the original research paper."
+          },
+          {
+            "id": "d",
+            "text": "Because depth scaling requires more memory than width scaling."
+          }
+        ],
+        "correct_id": "a",
+        "explanation": "Correct. Doubling depth ($d$) doubles the number of operations. However, doubling width ($w$) doubles both input and output channels (2x2), and doubling resolution ($r$) doubles both height and width (2x2), both of which result in a 4x (quadratic) increase in FLOPs."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the primary drawback of using Batch Normalization in an 'online' inference scenario on an edge device?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It requires more parameters than Layer Normalization."
+          },
+          {
+            "id": "b",
+            "text": "It fails to normalize activations correctly when the batch size is 1."
+          },
+          {
+            "id": "c",
+            "text": "It can only be used with sigmoid activation functions."
+          },
+          {
+            "id": "d",
+            "text": "It is mathematically impossible to implement on an NPU."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Correct. Batch Normalization depends on batch statistics. In online inference (batch size 1), the statistics of a single sample are not representative, forcing the model to rely on moving averages which can be inefficient and less accurate than the sample-independent statistics of Layer Normalization."
+      },
+      {
+        "type": "mcq",
+        "question": "Which of the following is NOT a step in a Depthwise Separable Convolution?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Applying one $K \\times K$ filter per input channel."
+          },
+          {
+            "id": "b",
+            "text": "A $1 \\times 1$ pointwise convolution."
+          },
+          {
+            "id": "c",
+            "text": "A 3D convolution that mixes spatial and channel information simultaneously."
+          },
+          {
+            "id": "d",
+            "text": "Mixing information across channels after spatial filtering."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Correct. DSC specifically avoids the 3D convolution that mixes spatial and channel info simultaneously, factorizing it into two separate, more efficient steps."
+      },
+      {
+        "type": "mcq",
+        "question": "A network with 56 layers shows higher training error than a 20-layer network of the same architecture type. This is an example of:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Overfitting"
+          },
+          {
+            "id": "b",
+            "text": "The degradation problem"
+          },
+          {
+            "id": "c",
+            "text": "Exploding gradients"
+          },
+          {
+            "id": "d",
+            "text": "Data leakage"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Correct. The degradation problem refers to the phenomenon where increasing depth leads to higher training error, indicating that the model is becoming harder to optimize despite having more representational capacity."
+      }
+    ]
+  }
+}

@@ -1,0 +1,2063 @@
+{
+  "id": "intro-cnns-edge-2026",
+  "topic": "Intro to CNNs",
+  "description": "Convolutional Neural Networks: How they work at the edge in 2026",
+  "difficulty": "university",
+  "duration_weeks": 5,
+  "lectures": [
+    {
+      "id": "spatial-hierarchies-convolutional-mechanics",
+      "title": "Spatial Hierarchies and the Mechanics of the Convolutional Layer",
+      "week": 1,
+      "learning_objectives": [
+        "Explain the mathematical operation of 2D convolution and its role in spatial feature extraction",
+        "Calculate output dimensions and parameter counts for layers given specific kernels, strides, and padding",
+        "Distinguish between translational invariance and translational equivariance in vision systems",
+        "Analyse the computational advantages of weight sharing compared to fully connected layers"
+      ],
+      "segments": [
+        {
+          "id": "bio-foundations",
+          "title": "Biological Foundations and Local Connectivity",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "To understand why modern vision systems work the way they do, we have to look back to nineteen sixty two. David Hubel and Torsten Wiesel performed groundbreaking experiments on the primary visual cortex of cats. They discovered that neurons in the visual system do not just look at the whole world at once. Instead, individual neurons are only sensitive to very specific, small sub regions of the visual field. They called these regions receptive fields. Some neurons, which they termed simple cells, were especially picky, firing only when they saw an edge or a line at a specific orientation. This biological discovery is the direct ancestor of the convolutional layer. In a standard fully connected neural network, every neuron in one layer talks to every single pixel in the input image. If you have a high resolution image, that is millions of connections for just one neuron. But in a convolutional neural network, we adopt the biological strategy of local connectivity. Each output neuron only looks at a small patch of the input, like a three by three or five by five pixel square. This allows the network to focus on extracting local features like edges, blobs, and orientations in the early layers, mirroring how the mammalian brain begins the process of sight. By stacking these layers, we allow the network to slowly build a complex understanding of the image, moving from simple lines to textures, then to parts of objects, and finally to the objects themselves.",
+              "audio_path": null,
+              "transcript": "To understand why modern vision systems work the way they do, we have to look back to nineteen sixty two. David Hubel and Torsten Wiesel performed groundbreaking experiments on the primary visual cortex of cats. They discovered that neurons in the visual system do not just look at the whole world at once. Instead, individual neurons are only sensitive to very specific, small sub regions of the visual field. They called these regions receptive fields. Some neurons, which they termed simple cells, were especially picky, firing only when they saw an edge or a line at a specific orientation. This biological discovery is the direct ancestor of the convolutional layer. In a standard fully connected neural network, every neuron in one layer talks to every single pixel in the input image. If you have a high resolution image, that is millions of connections for just one neuron. But in a convolutional neural network, we adopt the biological strategy of local connectivity. Each output neuron only looks at a small patch of the input, like a three by three or five by five pixel square. This allows the network to focus on extracting local features like edges, blobs, and orientations in the early layers, mirroring how the mammalian brain begins the process of sight. By stacking these layers, we allow the network to slowly build a complex understanding of the image, moving from simple lines to textures, then to parts of objects, and finally to the objects themselves."
+            },
+            {
+              "type": "text",
+              "content": "## From Biology to Architecture\n\nThe research by **Hubel & Wiesel (1962)** provided the blueprint for the **Neocognitron** (Fukushima, 1980), which eventually evolved into the modern Convolutional Neural Network (CNN). The key takeaway is the transition from global to local processing.\n\n### Key Concepts:\n- **Receptive Field**: The specific region of the input space that a particular feature (neuron) is looking at.\n- **Local Connectivity**: Unlike Fully Connected (FC) layers, where each output is a function of all inputs, a convolutional output is a function of only a small, local neighborhood.\n- **Hierarchical Feature Extraction**:\n    1. **Low-level**: Edges, corners, color gradients.\n    2. **Mid-level**: Textures, patterns, object parts (e.g., a wheel or an eye).\n    3. **High-level**: Full objects, scenes, and semantic categories."
+            }
+          ]
+        },
+        {
+          "id": "mechanics-convolution",
+          "title": "The Mechanics of 2D Convolution",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "### The Sliding Window Operation\n\nIn deep learning, the term \"convolution\" is used, but the operation performed is technically **cross-correlation**. A **kernel** (or filter)—a small matrix of learnable weights—slides across the input image. \n\nAt every possible position $(i, j)$, the network performs a **Multiply-Accumulate (MAC)** operation:\n1.  Take the kernel and place it over a patch of the input (the local receptive field).\n2.  Perform element-wise multiplication between the kernel weights and the input pixel values.\n3.  Sum all these products together and add a **bias** term.\n4.  The result is a single scalar value stored in the **output feature map**.\n\n$$\\text{Output}(i, j) = \\sum_{m} \\sum_{n} \\text{Input}(i+m, j+n) \\times \\text{Kernel}(m, n) + \\text{bias}$$\n\n**Note on Terminology**: Mathematical convolution involves flipping the kernel $180^\\circ$ before the sliding window. Since the weights are learned through backpropagation, the network simply learns the \"flipped\" weights anyway, making the mathematical distinction functionally irrelevant in deep learning libraries like PyTorch or TensorFlow."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNGQUZBRkEiIC8+CiAgCiAgPCEtLSBQcm9qZWN0aW9uIExpbmVzIChCb3R0b20gTGF5ZXIpIC0tPgogIDxwYXRoIGQ9Ik0gMTQwIDE4MCBMIDM1NSAxMzUgTSAyNjAgMTgwIEwgNDQ1IDEzNSBNIDI2MCAzMDAgTCA0NDUgMjI1IE0gMTQwIDMwMCBMIDM1NSAyMjUiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI0LDIiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNiIgLz4KICA8cGF0aCBkPSJNIDM1NSAxMzUgTCA2NjAgMjgwIE0gNDQ1IDEzNSBMIDcwMCAyODAgTSA0NDUgMjI1IEwgNzAwIDMyMCBNIDM1NSAyMjUgTCA2NjAgMzIwIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCwyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjYiIC8+CgogIDwhLS0gSW5wdXQgSW1hZ2UgR3JpZCAtLT4KICA8cmVjdCB4PSI2MCIgeT0iMTAwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjI4MCIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBWZXJ0aWNhbCBMaW5lcyAtLT4KICA8cGF0aCBkPSJNIDEwMCAxMDAgViAzODAgTSAxNDAgMTAwIFYgMzgwIE0gMTgwIDEwMCBWIDM4MCBNIDIyMCAxMDAgViAzODAgTSAyNjAgMTAwIFYgMzgwIE0gMzAwIDEwMCBWIDM4MCIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBIb3Jpem9udGFsIExpbmVzIC0tPgogIDxwYXRoIGQ9Ik0gNjAgMTQwIEggMzQwIE0gNjAgMTgwIEggMzQwIE0gNjAgMjIwIEggMzQwIE0gNjAgMjYwIEggMzQwIE0gNjAgMzAwIEggMzQwIE0gNjAgMzQwIEggMzQwIiBzdHJva2U9IiNDQkQ1RTEiIHN0cm9rZS13aWR0aD0iMSIgLz4KICAKICA8IS0tIExvY2FsIFJlY2VwdGl2ZSBGaWVsZCBIaWdobGlnaHQgLS0+CiAgPHJlY3QgeD0iMTQwIiB5PSIxODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjRkVGM0M3IiBmaWxsLW9wYWNpdHk9IjAuNiIgc3Ryb2tlPSIjRjU5RTBCIiBzdHJva2Utd2lkdGg9IjIiIC8+CgogIDwhLS0gS2VybmVsIC8gRmlsdGVyIEdyaWQgLS0+CiAgPHJlY3QgeD0iMzU1IiB5PSIxMzUiIHdpZHRoPSI5MCIgaGVpZ2h0PSI5MCIgZmlsbD0iI0RDRkNFNyIgc3Ryb2tlPSIjMjJDNTVFIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHBhdGggZD0iTSAzODUgMTM1IFYgMjI1IE0gNDE1IDEzNSBWIDIyNSIgc3Ryb2tlPSIjMjJDNTVFIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPHBhdGggZD0iTSAzNTUgMTY1IEggNDQ1IE0gMzU1IDE5NSBIIDQ0NSIgc3Ryb2tlPSIjMjJDNTVFIiBzdHJva2Utd2lkdGg9IjEiIC8+CgogIDwhLS0gT3V0cHV0IEZlYXR1cmUgTWFwIEdyaWQgLS0+CiAgPHJlY3QgeD0iNTgwIiB5PSIyMDAiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRkRGNEZGIiBzdHJva2U9IiNBODU1RjciIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8IS0tIFZlcnRpY2FsIExpbmVzIC0tPgogIDxwYXRoIGQ9Ik0gNjIwIDIwMCBWIDQwMCBNIDY2MCAyMDAgViA0MDAgTSA3MDAgMjAwIFYgNDAwIE0gNzQwIDIwMCBWIDQwMCIgc3Ryb2tlPSIjRDhCNEZFIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBIb3Jpem9udGFsIExpbmVzIC0tPgogIDxwYXRoIGQ9Ik0gNTgwIDI0MCBIIDc4MCBNIDU4MCAyODAgSCA3ODAgTSA1ODAgMzIwIEggNzgwIE0gNTgwIDM2MCBIIDc4MCIgc3Ryb2tlPSIjRDhCNEZFIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgCiAgPCEtLSBUYXJnZXQgT3V0cHV0IFBpeGVsIEhpZ2hsaWdodCAtLT4KICA8cmVjdCB4PSI2NjAiIHk9IjI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRDhCNEZFIiBzdHJva2U9IiNBODU1RjciIHN0cm9rZS13aWR0aD0iMiIgLz4KCiAgPCEtLSBTbGlkaW5nIFdpbmRvdyBBcnJvdyAtLT4KICA8cGF0aCBkPSJNIDMwMCAxMjAgTCAzMzAgMTIwIiBzdHJva2U9IiM2NDc0OEIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3doZWFkIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iMCIgcmVmWT0iMy41IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAgMCwgMTAgMy41LCAwIDciIGZpbGw9IiM2NDc0OEIiIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CgogIDwhLS0gTnVtYmVyZWQgTWFya2VycyAtLT4KICA8IS0tIE1hcmtlciAxOiBJbnB1dCBJbWFnZSAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMTIwIiB5PSIzMDAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjE8L3RleHQ+CiAgCiAgPCEtLSBNYXJrZXIgMjogTG9jYWwgUmVjZXB0aXZlIEZpZWxkIC0tPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjI0MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIyMDAiIHk9IjI0MCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+MjwvdGV4dD4KICAKICA8IS0tIE1hcmtlciAzOiBLZXJuZWwgLyBGaWx0ZXIgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMTgwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4zPC90ZXh0PgogIAogIDwhLS0gTWFya2VyIDQ6IE91dHB1dCBGZWF0dXJlIE1hcCAtLT4KICA8Y2lyY2xlIGN4PSI2ODAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNjgwIiB5PSIzMDAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjQ8L3RleHQ+Cjwvc3ZnPg==",
+              "instruction": "Identify the components of the 2D convolution sliding window operation.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 15.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Input Image"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 25.0,
+                  "y_pct": 40.0,
+                  "correct_label": "Local Receptive Field"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 50.0,
+                  "y_pct": 30.0,
+                  "correct_label": "Kernel / Filter"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 85.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Output Feature Map"
+                }
+              ],
+              "word_bank": [
+                "Input Image",
+                "Local Receptive Field",
+                "Kernel / Filter",
+                "Output Feature Map",
+                "Fully Connected Layer",
+                "Pooling Layer"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spatial-math",
+          "title": "Calculating Dimensions and Parameters",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "### Quantitative Mechanics\n\nDesigning a CNN requires precise calculation of the spatial dimensions and the memory footprint (parameters). \n\n#### 1. Output Dimension Formula\nTo determine the size of the feature map after a convolution, use the following formula for an input size $I$, kernel size $K$, stride $S$, and padding $P$:\n\n$$O = \\left\\lfloor \\frac{I - K + 2P}{S} \\right\\rfloor + 1$$\n\n#### 2. Parameter Count Formula\nFor a layer with $C_{in}$ input channels, $C_{out}$ output channels (number of filters), and a kernel size of $K \\times K$:\n\n$$\\text{Parameters} = \\left[ (K \\times K \\times C_{in}) + 1 \\right] \\times C_{out}$$\n\n### Worked Example\n**Scenario**: A standard first layer processing a $224 \\times 224$ RGB image.\n- **Input**: $224 \\times 224 \\times 3$\n- **Layer**: 64 filters, kernel size $7 \\times 7$, stride 2, padding 3.\n\n**Step 1: Calculate Output Width/Height**\n$$O = \\left\\lfloor \\frac{224 - 7 + (2 \\times 3)}{2} \\right\\rfloor + 1 = \\left\\lfloor \\frac{223}{2} \\right\\rfloor + 1 = 111 + 1 = 112$$\n*Resulting Feature Map: $112 \\times 112$.*\n\n**Step 2: Calculate Parameters**\n$$\\text{Params} = [ (7 \\times 7 \\times 3) + 1 ] \\times 64 = [ 147 + 1 ] \\times 64 = 9,472$$\n\n**Comparison**: A fully connected layer mapping that same input to the same number of output activations would require roughly **120 billion parameters**. This reduction is the heart of CNN efficiency."
+            },
+            {
+              "type": "mcq",
+              "question": "If you have an input of $32 \\times 32$, use a $3 \\times 3$ kernel with a stride of 1 and no padding ($P=0$), what is the output dimension?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "$32 \\times 32$"
+                },
+                {
+                  "id": "b",
+                  "text": "$30 \\times 30$"
+                },
+                {
+                  "id": "c",
+                  "text": "$31 \\times 31$"
+                },
+                {
+                  "id": "d",
+                  "text": "$28 \\times 28$"
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Using the formula: $O = (32 - 3 + 2(0))/1 + 1 = 29 + 1 = 30$. Without padding, the output size shrinks because the kernel cannot 'center' on the edge pixels without going out of bounds."
+            }
+          ]
+        },
+        {
+          "id": "equivariance-invariance",
+          "title": "Translational Equivariance vs. Invariance",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "One of the most misunderstood aspects of convolutional layers is how they handle movement within an image. There is a common misconception that CNNs are naturally invariant to translation, meaning the network doesn't care where an object is. This is not strictly true for the convolutional layer itself. What the convolutional layer actually possesses is a property called translational equivariance. This means if the input shifts, the output activation in the feature map shifts by the exact same amount. If you are building an autonomous vehicle and a pedestrian moves five pixels to the left in the camera frame, the high activation signal representing that pedestrian in the feature map will also move five pixels to the left. This is incredibly useful because it preserves the spatial structure of the scene. So where does invariance come from? Invariance is the ability of the system to produce the exact same label regardless of position. If you want the network to simply say 'pedestrian' no matter where they are, you usually have to discard the spatial information. This is done later in the network architecture through pooling layers or global average pooling. These operations summarize the presence of a feature across a region, effectively saying, 'I found a pedestrian somewhere in this area.' Understanding the difference is vital: convolution provides equivariance, while pooling provides invariance.",
+              "audio_path": null,
+              "transcript": "One of the most misunderstood aspects of convolutional layers is how they handle movement within an image. There is a common misconception that CNNs are naturally invariant to translation, meaning the network doesn't care where an object is. This is not strictly true for the convolutional layer itself. What the convolutional layer actually possesses is a property called translational equivariance. This means if the input shifts, the output activation in the feature map shifts by the exact same amount. If you are building an autonomous vehicle and a pedestrian moves five pixels to the left in the camera frame, the high activation signal representing that pedestrian in the feature map will also move five pixels to the left. This is incredibly useful because it preserves the spatial structure of the scene. So where does invariance come from? Invariance is the ability of the system to produce the exact same label regardless of position. If you want the network to simply say 'pedestrian' no matter where they are, you usually have to discard the spatial information. This is done later in the network architecture through pooling layers or global average pooling. These operations summarize the presence of a feature across a region, effectively saying, 'I found a pedestrian somewhere in this area.' Understanding the difference is vital: convolution provides equivariance, while pooling provides invariance."
+            },
+            {
+              "type": "essay",
+              "prompt": "Explain why translational equivariance is a desirable property for an object detection system (like YOLO) used in autonomous driving, and contrast it with the goal of translational invariance in a simple image classification task.",
+              "min_words": 150,
+              "max_words": 350,
+              "rubric": "1. Correct definition of translational equivariance (30 points). 2. Application to object detection / bounding boxes (30 points). 3. Contrast with classification invariance (20 points). 4. Use of appropriate technical terminology (20 points)."
+            }
+          ]
+        },
+        {
+          "id": "weight-sharing-efficiency",
+          "title": "Computational Advantages: Weight Sharing and Sparsity",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "### Why CNNs Scale\n\nCNNs are far more efficient than Fully Connected (FC) networks for two primary reasons:\n\n#### 1. Weight Sharing\nIn a convolutional layer, the **same weights** (the kernel) are reused for every position in the image. This is based on the assumption of **stationary statistics**: if a vertical edge detector is useful in the top-left corner of an image, it is likely just as useful in the bottom-right corner. \n- **Memory Efficiency**: Instead of learning a separate detector for every pixel location, we learn one detector and apply it everywhere.\n\n#### 2. Sparsity of Connections\nIn an FC layer, every output neuron is connected to every input pixel. In a CNN, an output neuron is only connected to $K \\times K$ pixels. This **sparsity** reduces the number of Multiply-Accumulate (MAC) operations significantly.\n\n### Hardware Impact\nModern **Neural Processing Units (NPUs)**, such as the Apple M4 or ARM Ethos-U series, are specifically architected to accelerate these MAC operations. Because convolution uses a fixed, predictable memory access pattern (sliding window), hardware can pre-fetch data into cache, achieving up to **10x higher energy efficiency** than a CPU performing the same calculations."
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "What core assumption justifies the use of weight sharing in CNNs?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "The input images are always square."
+                    },
+                    {
+                      "id": "b",
+                      "text": "Stationary statistics: features are useful regardless of their location."
+                    },
+                    {
+                      "id": "c",
+                      "text": "The network will eventually be converted to a fully connected layer."
+                    },
+                    {
+                      "id": "d",
+                      "text": "Padding will be applied to keep the image size constant."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Weight sharing assumes that a feature (like an edge) detected in one part of the image is relevant in any other part."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Why is 'padding' used in convolutional layers?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "To increase the number of parameters in the model."
+                    },
+                    {
+                      "id": "b",
+                      "text": "To ensure edge pixels are processed as many times as central pixels."
+                    },
+                    {
+                      "id": "c",
+                      "text": "To convert the operation into cross-correlation."
+                    },
+                    {
+                      "id": "d",
+                      "text": "To allow the kernel to rotate during the sliding window."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Without padding, pixels at the borders are 'touched' fewer times than central pixels, leading to information loss at the boundaries. Padding also helps maintain spatial dimensions."
+                },
+                {
+                  "type": "mcq",
+                  "question": "An output neuron in a CNN layer with a $5 \\times 5$ kernel is connected to how many input pixels?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "All pixels in the input image."
+                    },
+                    {
+                      "id": "b",
+                      "text": "25"
+                    },
+                    {
+                      "id": "c",
+                      "text": "5"
+                    },
+                    {
+                      "id": "d",
+                      "text": "It depends on the stride."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Due to local connectivity, each output neuron only connects to the $5 \\times 5$ patch (25 pixels) in its receptive field."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Which hardware component is specifically optimized for MAC operations in convolution?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Standard RISC CPU"
+                    },
+                    {
+                      "id": "b",
+                      "text": "Neural Processing Unit (NPU)"
+                    },
+                    {
+                      "id": "c",
+                      "text": "SRAM module"
+                    },
+                    {
+                      "id": "d",
+                      "text": "Hard Disk Drive"
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "NPUs are specialized hardware designed to handle the high-throughput Multiply-Accumulate operations central to CNNs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "effective-receptive-field",
+          "title": "Hierarchies and the Effective Receptive Field",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "While we have established that a single three by three kernel only sees nine pixels, the magic of CNNs happens when we stack them. This brings us to the concept of the Effective Receptive Field, or ERF. Imagine Layer One has a three by three kernel. Each neuron there sees a three by three patch of pixels. Now, imagine Layer Two also has a three by three kernel. But this kernel is looking at the output of Layer One. Because each point in Layer One already represents a three by three area of the original image, a neuron in Layer Two actually sees a five by five area of the original pixels. As we go deeper and deeper into the network, the Effective Receptive Field grows. By the time you reach the final layers of a deep network like ResNet or MobileNet, a single activation might have an ERF that covers the entire two hundred and twenty four pixel width of the input image. This hierarchical structure is what allows a network to understand context. A small receptive field in the first layer might see a curve; a larger receptive field in the middle layers sees that curve as part of a circle; and the final layer's massive receptive field understands that the circle is a wheel on a car. This spatial hierarchy is fundamental to how computer vision systems resolve the ambiguity of individual pixels into the clarity of object recognition.",
+              "audio_path": null,
+              "transcript": "While we have established that a single three by three kernel only sees nine pixels, the magic of CNNs happens when we stack them. This brings us to the concept of the Effective Receptive Field, or ERF. Imagine Layer One has a three by three kernel. Each neuron there sees a three by three patch of pixels. Now, imagine Layer Two also has a three by three kernel. But this kernel is looking at the output of Layer One. Because each point in Layer One already represents a three by three area of the original image, a neuron in Layer Two actually sees a five by five area of the original pixels. As we go deeper and deeper into the network, the Effective Receptive Field grows. By the time you reach the final layers of a deep network like ResNet or MobileNet, a single activation might have an ERF that covers the entire two hundred and twenty four pixel width of the input image. This hierarchical structure is what allows a network to understand context. A small receptive field in the first layer might see a curve; a larger receptive field in the middle layers sees that curve as part of a circle; and the final layer's massive receptive field understands that the circle is a wheel on a car. This spatial hierarchy is fundamental to how computer vision systems resolve the ambiguity of individual pixels into the clarity of object recognition."
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Comprehensive Review: Convolutional Mechanics",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "In a CNN, the property $f(T(x)) = T(f(x))$ refers to:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Translational Invariance"
+              },
+              {
+                "id": "b",
+                "text": "Translational Equivariance"
+              },
+              {
+                "id": "c",
+                "text": "Weight Sharing"
+              },
+              {
+                "id": "d",
+                "text": "Local Connectivity"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Equivariance means the output transforms (shifts) in the same way as the input."
+          },
+          {
+            "type": "mcq",
+            "question": "Calculate the number of parameters for a $3 \\times 3$ convolutional layer with 16 input channels and 32 output channels (including bias).",
+            "options": [
+              {
+                "id": "a",
+                "text": "4,608"
+              },
+              {
+                "id": "b",
+                "text": "4,640"
+              },
+              {
+                "id": "c",
+                "text": "2,304"
+              },
+              {
+                "id": "d",
+                "text": "512"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "$[(3 \\times 3 \\times 16) + 1] \\times 32 = [144 + 1] \\times 32 = 145 \\times 32 = 4,640$."
+          },
+          {
+            "type": "mcq",
+            "question": "Which operation is typically responsible for introducing 'Invariance' into a CNN architecture?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Convolution"
+              },
+              {
+                "id": "b",
+                "text": "Zero-Padding"
+              },
+              {
+                "id": "c",
+                "text": "Max Pooling"
+              },
+              {
+                "id": "d",
+                "text": "Batch Normalization"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Pooling layers summarize spatial regions, making the exact location of a feature less important to the final label."
+          },
+          {
+            "type": "mcq",
+            "question": "If an input image is $100 \\times 100$ and we apply a $5 \\times 5$ kernel with stride 2 and padding 0, what is the output size?",
+            "options": [
+              {
+                "id": "a",
+                "text": "50"
+              },
+              {
+                "id": "b",
+                "text": "48"
+              },
+              {
+                "id": "c",
+                "text": "47"
+              },
+              {
+                "id": "d",
+                "text": "49"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "$\\lfloor (100 - 5 + 0)/2 \\rfloor + 1 = \\lfloor 95/2 \\rfloor + 1 = 47 + 1 = 48$."
+          },
+          {
+            "type": "mcq",
+            "question": "What does the 'Effective Receptive Field' (ERF) describe?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The number of weights in a single kernel."
+              },
+              {
+                "id": "b",
+                "text": "The total area of the original input that affects a specific deeper activation."
+              },
+              {
+                "id": "c",
+                "text": "The speed at which a kernel slides across the image."
+              },
+              {
+                "id": "d",
+                "text": "The amount of zero-padding at the edge of a map."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "ERF measures how much of the original raw input pixels a deep neuron can 'see' through the hierarchy of layers."
+          },
+          {
+            "type": "mcq",
+            "question": "Hubel and Wiesel's 'simple cells' are most analogous to which part of a CNN?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The Softmax layer"
+              },
+              {
+                "id": "b",
+                "text": "Early-layer edge-detecting kernels"
+              },
+              {
+                "id": "c",
+                "text": "Global Average Pooling"
+              },
+              {
+                "id": "d",
+                "text": "Fully Connected layers"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Simple cells detect local orientations and edges, exactly like the filters in the first few layers of a CNN."
+          }
+        ]
+      }
+    },
+    {
+      "id": "residual-learning-scaling-laws",
+      "title": "Residual Learning, Normalization, and Architecture Scaling Laws",
+      "week": 2,
+      "learning_objectives": [
+        "Apply skip connections and residual blocks to mitigate the vanishing gradient problem in deep networks",
+        "Evaluate the impact of Batch Normalization and Layer Normalization on training stability and convergence",
+        "Compare depthwise separable convolutions with standard convolutions in terms of FLOPs and parameter efficiency",
+        "Evaluate the Compound Scaling method used in EfficientNet to balance depth, width, and resolution"
+      ],
+      "segments": [
+        {
+          "id": "segment-1-degradation-problem",
+          "title": "The Depth Barrier and the Residual Solution",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "Welcome to week two. Today we address one of the most significant breakthroughs in deep learning history. Before the year 2015, the common wisdom was that deeper was always better. However, researchers hit a wall. When they tried to train very deep networks, say over 50 layers, they noticed something strange. It was not just that the networks stopped improving, they actually performed worse than shallower networks, even on training data. This was called the degradation problem. This is distinct from overfitting, where training error goes down but test error goes up. Here, even the training error was higher. The issue was twofold. First, the vanishing gradient problem meant that as the gradient was backpropagated, it shrank exponentially, leaving the early layers with virtually no signal to update their weights. Second, deep nonlinear transformations are mathematically difficult to optimize into simple identity mappings. In other words, if you add a layer to a network that is already doing well, it should be able to just pass the information through without changing it, but the optimizer struggles to find those specific weights. He and his colleagues at Microsoft Research proposed a radical fix, residual learning. Instead of asking a layer to learn the full underlying mapping, they asked it to learn just the difference, or the residual, between the input and the output. This is achieved through a shortcut or skip connection. This bypass allows the gradient to flow directly through the identity path, effectively keeping the path for gradient flow open even across hundreds of layers. By 2026, these bottleneck residual blocks have become the absolute standard for edge deployment, especially as they allow us to reduce computational load while maintaining the structural benefits of deep architecture.",
+              "audio_path": null,
+              "transcript": "Welcome to week two. Today we address one of the most significant breakthroughs in deep learning history. Before the year 2015, the common wisdom was that deeper was always better. However, researchers hit a wall. When they tried to train very deep networks, say over 50 layers, they noticed something strange. It was not just that the networks stopped improving, they actually performed worse than shallower networks, even on training data. This was called the degradation problem. This is distinct from overfitting, where training error goes down but test error goes up. Here, even the training error was higher. The issue was twofold. First, the vanishing gradient problem meant that as the gradient was backpropagated, it shrank exponentially, leaving the early layers with virtually no signal to update their weights. Second, deep nonlinear transformations are mathematically difficult to optimize into simple identity mappings. In other words, if you add a layer to a network that is already doing well, it should be able to just pass the information through without changing it, but the optimizer struggles to find those specific weights. He and his colleagues at Microsoft Research proposed a radical fix, residual learning. Instead of asking a layer to learn the full underlying mapping, they asked it to learn just the difference, or the residual, between the input and the output. This is achieved through a shortcut or skip connection. This bypass allows the gradient to flow directly through the identity path, effectively keeping the path for gradient flow open even across hundreds of layers. By 2026, these bottleneck residual blocks have become the absolute standard for edge deployment, especially as they allow us to reduce computational load while maintaining the structural benefits of deep architecture."
+            },
+            {
+              "type": "text",
+              "content": "## Understanding the Residual Mapping\n\nIn a traditional \"plain\" neural network, a layer or series of layers tries to learn a direct mapping denoted as $H(x)$. In a **Residual Network (ResNet)**, we rephrase the objective. We want the layers to learn the **residual function**:\n\n$$F(x) = H(x) - x$$\n\nRearranging this, the original mapping becomes:\n\n$$H(x) = F(x) + x$$\n\n### Why is this easier?\n- **Identity Mapping:** If the optimal transformation for a layer is to do nothing (the identity mapping), it is much easier for the optimizer to drive the weights in $F(x)$ toward zero than it is to find the exact combination of weights and non-linearities to recreate $x$ perfectly.\n- **Gradient Highway:** During backpropagation, the term $+x$ creates a direct path where the gradient can flow without being multiplied by small weight values. \n\n### Comparison to Highway Networks\nA common misconception is that ResNets are identical to **Highway Networks**. However, Highway Networks use *learned gating* (multiplicative gates) to control the flow of information. ResNets use a pure *identity shortcut* (additive). Empirically, the identity path is superior because it is \"always open,\" whereas gates in Highway Networks can close and re-introduce the vanishing gradient problem."
+            },
+            {
+              "type": "mcq",
+              "question": "What is the primary mathematical reason that residual blocks solve the 'degradation problem'?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "They use multiplicative gates to prioritize important features."
+                },
+                {
+                  "id": "b",
+                  "text": "They force the network to learn a sparse representation by zeroing out redundant weights."
+                },
+                {
+                  "id": "c",
+                  "text": "The additive identity shortcut provides a path for gradients to flow without exponential decay."
+                },
+                {
+                  "id": "d",
+                  "text": "They reduce the number of parameters in each layer to avoid overfitting."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "Correct. The additive identity path ensures that gradients can flow through the network during backpropagation without being diminished by the repeated multiplications found in deep non-linear paths. Option A describes Highway Networks. Option B is incorrect as ResNets don't inherently enforce sparsity. Option D is incorrect; the degradation problem occurs even when the model isn't overfitting."
+            }
+          ]
+        },
+        {
+          "id": "segment-2-normalization",
+          "title": "Normalization: BatchNorm vs. LayerNorm for the Edge",
+          "blocks": [
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkNGQ0ZDIiAvPgoKICA8IS0tIFRlbnNvciBCb3ggU3RydWN0dXJlICgzRCBQcm9qZWN0aW9uKSAtLT4KICA8IS0tIEJhY2sgRmFjZSAtLT4KICA8cG9seWdvbiBwb2ludHM9IjMxMCwxMzAgNjEwLDEzMCA2MTAsMzkwIDMxMCwzOTAiIGZpbGw9IiNGMEYwRjAiIHN0cm9rZT0iI0JCQiIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDwhLS0gU2lkZSBGYWNlIChSaWdodCkgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSI1NTAsMTcwIDYxMCwxMzAgNjEwLDM5MCA1NTAsNDMwIiBmaWxsPSIjRThFOEU4IiBzdHJva2U9IiNCQkIiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8IS0tIFRvcCBGYWNlIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMjUwLDE3MCA1NTAsMTcwIDYxMCwxMzAgMzEwLDEzMCIgZmlsbD0iI0Y4RjhGOCIgc3Ryb2tlPSIjQkJCIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBGcm9udCBGYWNlIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMjUwLDE3MCA1NTAsMTcwIDU1MCw0MzAgMjUwLDQzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTk5IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KCiAgPCEtLSBJbnRlcm5hbCBHcmlkIExpbmVzIChTcGF0aWFsL0wgRGltZW5zaW9uIFNsYW50cykgLS0+CiAgPGxpbmUgeDE9IjI1MCIgeTE9IjE3MCIgeDI9IjMxMCIgeTI9IjEzMCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjI1MCIgeTE9IjQzMCIgeDI9IjMxMCIgeTI9IjM5MCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjU1MCIgeTE9IjE3MCIgeDI9IjYxMCIgeTI9IjEzMCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjU1MCIgeTE9IjQzMCIgeDI9IjYxMCIgeTI9IjM5MCIgc3Ryb2tlPSIjREREIiBzdHJva2Utd2lkdGg9IjEiIC8+CgogIDwhLS0gR3JpZCBkaXZpc2lvbnMgZm9yIENoYW5uZWxzIChDKSAtLT4KICA8bGluZSB4MT0iMzEwIiB5MT0iMTcwIiB4Mj0iMzEwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iMzcwIiB5MT0iMTcwIiB4Mj0iMzcwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNDMwIiB5MT0iMTcwIiB4Mj0iNDMwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNDkwIiB5MT0iMTcwIiB4Mj0iNDkwIiB5Mj0iNDMwIiBzdHJva2U9IiNFRUUiIHN0cm9rZS13aWR0aD0iMSIgLz4KCiAgPCEtLSBHcmlkIGRpdmlzaW9ucyBmb3IgQmF0Y2ggKE4pIC0tPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIyMjIiIHgyPSI1NTAiIHkyPSIyMjIiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIyNzQiIHgyPSI1NTAiIHkyPSIyNzQiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIzMjYiIHgyPSI1NTAiIHkyPSIzMjYiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxsaW5lIHgxPSIyNTAiIHkxPSIzNzgiIHgyPSI1NTAiIHkyPSIzNzgiIHN0cm9rZT0iI0VFRSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgoKICA8IS0tIE5vcm1hbGl6YXRpb24gU2xpY2VzIC0tPgogIAogIDwhLS0gTGF5ZXIgTm9ybWFsaXphdGlvbiBTbGljZSAoTWFya2VyIDQgcmVnaW9uKSAtIEhvcml6b250YWwgc2xhYiBhY3Jvc3MgQyBhbmQgTCBmb3Igb25lIHNhbXBsZSBOIC0tPgogIDwhLS0gVG9wIHN1cmZhY2Ugb2YgTE4gc2xhYiAtLT4KICA8cG9seWdvbiBwb2ludHM9IjI1MCwyNzQgNTUwLDI3NCA2MTAsMjM0IDMxMCwyMzQiIGZpbGw9IiNFMzVENUQiIG9wYWNpdHk9IjAuNCIgLz4KICA8IS0tIEZyb250IGZhY2Ugb2YgTE4gc2xhYiAtLT4KICA8cG9seWdvbiBwb2ludHM9IjI1MCwyNzQgNTUwLDI3NCA1NTAsMzI2IDI1MCwzMjYiIGZpbGw9IiNFMzVENUQiIG9wYWNpdHk9IjAuNSIgLz4KICA8IS0tIFNpZGUgZmFjZSAocmlnaHQpIG9mIExOIHNsYWIgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSI1NTAsMjc0IDYxMCwyMzQgNjEwLDI4NiA1NTAsMzI2IiBmaWxsPSIjRTM1RDVEIiBvcGFjaXR5PSIwLjYiIC8+CgogIDwhLS0gQmF0Y2ggTm9ybWFsaXphdGlvbiBTbGljZSAoTWFya2VyIDMgcmVnaW9uKSAtIFZlcnRpY2FsIHNsYWIgYWNyb3NzIE4gYW5kIEwgZm9yIG9uZSBjaGFubmVsIEMgLS0+CiAgPCEtLSBUb3Agc3VyZmFjZSBvZiBCTiBzbGFiIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzcwLDE3MCA0MzAsMTcwIDQ5MCwxMzAgNDMwLDEzMCIgZmlsbD0iIzRBOTBFMiIgb3BhY2l0eT0iMC40IiAvPgogIDwhLS0gRnJvbnQgZmFjZSBvZiBCTiBzbGFiIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzcwLDE3MCA0MzAsMTcwIDQzMCw0MzAgMzcwLDQzMCIgZmlsbD0iIzRBOTBFMiIgb3BhY2l0eT0iMC41IiAvPgogIDwhLS0gU2lkZSBmYWNlIChyaWdodCkgb2YgQk4gc2xhYiAtLT4KICA8cG9seWdvbiBwb2ludHM9IjQzMCwxNzAgNDkwLDEzMCA0OTAsMzkwIDQzMCw0MzAiIGZpbGw9IiM0QTkwRTIiIG9wYWNpdHk9IjAuNiIgLz4KCiAgPCEtLSBPdXRsaW5lIG9mIHRoZSB0ZW5zb3IgZm9yIGNsYXJpdHkgLS0+CiAgPHBhdGggZD0iTTI1MCwxNzAgTDU1MCwxNzAgTDU1MCw0MzAgTDI1MCw0MzAgWiBNNTUwLDE3MCBMNjEwLDEzMCBMNjEwLDM5MCBMNTUwLDQzMCBNNjEwLDEzMCBMMzEwLDEzMCBMMjUwLDE3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KCiAgPCEtLSBEaW1lbnNpb24gSW5kaWNhdG9yIEFycm93cyAtLT4KICA8IS0tIE4gRGltZW5zaW9uIChCYXRjaCkgLS0+CiAgPGxpbmUgeDE9IjIxMCIgeTE9IjE3MCIgeDI9IjIxMCIgeTI9IjQzMCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIiBtYXJrZXItc3RhcnQ9InVybCgjYXJyb3cpIiAvPgogIDwhLS0gQyBEaW1lbnNpb24gKENoYW5uZWwpIC0tPgogIDxsaW5lIHgxPSIyNTAiIHkxPSI0NjAiIHgyPSI1NTAiIHkyPSI0NjAiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgbWFya2VyLXN0YXJ0PSJ1cmwoI2Fycm93KSIgLz4KICA8IS0tIEwgRGltZW5zaW9uIChTcGF0aWFsKSAtLT4KICA8bGluZSB4MT0iNTgwIiB5MT0iNDMwIiB4Mj0iNjQwIiB5Mj0iMzkwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgLz4KCiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI1IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNCIgbWFya2VySGVpZ2h0PSI0IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzMzMyIgLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPCEtLSBOdW1iZXJlZCBNYXJrZXJzIC0tPgogIDwhLS0gTWFya2VyIDE6IEJhdGNoIERpbWVuc2lvbiAoTikgLS0+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjE2MCIgeT0iMzAwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4xPC90ZXh0PgoKICA8IS0tIE1hcmtlciAyOiBDaGFubmVsIERpbWVuc2lvbiAoQykgLS0+CiAgPGNpcmNsZSBjeD0iNjQwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjY0MCIgeT0iMzAwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBCYXRjaCBOb3JtYWxpemF0aW9uIFNsaWNlIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEyMCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNDogTGF5ZXIgTm9ybWFsaXphdGlvbiBTbGljZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSI0ODAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSI0ODAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjQ8L3RleHQ+Cjwvc3ZnPg==",
+              "instruction": "Identify the dimensions across which Batch Normalization and Layer Normalization operate within a 3D tensor representing (N: Batch, C: Channels, H*W: Spatial Features).",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 20.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Batch Dimension (N)"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 80.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Channel Dimension (C)"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 50.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Batch Normalization Slice"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 50.0,
+                  "y_pct": 80.0,
+                  "correct_label": "Layer Normalization Slice"
+                }
+              ],
+              "word_bank": [
+                "Batch Dimension (N)",
+                "Channel Dimension (C)",
+                "Batch Normalization Slice",
+                "Layer Normalization Slice",
+                "Spatial Dimension (H/W)",
+                "Kernel Weight"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "## Comparative Normalization\n\nTo ensure stable training and faster convergence, modern architectures utilize normalization layers to combat **Internal Covariate Shift**—the phenomenon where the distribution of layer inputs changes as parameters of previous layers change.\n\n### 1. Batch Normalization (BN)\nBN calculates the mean ($\\mu_B$) and variance ($\\sigma_B^2$) across the entire mini-batch for each channel individually. \n- **Inference:** BN requires tracking running averages of mean and variance during training.\n- **Constraint:** It performs poorly with very small batch sizes (e.g., $N=1$ or $N=2$), as the statistics become noisy.\n\n### 2. Layer Normalization (LN)\nLN calculates statistics across all channel features for a single sample independently.\n- **Benefit:** It is entirely independent of the batch size.\n- **Edge AI (2026 Context):** In real-time edge inference, we often process a single image or video frame at a time (Batch Size = 1). BN is inefficient here because it requires loading pre-computed moving averages. LN is preferred for \"online\" inference and is a staple in CNN-Transformer hybrids like **ConvNeXt**.\n\n### Performance Data\nModern NPUs, such as the Snapdragon X Elite, show up to **30-40% better battery life** when using LN-based models for single-stream processing compared to BN-based equivalents that require complex statistic synchronization."
+            },
+            {
+              "type": "mcq",
+              "question": "Why is Layer Normalization often preferred over Batch Normalization for real-time edge deployment in 2026?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "LN reduces the total number of weights in the convolutional kernels."
+                },
+                {
+                  "id": "b",
+                  "text": "BN requires pre-computed statistics that are difficult to load for single-frame (batch size 1) inference."
+                },
+                {
+                  "id": "c",
+                  "text": "LN allows for much larger batch sizes during training on edge devices."
+                },
+                {
+                  "id": "d",
+                  "text": "BN is mathematically incompatible with ReLU activation functions."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Correct. BN relies on mini-batch statistics. At inference with a batch size of 1, it must use moving averages tracked during training. LN calculates statistics on the fly for each individual sample, making it more robust and efficient for the single-stream latency-sensitive tasks common on 2026 edge hardware."
+            }
+          ]
+        },
+        {
+          "id": "segment-3-dsc",
+          "title": "Efficiency through Factorization: Depthwise Separable Convolutions",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Depthwise Separable Convolutions (DSC)\n\nStandard convolutions are computationally expensive because they perform spatial filtering and channel mixing simultaneously. **Depthwise Separable Convolutions** factorize this into two distinct steps to save FLOPs and parameters.\n\n1.  **Depthwise Convolution:** Apply a single $K \\times K$ filter to each input channel independently. This captures spatial features but ignores relationships between channels.\n2.  **Pointwise Convolution:** Apply a $1 \\times 1$ convolution to mix the information across channels.\n\n### The Efficiency Math\nGiven:\n- $M$: Input Channels\n- $N$: Output Channels\n- $K$: Kernel Size\n- $H, W$: Output Dimensions\n\n**Standard Conv FLOPs:** $M \\cdot N \\cdot K^2 \\cdot H \\cdot W$\n**DSC FLOPs:** $(M \\cdot K^2 \\cdot H \\cdot W) + (M \\cdot N \\cdot H \\cdot W)$\n\n**Reduction Ratio:**\n$$\\frac{\\text{DSC FLOPs}}{\\text{Standard FLOPs}} = \\frac{1}{N} + \frac{1}{K^2}$$\n\n### Worked Example\nAssume we have an input with $M=64$ channels, an output with $N=128$ channels, a $3 \\times 3$ kernel ($K=3$), and an output size of $112 \\times 112$.\n\n- **Standard Conv:** $64 \\times 128 \\times 9 \\times 12544 \\approx 924.7$ Million FLOPs.\n- **DSC (Depthwise):** $64 \\times 9 \\times 12544 \\approx 7.2$ Million FLOPs.\n- **DSC (Pointwise):** $64 \\times 128 \\times 12544 \\approx 102.8$ Million FLOPs.\n- **Total DSC:** $110.0$ Million FLOPs.\n\n**Result:** The DSC version is $\\approx 8.41$ times more efficient than the standard convolution."
+            },
+            {
+              "type": "essay",
+              "prompt": "While Depthwise Separable Convolutions (DSC) are mathematically more efficient in terms of FLOPs, some 2026 Neural Processing Units (NPUs) prefer 'Fused-MBConv' (standard convolutions) in the early layers of a network. Based on the research brief, explain the potential hardware-level bottleneck that causes this preference and how it affects architecture design.",
+              "min_words": 150,
+              "max_words": 300,
+              "rubric": "Explanation identifies the memory bandwidth bottleneck (25 points). Mentions the role of high channel counts in DSC (25 points). Explains the trade-off between theoretical FLOPs and actual hardware latency (25 points). Connects the concept to the Tan & Le (2021) finding on Fused-MBConv (25 points)."
+            }
+          ]
+        },
+        {
+          "id": "segment-4-efficientnet",
+          "title": "Scaling Laws and EfficientNet",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "As we design networks for different edge devices, from low-power drones to high-end smartphones, we often need to scale our models up or down. Historically, we did this naively. We either added more layers to make it deeper, added more channels to make it wider, or used higher-resolution input images. However, Tan and Le discovered in 2019 that these dimensions are not independent. If you increase the resolution of your input image, the network needs more layers to increase its receptive field and see the whole picture. It also needs more channels to capture the finer-grained patterns present in high-resolution data. This led to the Compound Scaling Method used in EfficientNet. Instead of picking one dimension to scale, they used a compound coefficient, often denoted by the Greek letter phi, to scale depth, width, and resolution simultaneously. They established a constraint where the product of the scaling factors ensures that if you increase the coefficient by one, the total FLOPs of the model approximately double. This principled approach allows EfficientNet to achieve much higher accuracy than traditional ResNets while using far fewer parameters. For instance, EfficientNet B7 can match the accuracy of massive ResNet models with 8 times fewer parameters. In 2026, we even see EfficientNet B0 models scaled with a coefficient of zero to fit the ultra-tight power envelopes of edge flight controllers, providing real-time obstacle avoidance on less than one watt of power.",
+              "audio_path": null,
+              "transcript": "As we design networks for different edge devices, from low-power drones to high-end smartphones, we often need to scale our models up or down. Historically, we did this naively. We either added more layers to make it deeper, added more channels to make it wider, or used higher-resolution input images. However, Tan and Le discovered in 2019 that these dimensions are not independent. If you increase the resolution of your input image, the network needs more layers to increase its receptive field and see the whole picture. It also needs more channels to capture the finer-grained patterns present in high-resolution data. This led to the Compound Scaling Method used in EfficientNet. Instead of picking one dimension to scale, they used a compound coefficient, often denoted by the Greek letter phi, to scale depth, width, and resolution simultaneously. They established a constraint where the product of the scaling factors ensures that if you increase the coefficient by one, the total FLOPs of the model approximately double. This principled approach allows EfficientNet to achieve much higher accuracy than traditional ResNets while using far fewer parameters. For instance, EfficientNet B7 can match the accuracy of massive ResNet models with 8 times fewer parameters. In 2026, we even see EfficientNet B0 models scaled with a coefficient of zero to fit the ultra-tight power envelopes of edge flight controllers, providing real-time obstacle avoidance on less than one watt of power."
+            },
+            {
+              "type": "text",
+              "content": "## The Compound Scaling Formulas\n\nEfficientNet scales the network dimensions using a compound coefficient $\\phi$:\n\n1. **Depth:** $d = \\alpha^\\phi$\n2. **Width:** $w = \\beta^\\phi$\n3. **Resolution:** $r = \\gamma^\\phi$\n\n### Constraints\nThe constants $\\alpha, \\beta, \\gamma$ are determined by a small grid search on the original model. They must satisfy:\n$$\\alpha \\cdot \\beta^2 \\cdot \\gamma^2 \\approx 2$$\n$$\\alpha \\ge 1, \\beta \\ge 1, \\gamma \\ge 1$$\n\n### Why $\\beta^2$ and $\\gamma^2$?\nDoubling the depth doubles the FLOPs. However, doubling the width or resolution **quadruples** the FLOPs (hence the squared terms). By following this rule, every integer increase in $\\phi$ doubles the total computational cost in a balanced way.\n\n| Model | Top-1 Accuracy | Parameters | \n| :--- | :--- | :--- |\n| ResNet-152 | 77.8% | 60M |\n| EfficientNet-B0 | 77.1% | 5.3M |\n| EfficientNet-B7 | 84.3% | 66M |\n\n*Note: EfficientNet-B0 provides ResNet-152 level performance with 11x fewer parameters.*"
+            },
+            {
+              "type": "mcq",
+              "question": "According to the Compound Scaling law, if we want to double the FLOPs of a model, why do we scale the width ($w$) by $\\beta^\\phi$ rather than just $\\beta$?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Width is a 1D property and does not affect FLOPs exponentially."
+                },
+                {
+                  "id": "b",
+                  "text": "Scaling width and resolution has a squared effect on FLOPs, so they must be balanced via the compound coefficient."
+                },
+                {
+                  "id": "c",
+                  "text": "Width scaling is only necessary for Transformer architectures, not CNNs."
+                },
+                {
+                  "id": "d",
+                  "text": "Using a compound coefficient is just a heuristic and has no mathematical basis in FLOP calculation."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Correct. In a convolution, the width (number of channels) affects both the input and output dimensions of the operation, leading to a squared increase in FLOPs. The compound scaling method uses the coefficient $\\phi$ to ensure that depth, width, and resolution are scaled in a way that predictably increases total computation while maintaining architectural balance."
+            }
+          ]
+        },
+        {
+          "id": "segment-5-applications",
+          "title": "Case Studies: Edge AI in 2026",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Real-world Applications\n\n### 1. MobileNetV3 and Video Calls\nIn 2026, background blur in video calls is executed on NPUs using **MobileNetV3**. This model utilizes DSC and **Hard-Swish** activations to achieve sub-5ms latency on hardware like the Apple M4. The efficiency of DSC allows these devices to run background blur for hours without overheating.\n\n### 2. ConvNeXt in Medical Imaging\nMedical imaging (MRI, CT scans) often deals with high-resolution 3D data. The memory overhead is so high that batch sizes are typically restricted to 1. **ConvNeXt** uses **Layer Normalization** and large $7 \\times 7$ kernels to achieve high accuracy in these environments where Batch Normalization would fail to converge.\n\n### 3. Drone Navigation\nAutonomous drones use **EfficientNet-B0** scaled down for ultra-low power envelopes. By using the scaling laws to reduce $\\phi$ below 1, engineers can fit complex object detection into the **1-watt** power budget required by flight controllers for obstacle avoidance."
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "In the context of 2026 hardware, why might a developer choose ConvNeXt over a traditional ResNet for medical MRI analysis?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "ConvNeXt uses Batch Normalization which is faster on GPUs."
+                    },
+                    {
+                      "id": "b",
+                      "text": "ConvNeXt uses Layer Normalization, which is more stable for the small batch sizes required by high-memory 3D data."
+                    },
+                    {
+                      "id": "c",
+                      "text": "ResNet lacks the ability to process 3D images."
+                    },
+                    {
+                      "id": "d",
+                      "text": "ConvNeXt is a Transformer model and does not use convolutions."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Correct. High-resolution medical data often necessitates a batch size of 1 due to memory constraints. ConvNeXt's use of Layer Normalization makes it independent of batch size, whereas ResNet's Batch Normalization would struggle with the resulting noise."
+                },
+                {
+                  "type": "mcq",
+                  "question": "What is a 'Bottleneck' residual block typically composed of in 2026 edge models?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "A single 5x5 convolution followed by a pooling layer."
+                    },
+                    {
+                      "id": "b",
+                      "text": "A 1x1 convolution, followed by a 3x3 convolution, followed by another 1x1 convolution."
+                    },
+                    {
+                      "id": "c",
+                      "text": "Multiple 3x3 convolutions without any skip connections."
+                    },
+                    {
+                      "id": "d",
+                      "text": "A series of fully connected layers with dropout."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Correct. The bottleneck structure ($1 \\times 1 \\rightarrow 3 \\times 3 \\rightarrow 1 \\times 1$) is designed to reduce the number of channels (and thus FLOPs) before the expensive $3 \\times 3$ operation, and then restore them afterward."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Final Review: Deep Learning Architectures",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "Which problem does the identity skip connection primarily address?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Overfitting on small datasets."
+              },
+              {
+                "id": "b",
+                "text": "The degradation problem and vanishing gradients in deep networks."
+              },
+              {
+                "id": "c",
+                "text": "The high memory usage of large batch sizes."
+              },
+              {
+                "id": "d",
+                "text": "The inability of kernels to capture spatial features."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Correct. Skip connections allow gradients to flow through deep networks without being multiplied by small weight values, preventing the degradation in training accuracy seen in deep 'plain' networks."
+          },
+          {
+            "type": "mcq",
+            "question": "Calculate the approximate reduction in FLOPs if you replace a standard $3 \\times 3$ convolution with a Depthwise Separable Convolution in a layer with a large number of output channels ($N$).",
+            "options": [
+              {
+                "id": "a",
+                "text": "2 times reduction"
+              },
+              {
+                "id": "b",
+                "text": "3 times reduction"
+              },
+              {
+                "id": "c",
+                "text": "9 times reduction"
+              },
+              {
+                "id": "d",
+                "text": "27 times reduction"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Correct. The reduction ratio is $1/N + 1/K^2$. For a large $N$, the $1/N$ term becomes negligible, and for $K=3$, the ratio is roughly $1/3^2 = 1/9$, meaning a 9x reduction."
+          },
+          {
+            "type": "mcq",
+            "question": "In the EfficientNet compound scaling formula, why are $\\beta$ and $\\gamma$ squared but $\\alpha$ is not?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Because depth has a linear effect on FLOPs, while width and resolution have a quadratic effect."
+              },
+              {
+                "id": "b",
+                "text": "Because width and resolution are more important than depth."
+              },
+              {
+                "id": "c",
+                "text": "It is a typo in the original research paper."
+              },
+              {
+                "id": "d",
+                "text": "Because depth scaling requires more memory than width scaling."
+              }
+            ],
+            "correct_id": "a",
+            "explanation": "Correct. Doubling depth ($d$) doubles the number of operations. However, doubling width ($w$) doubles both input and output channels (2x2), and doubling resolution ($r$) doubles both height and width (2x2), both of which result in a 4x (quadratic) increase in FLOPs."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the primary drawback of using Batch Normalization in an 'online' inference scenario on an edge device?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It requires more parameters than Layer Normalization."
+              },
+              {
+                "id": "b",
+                "text": "It fails to normalize activations correctly when the batch size is 1."
+              },
+              {
+                "id": "c",
+                "text": "It can only be used with sigmoid activation functions."
+              },
+              {
+                "id": "d",
+                "text": "It is mathematically impossible to implement on an NPU."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Correct. Batch Normalization depends on batch statistics. In online inference (batch size 1), the statistics of a single sample are not representative, forcing the model to rely on moving averages which can be inefficient and less accurate than the sample-independent statistics of Layer Normalization."
+          },
+          {
+            "type": "mcq",
+            "question": "Which of the following is NOT a step in a Depthwise Separable Convolution?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Applying one $K \\times K$ filter per input channel."
+              },
+              {
+                "id": "b",
+                "text": "A $1 \\times 1$ pointwise convolution."
+              },
+              {
+                "id": "c",
+                "text": "A 3D convolution that mixes spatial and channel information simultaneously."
+              },
+              {
+                "id": "d",
+                "text": "Mixing information across channels after spatial filtering."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Correct. DSC specifically avoids the 3D convolution that mixes spatial and channel info simultaneously, factorizing it into two separate, more efficient steps."
+          },
+          {
+            "type": "mcq",
+            "question": "A network with 56 layers shows higher training error than a 20-layer network of the same architecture type. This is an example of:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Overfitting"
+              },
+              {
+                "id": "b",
+                "text": "The degradation problem"
+              },
+              {
+                "id": "c",
+                "text": "Exploding gradients"
+              },
+              {
+                "id": "d",
+                "text": "Data leakage"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Correct. The degradation problem refers to the phenomenon where increasing depth leads to higher training error, indicating that the model is becoming harder to optimize despite having more representational capacity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "model-compression-quantization-pruning",
+      "title": "Model Compression: Post-Training Quantization and Weight Pruning",
+      "week": 3,
+      "learning_objectives": [
+        "Distinguish between INT8, FP16, and BFloat16 numerical representations for model weights",
+        "Analyze the trade-offs between structured and unstructured pruning on hardware acceleration",
+        "Explain the process of Quantization-Aware Training (QAT) to maintain accuracy at low bit-widths",
+        "Evaluate the relationship between weight sparsity and memory bandwidth limitations on edge devices"
+      ],
+      "segments": [
+        {
+          "id": "numerical-representations",
+          "title": "Numerical Precision in Edge AI",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "Welcome to our deep dive into model compression. As we move into 2026, the demand for high performance AI on edge devices like mobile phones and robotics has never been higher. However, these devices are constrained by memory and power. The first tool in our compression toolkit is changing the numerical precision of our model weights. Traditionally, deep learning models were trained and deployed using 32 bit floating point numbers, or FP32. But for edge deployment, this is often overkill. We focus on three primary alternatives: FP16, B-Float 16, and INT8. FP16, or half precision, uses 16 bits divided into 1 sign bit, 5 exponent bits, and 10 mantissa bits. This format provides a solid balance between range and precision and is currently the standard for most edge inference. However, it has a narrow 5 bit exponent, meaning it can only represent values between approximately 6 times 10 to the power of negative 8 and 65,504. This makes it susceptible to overflow and underflow. To solve this, Google developed B-Float 16, or Brain Floating Point. Like FP16, it is 16 bits, but it uses 8 bits for the exponent and 7 bits for the mantissa. This gives it the exact same dynamic range as a full FP32 number, but with less precision. By 2026, B-Float 16 has become the preferred format for on device fine tuning because its wide range means developers do not have to worry about the loss scaling techniques required for standard FP16. Finally, we have INT8. This is an 8 bit integer format. Instead of scientific notation, we map floating point numbers to a discrete grid from negative 128 to 127. While this reduces memory by 4 times compared to FP32, it requires a calibration step to ensure the mapping does not destroy the information the model has learned.",
+              "audio_path": null,
+              "transcript": "Welcome to our deep dive into model compression. As we move into 2026, the demand for high performance AI on edge devices like mobile phones and robotics has never been higher. However, these devices are constrained by memory and power. The first tool in our compression toolkit is changing the numerical precision of our model weights. Traditionally, deep learning models were trained and deployed using 32 bit floating point numbers, or FP32. But for edge deployment, this is often overkill. We focus on three primary alternatives: FP16, B-Float 16, and INT8. FP16, or half precision, uses 16 bits divided into 1 sign bit, 5 exponent bits, and 10 mantissa bits. This format provides a solid balance between range and precision and is currently the standard for most edge inference. However, it has a narrow 5 bit exponent, meaning it can only represent values between approximately 6 times 10 to the power of negative 8 and 65,504. This makes it susceptible to overflow and underflow. To solve this, Google developed B-Float 16, or Brain Floating Point. Like FP16, it is 16 bits, but it uses 8 bits for the exponent and 7 bits for the mantissa. This gives it the exact same dynamic range as a full FP32 number, but with less precision. By 2026, B-Float 16 has become the preferred format for on device fine tuning because its wide range means developers do not have to worry about the loss scaling techniques required for standard FP16. Finally, we have INT8. This is an 8 bit integer format. Instead of scientific notation, we map floating point numbers to a discrete grid from negative 128 to 127. While this reduces memory by 4 times compared to FP32, it requires a calibration step to ensure the mapping does not destroy the information the model has learned."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIiAvPgoKICA8IS0tIEZQMTYgRm9ybWF0IEJhciAoVG9wKSAtLT4KICA8ZyBzdHJva2U9IiM0QjU1NjMiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8IS0tIFNpZ24gQml0ICgxIGJpdCkgLS0+CiAgICA8cmVjdCB4PSI2MCIgeT0iOTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzkzQzVGRCIgLz4KICAgIDwhLS0gRXhwb25lbnQgKDUgYml0cykgLS0+CiAgICA8cmVjdCB4PSIxMDAiIHk9IjkwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjQTdGM0QwIiAvPgogICAgPCEtLSBNYW50aXNzYSAoMTAgYml0cykgLS0+CiAgICA8cmVjdCB4PSI0NjAiIHk9IjkwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjRkRFNjhBIiAvPgogIDwvZz4KCiAgPCEtLSBGUDE2IEJpdCBEaXZpZGVycyAtLT4KICA8ZyBzdHJva2U9IiM0QjU1NjMiIHN0cm9rZS13aWR0aD0iMC41Ij4KICAgIDwhLS0gRXhwb25lbnQgZGl2aWRlcnMgKDUgc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjE3MiIgeTE9IjkwIiB4Mj0iMTcyIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjI0NCIgeTE9IjkwIiB4Mj0iMjQ0IiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjMxNiIgeTE9IjkwIiB4Mj0iMzE2IiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjM4OCIgeTE9IjkwIiB4Mj0iMzg4IiB5Mj0iMTUwIiAvPgogICAgPCEtLSBNYW50aXNzYSBkaXZpZGVycyAoMTAgc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjQ4MCIgeTE9IjkwIiB4Mj0iNDgwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjUwMCIgeTE9IjkwIiB4Mj0iNTAwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjUyMCIgeTE9IjkwIiB4Mj0iNTIwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjU0MCIgeTE9IjkwIiB4Mj0iNTQwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjU2MCIgeTE9IjkwIiB4Mj0iNTYwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjU4MCIgeTE9IjkwIiB4Mj0iNTgwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjYwMCIgeTE9IjkwIiB4Mj0iNjAwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjYyMCIgeTE9IjkwIiB4Mj0iNjIwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjY0MCIgeTE9IjkwIiB4Mj0iNjQwIiB5Mj0iMTUwIiAvPgogIDwvZz4KCiAgPCEtLSBCRjE2IEZvcm1hdCBCYXIgKEJvdHRvbSkgLS0+CiAgPGcgc3Ryb2tlPSIjNEI1NTYzIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPCEtLSBTaWduIEJpdCAoMSBiaXQpIC0tPgogICAgPHJlY3QgeD0iNjAiIHk9IjI3MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjOTNDNUZEIiAvPgogICAgPCEtLSBFeHBvbmVudCAoOCBiaXRzKSAtLT4KICAgIDxyZWN0IHg9IjEwMCIgeT0iMjcwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjQTdGM0QwIiAvPgogICAgPCEtLSBNYW50aXNzYSAoNyBiaXRzKSAtLT4KICAgIDxyZWN0IHg9IjQ2MCIgeT0iMjcwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjRkRFNjhBIiAvPgogIDwvZz4KCiAgPCEtLSBCRjE2IEJpdCBEaXZpZGVycyAtLT4KICA8ZyBzdHJva2U9IiM0QjU1NjMiIHN0cm9rZS13aWR0aD0iMC41Ij4KICAgIDwhLS0gRXhwb25lbnQgZGl2aWRlcnMgKDggc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjE0NSIgeTE9IjI3MCIgeDI9IjE0NSIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSIxOTAiIHkxPSIyNzAiIHgyPSIxOTAiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iMjM1IiB5MT0iMjcwIiB4Mj0iMjM1IiB5Mj0iMzMwIiAvPgogICAgPGxpbmUgeDE9IjI4MCIgeTE9IjI3MCIgeDI9IjI4MCIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSIzMjUiIHkxPSIyNzAiIHgyPSIzMjUiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iMzcwIiB5MT0iMjcwIiB4Mj0iMzcwIiB5Mj0iMzMwIiAvPgogICAgPGxpbmUgeDE9IjQxNSIgeTE9IjI3MCIgeDI9IjQxNSIgeTI9IjMzMCIgLz4KICAgIDwhLS0gTWFudGlzc2EgZGl2aWRlcnMgKDcgc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjQ4OC41IiB5MT0iMjcwIiB4Mj0iNDg4LjUiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iNTE3LjEiIHkxPSIyNzAiIHgyPSI1MTcuMSIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSI1NDUuNyIgeTE9IjI3MCIgeDI9IjU0NS43IiB5Mj0iMzMwIiAvPgogICAgPGxpbmUgeDE9IjU3NC4zIiB5MT0iMjcwIiB4Mj0iNTc0LjMiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iNjAyLjkiIHkxPSIyNzAiIHgyPSI2MDIuOSIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSI2MzEuNCIgeTE9IjI3MCIgeDI9IjYzMS40IiB5Mj0iMzMwIiAvPgogIDwvZz4KCiAgPCEtLSBOdW1iZXJlZCBNYXJrZXJzIC0tPgogIDwhLS0gTWFya2VyIDE6IFNpZ24gQml0IC0tPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iMTIwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjgwIiB5PSIxMjAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IEZQMTYgRXhwb25lbnQgLS0+CiAgPGNpcmNsZSBjeD0iMjgwIiBjeT0iMTIwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMTIwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBGUDE2IE1hbnRpc3NhIC0tPgogIDxjaXJjbGUgY3g9IjU2MCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI1NjAiIHk9IjEyMCIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNDogQkYxNiBFeHBvbmVudCAtLT4KICA8Y2lyY2xlIGN4PSIyODAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMjgwIiB5PSIzMDAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjQ8L3RleHQ+CgogIDwhLS0gTWFya2VyIDU6IEJGMTYgTWFudGlzc2EgLS0+CiAgPGNpcmNsZSBjeD0iNTYwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjU2MCIgeT0iMzAwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj41PC90ZXh0Pgo8L3N2Zz4=",
+              "instruction": "Label the bit components and formats of these 16-bit numerical representations.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 10.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Sign Bit"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 35.0,
+                  "y_pct": 20.0,
+                  "correct_label": "FP16 Exponent (5-bit)"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 70.0,
+                  "y_pct": 20.0,
+                  "correct_label": "FP16 Mantissa (10-bit)"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 35.0,
+                  "y_pct": 50.0,
+                  "correct_label": "BF16 Exponent (8-bit)"
+                },
+                {
+                  "id": "t5",
+                  "x_pct": 70.0,
+                  "y_pct": 50.0,
+                  "correct_label": "BF16 Mantissa (7-bit)"
+                }
+              ],
+              "word_bank": [
+                "Sign Bit",
+                "FP16 Exponent (5-bit)",
+                "FP16 Mantissa (10-bit)",
+                "BF16 Exponent (8-bit)",
+                "BF16 Mantissa (7-bit)",
+                "INT8 Grid",
+                "Zero Point"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quantization-mechanics",
+          "title": "The Mechanics of Asymmetric Quantization",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "To map a high-precision floating-point range to a low-precision integer grid, we use **Asymmetric Quantization**. This process relies on two main parameters: the **Scale ($S$)** and the **Zero-point ($Z$)**.\n\n### Core Formulas\n\n1. **Scale ($S$):** Determines the step size of the integer grid.\n   $$S = \\frac{R_{max} - R_{min}}{Q_{max} - Q_{min}}$$\n2. **Zero-point ($Z$):** An integer that maps to the floating-point value of 0.0, ensuring that zero padding in neural networks doesn't introduce bias.\n   $$Z = \\text{round}\\left(Q_{min} - \\frac{R_{min}}{S}\\right)$$\n3. **Quantization Function:** Maps the float $W_{fp}$ to the quantized $W_q$.\n   $$W_{q} = \\text{clamp}\\left(\\text{round}\\left(\\frac{W_{fp}}{S} + Z\\right), Q_{min}, Q_{max}\\right)$$\n\n### Worked Example\nSuppose we want to quantize a weight tensor where the actual values range from $-1.2$ to $2.8$ into a standard **UINT8** range $[0, 255]$.\n\n- **Step 1 (Scale):**\n  $$S = \\frac{2.8 - (-1.2)}{255 - 0} = \\frac{4.0}{255} \\approx 0.01568$$\n- **Step 2 (Zero-point):**\n  $$Z = \\text{round}\\left(0 - \\frac{-1.2}{0.01568}\\right) = \\text{round}(76.53) = 77$$\n- **Step 3 (Quantizing a single value):** Let's quantize the weight $W = 0.5$.\n  $$W_{q} = \\text{round}\\left(\\frac{0.5}{0.01568} + 77\\right) = \\text{round}(31.88 + 77) = \\text{round}(108.88) = 109$$\n- **Verification (Dequantize):**\n  $$W_{\\text{approx}} = S \\times (W_{q} - Z) = 0.01568 \\times (109 - 77) = 0.50176$$\n  The error introduced is small ($0.00176$), but across millions of weights, this \"quantization noise\" can accumulate."
+            },
+            {
+              "type": "mcq",
+              "question": "What is the primary function of the Zero-point ($Z$) in asymmetric quantization?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "To increase the dynamic range of the INT8 format to match FP32."
+                },
+                {
+                  "id": "b",
+                  "text": "To ensure that the floating-point value 0.0 is exactly represented in the integer domain."
+                },
+                {
+                  "id": "c",
+                  "text": "To act as a multiplier for the gradients during backpropagation."
+                },
+                {
+                  "id": "d",
+                  "text": "To determine the maximum possible value (clipping range) of the weights."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "The Zero-point (Z) ensures that 0.0 in floating point maps to a specific integer, which is critical for layers that use zero-padding. Without it (symmetric quantization), 0.0 might be mapped to a non-zero value, introducing systematic bias. It does not increase dynamic range (Scale does that) or act as a gradient multiplier."
+            }
+          ]
+        },
+        {
+          "id": "qat-and-ste",
+          "title": "Quantization-Aware Training (QAT)",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "While Post-Training Quantization, or PTQ, works well for INT8, it often fails when we push to lower bit widths like INT4. This is because the quantization noise is introduced after the model has already converged to its optimal floating point values. To fix this, we use Quantization Aware Training, or QAT. In QAT, we simulate the effects of quantization during the training process itself. We introduce something called Fake Quantization nodes into the computational graph. During the forward pass, these nodes round the weights and activations to the target bit width. This allows the model to see the errors and learn to compensate for them. However, we hit a mathematical snag during the backward pass. The rounding function used in quantization is a step function. Its derivative is zero almost everywhere and undefined at the steps. If we used the true gradient, training would stop because no updates would flow back to the weights. To solve this, we use the Straight Through Estimator, or STE. The STE simply ignores the rounding function during the backward pass and treats the gradient as an identity function, essentially letting the gradient pass through as if no rounding had occurred. By using QAT and STE, models can recover over 99 percent of their original floating point accuracy, even when compressed to INT8. IBM Research has shown that for sensitive models like MobileNet-V2, which can lose 10 to 15 percent accuracy with standard PTQ, QAT keeps that loss to less than 1 percent.",
+              "audio_path": null,
+              "transcript": "While Post-Training Quantization, or PTQ, works well for INT8, it often fails when we push to lower bit widths like INT4. This is because the quantization noise is introduced after the model has already converged to its optimal floating point values. To fix this, we use Quantization Aware Training, or QAT. In QAT, we simulate the effects of quantization during the training process itself. We introduce something called Fake Quantization nodes into the computational graph. During the forward pass, these nodes round the weights and activations to the target bit width. This allows the model to see the errors and learn to compensate for them. However, we hit a mathematical snag during the backward pass. The rounding function used in quantization is a step function. Its derivative is zero almost everywhere and undefined at the steps. If we used the true gradient, training would stop because no updates would flow back to the weights. To solve this, we use the Straight Through Estimator, or STE. The STE simply ignores the rounding function during the backward pass and treats the gradient as an identity function, essentially letting the gradient pass through as if no rounding had occurred. By using QAT and STE, models can recover over 99 percent of their original floating point accuracy, even when compressed to INT8. IBM Research has shown that for sensitive models like MobileNet-V2, which can lose 10 to 15 percent accuracy with standard PTQ, QAT keeps that loss to less than 1 percent."
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "What is the role of the Straight-Through Estimator (STE) in QAT?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It calculates the exact derivative of the rounding function."
+                    },
+                    {
+                      "id": "b",
+                      "text": "It approximates the gradient of the quantization step as an identity function."
+                    },
+                    {
+                      "id": "c",
+                      "text": "It reduces the number of bits in the weight tensor during backpropagation."
+                    },
+                    {
+                      "id": "d",
+                      "text": "It scales the loss to prevent underflow in FP16 training."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "The rounding function has a gradient of 0, which would stop learning. STE allows the gradient to pass through the quantization node as if it were an identity function ($1$), enabling backpropagation to update the underlying floating-point weights."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Why is 'Fake Quantization' used during QAT?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "To permanently convert weights to INT8 to speed up training."
+                    },
+                    {
+                      "id": "b",
+                      "text": "To simulate rounding errors while maintaining high-precision weights for small updates."
+                    },
+                    {
+                      "id": "c",
+                      "text": "To replace all activations with zeros to test sparsity."
+                    },
+                    {
+                      "id": "d",
+                      "text": "To encrypt the model weights for secure edge deployment."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Fake quantization simulates the loss of precision that will happen at inference time, but keeps the underlying weights in floating point so they can still receive small gradient updates during the training process."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pruning-strategies",
+          "title": "Pruning Paradigms: Structured vs. Unstructured",
+          "blocks": [
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmNmY2ZjIiAvPgoKICA8IS0tIE1hdHJpeCAxOiBVbnN0cnVjdHVyZWQgU3BhcnNpdHkgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAsIDIzMCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDwhLS0gUm93IDAgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPCEtLSBSb3cgMSAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAyIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPCEtLSBSb3cgMyAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMTIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgPC9nPgoKICA8IS0tIE1hdHJpeCAyOiBTdHJ1Y3R1cmVkIFNwYXJzaXR5IChSb3ctd2lzZSkgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLCAyMzApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8IS0tIFJvdyAwOiBFbXB0eSAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAxOiBGdWxsIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjgwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDwhLS0gUm93IDI6IEVtcHR5IC0tPgogICAgPHJlY3QgeD0iMCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAzOiBGdWxsIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iMTIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgPC9nPgoKICA8IS0tIE1hdHJpeCAzOiAyOjQgU2VtaS1zdHJ1Y3R1cmVkIFNwYXJzaXR5IC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2MCwgMjMwKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPCEtLSBSb3cgMDogMiB3ZWlnaHRzLCAyIHplcm9zIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI0MCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAxOiAyIHdlaWdodHMsIDIgemVyb3MgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjgwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAyOiAyIHdlaWdodHMsIDIgemVyb3MgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI0MCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAzOiAyIHdlaWdodHMsIDIgemVyb3MgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjgwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogIDwvZz4KCiAgPCEtLSBOdW1iZXJlZCBNYXJrZXJzIC0tPgogIDwhLS0gTWFya2VyIDEgLS0+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDIgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiPjI8L3RleHQ+CgogIDwhLS0gTWFya2VyIDMgLS0+CiAgPGNpcmNsZSBjeD0iNjQwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjY0MCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiPjM8L3RleHQ+Cjwvc3ZnPg==",
+              "instruction": "Identify the different types of weight sparsity patterns in these $4 \\times 4$ matrices.",
+              "targets": [
+                {
+                  "id": "s1",
+                  "x_pct": 20.0,
+                  "y_pct": 30.0,
+                  "correct_label": "Unstructured (Fine-grained)"
+                },
+                {
+                  "id": "s2",
+                  "x_pct": 50.0,
+                  "y_pct": 30.0,
+                  "correct_label": "Structured (Coarse-grained)"
+                },
+                {
+                  "id": "s3",
+                  "x_pct": 80.0,
+                  "y_pct": 30.0,
+                  "correct_label": "2:4 Semi-structured Sparsity"
+                }
+              ],
+              "word_bank": [
+                "Unstructured (Fine-grained)",
+                "Structured (Coarse-grained)",
+                "2:4 Semi-structured Sparsity",
+                "Weight Decay",
+                "Dead Neurons"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Pruning involves removing redundant weights to reduce model size and computation. However, the *way* you remove them determines if you actually see a speedup on real hardware.\n\n### 1. Unstructured Pruning\n- **Mechanism:** Individual weights are removed based on a saliency criterion (e.g., smallest magnitude $|w|$).\n- **Pros:** Minimal impact on accuracy; effectively removes \"noise.\"\n- **Cons:** Creates irregular zero patterns. Standard NPUs use **SIMD** (Single Instruction, Multiple Data) or systolic arrays which require contiguous blocks of data. Managing these \"holey\" matrices introduces overhead that often results in **$0\\times$ speedup**.\n\n### 2. Structured Pruning\n- **Mechanism:** Removes entire structural components like filters, channels, or layers.\n- **Pros:** Directly reduces tensor dimensions (e.g., $64 \\times 64 \\rightarrow 32 \\times 64$). This is inherently compatible with all hardware.\n- **Cons:** Significantly harder to maintain accuracy. If you remove a filter, you remove a learned \"feature,\" not just a single weight.\n\n### 3. The Hybrid: 2:4 Semi-Structured Sparsity\nBy 2026, the **NVIDIA/ARM standard** has moved toward semi-structured sparsity. In every block of 4 contiguous weights, exactly 2 must be zero. \n- **Performance:** Hardware like the Jetson Thor uses **Sparse Tensor Cores** to skip zero entries. This yields a theoretical $2\\times$ and practical **$1.2\\times$ to $1.5\\times$** throughput increase without the complex indexing required by unstructured sparsity."
+            }
+          ]
+        },
+        {
+          "id": "memory-wall",
+          "title": "The Memory Wall and Edge Constraints",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "One of the most critical concepts in 2026 edge computing is the Memory Wall. When we talk about speeding up a model, we often focus on FLOPs, or floating point operations per second. But on an edge device like a mobile chip or a robotic NPU, the bottleneck is rarely the math. It is the data movement. Moving a single bit of data from off chip DRAM to the NPU consumes roughly 100 to 200 picojoules. In contrast, a 32 bit floating point addition consumes only 0.1 picojoules. That means moving the data is a thousand times more expensive in terms of energy than actually doing the calculation. This is why pruning is so essential. It is not just about reducing the number of multiplications; it is about reducing the number of weights that must be fetched from memory. Many edge NPUs are what we call memory bound. If a model has 50 million parameters and the device has a bandwidth of 50 gigabytes per second, the maximum possible frame rate is strictly limited by how fast those 50 million weights can be loaded. No matter how many Tera OPS the chip manufacturer claims, the memory bandwidth dictates the real world latency. This justifies the use of structured pruning in safety critical systems like automotive ADAS. In those systems, hitting a latency of less than 10 milliseconds is the priority, even if it means sacrificing a small amount of theoretical accuracy by removing redundant feature maps in early layers.",
+              "audio_path": null,
+              "transcript": "One of the most critical concepts in 2026 edge computing is the Memory Wall. When we talk about speeding up a model, we often focus on FLOPs, or floating point operations per second. But on an edge device like a mobile chip or a robotic NPU, the bottleneck is rarely the math. It is the data movement. Moving a single bit of data from off chip DRAM to the NPU consumes roughly 100 to 200 picojoules. In contrast, a 32 bit floating point addition consumes only 0.1 picojoules. That means moving the data is a thousand times more expensive in terms of energy than actually doing the calculation. This is why pruning is so essential. It is not just about reducing the number of multiplications; it is about reducing the number of weights that must be fetched from memory. Many edge NPUs are what we call memory bound. If a model has 50 million parameters and the device has a bandwidth of 50 gigabytes per second, the maximum possible frame rate is strictly limited by how fast those 50 million weights can be loaded. No matter how many Tera OPS the chip manufacturer claims, the memory bandwidth dictates the real world latency. This justifies the use of structured pruning in safety critical systems like automotive AD to ensure hitting a latency of less than 10 milliseconds is the priority, even if it means sacrificing a small amount of theoretical accuracy by removing redundant feature maps in early layers."
+            },
+            {
+              "type": "essay",
+              "prompt": "You are designing an ADAS (Advanced Driver Assistance System) for a vehicle using an edge NPU with limited memory bandwidth. Explain why you might choose structured pruning over unstructured pruning, and how the 'Memory Wall' influences your decision between pursuing higher FLOPs versus lower parameter counts.",
+              "min_words": 150,
+              "max_words": 400,
+              "rubric": "Criteria 1: Explains the hardware incompatibility of unstructured pruning with standard NPUs (25 pts). Criteria 2: Discusses the benefits of structured pruning for reducing tensor dimensions (25 pts). Criteria 3: References the 1000x energy/latency cost ratio of data movement versus computation (25 pts). Criteria 4: Correcty identifies that memory bandwidth, not Tera-OPS, is the primary latency bottleneck (25 pts)."
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Comprehensive Summary Quiz",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "Which numerical format is preferred for on-device fine-tuning in 2026 due to its dynamic range?",
+            "options": [
+              {
+                "id": "a",
+                "text": "FP16"
+              },
+              {
+                "id": "b",
+                "text": "BFloat16"
+              },
+              {
+                "id": "c",
+                "text": "INT8"
+              },
+              {
+                "id": "d",
+                "text": "UINT8"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "BFloat16 maintains the same 8-bit exponent as FP32, providing a massive dynamic range that eliminates the need for loss scaling, making it superior to FP16 for fine-tuning."
+          },
+          {
+            "type": "mcq",
+            "question": "If a weight tensor spans $[-1.0, 3.0]$ and is quantized to a 256-level UINT8 grid $[0, 255]$, what is the Scale ($S$)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0.01176$"
+              },
+              {
+                "id": "b",
+                "text": "$0.01568$"
+              },
+              {
+                "id": "c",
+                "text": "$0.00392$"
+              },
+              {
+                "id": "d",
+                "text": "$0.02500$"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "$S = (R_{max} - R_{min}) / (Q_{max} - Q_{min}) = (3.0 - (-1.0)) / 255 = 4.0 / 255 \\approx 0.01568$."
+          },
+          {
+            "type": "mcq",
+            "question": "Why does unstructured pruning often result in $0\\times$ speedup on standard NPU hardware?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The total number of weights remains the same."
+              },
+              {
+                "id": "b",
+                "text": "The hardware requires contiguous data blocks for SIMD/systolic array efficiency."
+              },
+              {
+                "id": "c",
+                "text": "Unstructured pruning increases the precision required for the remaining weights."
+              },
+              {
+                "id": "d",
+                "text": "It is mathematically impossible to multiply a sparse matrix."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Modern NPUs are designed for dense matrix operations. The irregular zero patterns in unstructured sparsity break the contiguous data flow required for SIMD units, leading to significant overhead."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the theoretical throughput increase provided by 2:4 semi-structured sparsity on compatible hardware like NVIDIA Jetson Thor?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1.2\\times$"
+              },
+              {
+                "id": "b",
+                "text": "$4\\times$"
+              },
+              {
+                "id": "c",
+                "text": "$2\\times$"
+              },
+              {
+                "id": "d",
+                "text": "$10\\times$"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Since 2 out of every 4 weights are zero, the hardware can skip half the work, leading to a theoretical $2\\times$ speedup (though practical speedup is often $1.2\\text{--}1.5\\times$)."
+          },
+          {
+            "type": "mcq",
+            "question": "According to Stanford Research (2024), how does the energy cost of data movement compare to a 32-bit addition?",
+            "options": [
+              {
+                "id": "a",
+                "text": "They are roughly equal."
+              },
+              {
+                "id": "b",
+                "text": "Data movement is $10\\times$ more expensive."
+              },
+              {
+                "id": "c",
+                "text": "Data movement is $1000\\times\\text{--}2000\\times$ more expensive."
+              },
+              {
+                "id": "d",
+                "text": "Addition is more expensive due to complex logic gates."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "A 32-bit addition costs $\\approx 0.1$ pJ, while moving a bit from DRAM costs $100\\text{--}200$ pJ. Therefore, moving 32 bits costs $\\approx 3200\\text{--}6400$ pJ, which is thousands of times more than the math operation."
+          },
+          {
+            "type": "mcq",
+            "question": "Which quantization method is typically necessary to maintain accuracy for bit-widths below INT8?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Post-Training Quantization (PTQ)"
+              },
+              {
+                "id": "b",
+                "text": "Quantization-Aware Training (QAT)"
+              },
+              {
+                "id": "c",
+                "text": "Symmetric Clipping"
+              },
+              {
+                "id": "d",
+                "text": "Dynamic Range Scaling"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "QAT allows the model to learn to compensate for quantization noise during the training process, which is essential for preserving accuracy at 4-bit or lower widths."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mobile-architectures-neural-search",
+      "title": "Mobile-First Architectures and Neural Architecture Search (NAS)",
+      "week": 4,
+      "learning_objectives": [
+        "Examine the architectural design of Inverted Residual Blocks and Squeeze-and-Excitation modules",
+        "Apply Neural Architecture Search (NAS) principles to optimize models for specific hardware constraints",
+        "Analyse how ShuffleNet utilizes group convolutions and channel shuffling to reduce computational overhead",
+        "Compare the efficiency of manually designed backbones versus reinforcement learning-derived architectures"
+      ],
+      "segments": [
+        {
+          "id": "intro-inverted-residual-blocks",
+          "title": "Inverted Residual Blocks and Linear Bottlenecks",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "Welcome to week four. Today we are shifting our focus from general convolutional neural networks to the highly specialized world of mobile first architectures. In the early days of deep learning, models like AlexNet or ResNet were designed primarily for accuracy on powerful server side hardware. However, when we try to deploy these on smartphones or edge devices, we run into the thermal and power constraints of mobile processors. This led to the development of the Inverted Residual Block, or IRB, introduced in MobileNetV2. To understand why this was such a breakthrough, we first have to look at the traditional residual block from ResNet. A standard residual block follows a wide narrow wide pattern. It starts with a high number of channels, compresses them to a narrow bottleneck, and then expands them back. The Inverted Residual Block, as the name suggests, flips this logic on its head. It uses a narrow wide narrow structure. We start with a low dimensional input, expand it into a high dimensional space using a pointwise convolution, process it with a depthwise convolution, and then project it back down to a low dimensional space. Why do we expand first? This is based on the idea that information in neural networks exists on low dimensional manifolds. If we apply a non linear activation function like ReLU in a narrow bottleneck, we risk destroying a significant amount of information because ReLU zero out negative values. By expanding the feature map into a high dimensional space before applying the non linearity, we preserve the manifold structure more effectively. Finally, we use a linear bottleneck for the last projection phase, meaning we omit the ReLU at the end of the block to ensure that the compressed representation retains its full information content. This combination of depthwise convolutions and inverted structures allowed MobileNetV2 to achieve impressive accuracy with a fraction of the computational cost of previous models.",
+              "audio_path": null,
+              "transcript": "Welcome to week four. Today we are shifting our focus from general convolutional neural networks to the highly specialized world of mobile first architectures. In the early days of deep learning, models like AlexNet or ResNet were designed primarily for accuracy on powerful server side hardware. However, when we try to deploy these on smartphones or edge devices, we run into the thermal and power constraints of mobile processors. This led to the development of the Inverted Residual Block, or IRB, introduced in MobileNetV2. To understand why this was such a breakthrough, we first have to look at the traditional residual block from ResNet. A standard residual block follows a wide narrow wide pattern. It starts with a high number of channels, compresses them to a narrow bottleneck, and then expands them back. The Inverted Residual Block, as the name suggests, flips this logic on its head. It uses a narrow wide narrow structure. We start with a low dimensional input, expand it into a high dimensional space using a pointwise convolution, process it with a depthwise convolution, and then project it back down to a low dimensional space. Why do we expand first? This is based on the idea that information in neural networks exists on low dimensional manifolds. If we apply a non linear activation function like ReLU in a narrow bottleneck, we risk destroying a significant amount of information because ReLU zero out negative values. By expanding the feature map into a high dimensional space before applying the non linearity, we preserve the manifold structure more effectively. Finally, we use a linear bottleneck for the last projection phase, meaning we omit the ReLU at the end of the block to ensure that the compressed representation retains its full information content. This combination of depthwise convolutions and inverted structures allowed MobileNetV2 to achieve impressive accuracy with a fraction of the computational cost of previous models."
+            },
+            {
+              "type": "text",
+              "content": "## Structure of the Inverted Residual Block (IRB)\n\nThe IRB is composed of three distinct stages, optimized for hardware efficiency while maintaining the representational power of the network.\n\n1.  **Expansion Phase**: A $1 \\times 1$ pointwise convolution increases the channel count by an expansion factor $t$ (usually $t=6$). This moves the data into a high-dimensional space.\n2.  **Depthwise Convolution**: A $3 \\times 3$ depthwise convolution processes the expanded features. Unlike standard convolutions, it applies a single filter per input channel, drastically reducing parameters.\n3.  **Linear Bottleneck (Projection)**: A second $1 \\times 1$ pointwise convolution projects the features back to a lower dimension. Crucially, the final activation is **Linear** rather than ReLU.\n\n### The Manifold Hypothesis\nAs noted in the research of Sandler et al. (2018), if the \"manifold of interest\" (the actual information content) can be embedded in a low-dimensional subspace, then performing non-linear operations (like ReLU) in that low-dimensional space will inevitably lead to information loss. By projecting to a higher-dimensional space for the non-linearities, the network is better able to preserve the essential data structure.\n\n> **Note on Skip Connections:** Residual skip connections are only applied when the input and output dimensions match (stride = 1). If the block performs downsampling (stride = 2), the shortcut is omitted."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkFGQUZBIiAvPgoKICA8IS0tIE1haW4gRmxvdyBBcnJvd3MgLS0+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhcnJvd2hlYWQiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSI3IiByZWZYPSIwIiByZWZZPSIzLjUiIG9yaWVudD0iYXV0byI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMCAzLjUsIDAgNyIgZmlsbD0iIzU1NSIgLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KCiAgPCEtLSBGbG93IExpbmVzIC0tPgogIDxwYXRoIGQ9Ik0gNDAwLDIwIEwgNDAwLDYwIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxwYXRoIGQ9Ik0gNDAwLDEyMCBMIDQwMCwyMTAiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+CiAgPHBhdGggZD0iTSA0MDAsMjcwIEwgNDAwLDM2MCIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KICA8cGF0aCBkPSJNIDQwMCw0MjAgTCA0MDAsNDQ1IiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxwYXRoIGQ9Ik0gNDAwLDQ4NSBMIDQwMCw1NDAiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+CgogIDwhLS0gUmVzaWR1YWwgU2tpcCBDb25uZWN0aW9uIFBhdGggLS0+CiAgPHBhdGggZD0iTSA0MDAsMzUgTCA2NDAsMzUgTCA2NDAsNDY1IEwgNDE1LDQ2NSIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjgsNCIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjM1IiByPSI0IiBmaWxsPSIjNTU1IiAvPgoKICA8IS0tIExheWVyIDE6IEV4cGFuc2lvbiAtLT4KICA8cmVjdCB4PSIzMDAiIHk9IjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI0UxRjVGRSIgc3Ryb2tlPSIjMDI4OEQxIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSI4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzAxNTc5QiIgZm9udC13ZWlnaHQ9IjYwMCI+MXgxIEV4cGFuc2lvbjwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjEwMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzAxNTc5QiI+Q29udiArIEJOICsgUmVMVTY8L3RleHQ+CgogIDwhLS0gTGF5ZXIgMjogRGVwdGh3aXNlIC0tPgogIDxyZWN0IHg9IjMwMCIgeT0iMjEwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI0U4RjVFOSIgc3Ryb2tlPSIjMzg4RTNDIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIyMzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxQjVFMjAiIGZvbnQtd2VpZ2h0PSI2MDAiPjN4MyBEZXB0aHdpc2U8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSIyNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiMxQjVFMjAiPkRXQ29udiArIEJOICsgUmVMVTY8L3RleHQ+CgogIDwhLS0gTGF5ZXIgMzogUHJvamVjdGlvbiAtLT4KICA8cmVjdCB4PSIzMDAiIHk9IjM2MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI2MCIgcng9IjgiIGZpbGw9IiNGRkYzRTAiIHN0cm9rZT0iI0Y1N0MwMCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjEyIiBmaWxsPSIjRTY1MTAwIiBmb250LXdlaWdodD0iNjAwIj4xeDEgUHJvamVjdGlvbjwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjQwMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMCIgZmlsbD0iI0U2NTEwMCI+TGluZWFyIEJvdHRsZW5lY2s8L3RleHQ+CgogIDwhLS0gU3VtbWF0aW9uIE5vZGUgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iNDY1IiByPSIyMCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxsaW5lIHgxPSIzOTIiIHkxPSI0NjUiIHgyPSI0MDgiIHkyPSI0NjUiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxsaW5lIHgxPSI0MDAiIHkxPSI0NTciIHgyPSI0MDAiIHkyPSI0NzMiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgoKICA8IS0tIE1hcmtlcnMgLS0+CiAgPCEtLSBNYXJrZXIgMTogRXhwYW5zaW9uIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjkwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCI+MTwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgMjogRGVwdGh3aXNlIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjI0MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBCb3R0bGVuZWNrIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjM5MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjM5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj4zPC90ZXh0PgoKICA8IS0tIE1hcmtlciA0OiBTa2lwIENvbm5lY3Rpb24gLS0+CiAgPGNpcmNsZSBjeD0iNjQwIiBjeT0iMjQwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjY0MCIgeT0iMjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiPjQ8L3RleHQ+Cjwvc3ZnPg==",
+              "instruction": "Label the components of an Inverted Residual Block in its sequential order of execution.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 50.0,
+                  "y_pct": 15.0,
+                  "correct_label": "1x1 Expansion (ReLU6)"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 50.0,
+                  "y_pct": 40.0,
+                  "correct_label": "3x3 Depthwise Conv"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 50.0,
+                  "y_pct": 65.0,
+                  "correct_label": "1x1 Linear Bottleneck"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 80.0,
+                  "y_pct": 40.0,
+                  "correct_label": "Residual Skip Connection"
+                }
+              ],
+              "word_bank": [
+                "1x1 Expansion (ReLU6)",
+                "3x3 Depthwise Conv",
+                "1x1 Linear Bottleneck",
+                "Residual Skip Connection",
+                "Squeeze-and-Excitation",
+                "Channel Shuffle"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flops-math-worked-example",
+          "title": "Quantifying Efficiency: FLOPs Calculation",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "To evaluate mobile architectures, we must quantify their computational load using **FLOPs** (Floating Point Operations). \n\nFor an Inverted Residual Block with an input map of size $H \\times W \\times C$, expansion factor $t$, kernel size $K$, and output channels $C_{out}$, the total FLOPs are the sum of the three stages:\n\n1.  **Expansion**: $H \\times W \\times C \\times (t \\cdot C)$\n2.  **Depthwise Conv**: $H \\times W \\times (t \\cdot C) \\times K^2$\n3.  **Projection**: $H \\times W \\times (t \\cdot C) \\times C_{out}$\n\n### Worked Example\nConsider an IRB with the following parameters:\n- Input: $112 \\times 112 \\times 32$\n- Expansion factor $t=6$, Kernel $K=3$, $C_{out}=16$, Stride=1.\n\n**Step 1: Expansion**\n$$112^2 \\times 32 \\times (6 \\times 32) = 12,544 \\times 32 \\times 192 = 77,070,336 \\approx 77.1 \\text{ MFLOPs}$$\n\n**Step 2: Depthwise**\n$$112^2 \\times 192 \\times 3^2 = 12,544 \\times 192 \\times 9 = 21,676,032 \\approx 21.7 \\text{ MFLOPs}$$\n\n**Step 3: Projection**\n$$112^2 \\times 192 \\times 16 = 12,544 \\times 192 \\times 16 = 38,535,168 \\approx 38.5 \\text{ MFLOPs}$$\n\n**Total FLOPs**: $77.1 + 21.7 + 38.5 = 137.3 \\text{ MFLOPs}$"
+            },
+            {
+              "type": "mcq",
+              "question": "In the worked example above, which phase of the Inverted Residual Block consumed the highest percentage of total FLOPs?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The 1x1 Expansion phase"
+                },
+                {
+                  "id": "b",
+                  "text": "The 3x3 Depthwise Convolution phase"
+                },
+                {
+                  "id": "c",
+                  "text": "The 1x1 Linear Bottleneck phase"
+                },
+                {
+                  "id": "d",
+                  "text": "The Residual Skip connection"
+                }
+              ],
+              "correct_id": "a",
+              "explanation": "The expansion phase projects 32 channels to 192, requiring roughly 77.1 MFLOPs, which is significantly higher than the depthwise (21.7) or projection (38.5) phases. Skip connections involve simple addition and have negligible FLOPs compared to convolutions."
+            }
+          ]
+        },
+        {
+          "id": "se-modules-attention",
+          "title": "Squeeze-and-Excitation (SE) Modules",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "While IRBs focus on spatial and local efficiency, Squeeze and Excitation modules, or SE blocks, introduce a form of channel wise attention. In a standard convolutional layer, every channel in a feature map is treated with equal importance. However, not all features are equally useful for every task. An SE module allows the network to dynamically recalibrate the weights of each channel. The process has three main steps: squeeze, excite, and scale. In the squeeze phase, we perform Global Average Pooling. This takes an entire feature map, say of size 112 by 112, and reduces it to a single value for each channel. If we have 64 channels, we get a vector of 64 values. This vector represents the global context of each channel. Next is the excitation phase. We pass this vector through two fully connected layers that create a bottleneck. The first layer reduces the channel count by a reduction ratio, usually sixteen, and applies a ReLU activation. The second layer expands it back to the original channel count and applies a Sigmoid function. This results in a set of weights between zero and one for every channel. Finally, in the scale phase, we multiply these weights back onto the original feature map. If a channel is deemed unimportant, its weight will be near zero, effectively suppressing noise. In MobileNetV3, these modules are integrated into the IRB after the depthwise convolution. To save on computation, MobileNetV3 uses a version called Hard Sigmoid, which approximates the sigmoid function using linear segments that are much easier for mobile CPUs and NPUs to calculate than exponential functions.",
+              "audio_path": null,
+              "transcript": "While IRBs focus on spatial and local efficiency, Squeeze and Excitation modules, or SE blocks, introduce a form of channel wise attention. In a standard convolutional layer, every channel in a feature map is treated with equal importance. However, not all features are equally useful for every task. An SE module allows the network to dynamically recalibrate the weights of each channel. The process has three main steps: squeeze, excite, and scale. In the squeeze phase, we perform Global Average Pooling. This takes an entire feature map, say of size 112 by 112, and reduces it to a single value for each channel. If we have 64 channels, we get a vector of 64 values. This vector represents the global context of each channel. Next is the excitation phase. We pass this vector through two fully connected layers that create a bottleneck. The first layer reduces the channel count by a reduction ratio, usually sixteen, and applies a ReLU activation. The second layer expands it back to the original channel count and applies a Sigmoid function. This results in a set of weights between zero and one for every channel. Finally, in the scale phase, we multiply these weights back onto the original feature map. If a channel is deemed unimportant, its weight will be near zero, effectively suppressing noise. In MobileNetV3, these modules are integrated into the IRB after the depthwise convolution. To save on computation, MobileNetV3 uses a version called Hard Sigmoid, which approximates the sigmoid function using linear segments that are much easier for mobile CPUs and NPUs to calculate than exponential functions."
+            },
+            {
+              "type": "mcq",
+              "question": "What is the primary function of the 'Squeeze' step in an SE module?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "To reduce the number of channels using a 1x1 convolution."
+                },
+                {
+                  "id": "b",
+                  "text": "To aggregate global spatial information into a channel-wise descriptor."
+                },
+                {
+                  "id": "c",
+                  "text": "To apply a non-linear activation to the feature map."
+                },
+                {
+                  "id": "d",
+                  "text": "To normalize the feature map values between 0 and 1."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "The 'Squeeze' operation uses Global Average Pooling (GAP) to collapse the spatial dimensions (H x W) into a 1x1 representation for each channel, effectively capturing a global summary of the channel's features."
+            }
+          ]
+        },
+        {
+          "id": "shufflenet-channel-shuffle",
+          "title": "ShuffleNet: Group Convolutions and Channel Shuffling",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "### The Pointwise Bottleneck\nIn architectures like MobileNetV1, $1 \\times 1$ pointwise convolutions account for nearly **90%** of the total computation. ShuffleNet was designed to address this specific bottleneck by introducing **Pointwise Group Convolutions**.\n\n### The Mechanism of Shuffle\nWhile group convolutions reduce computational cost by dividing channels into independent groups, they prevent information flow between those groups. If Group A only ever looks at the first 16 channels, it will never see features processed by Group B.\n\nTo solve this, ShuffleNet uses a **Channel Shuffle** operation:\n1.  **Reshape**: Take the output of a group convolution $(G \\text{ groups} \\times N \\text{ channels per group})$ and reshape it into a $(G, N)$ matrix.\n2.  **Transpose**: Transpose the matrix to $(N, G)$.\n3.  **Flatten**: Flatten it back to the original shape.\n\nThis ensures that for the next layer, each group receives one channel from every group of the previous layer.\n\n### ShuffleNetV2: Lessons in Hardware Efficiency\nResearch for ShuffleNetV2 (Ma et al., 2018) showed that FLOPs are often a poor predictor of actual latency. They established four design guidelines (G1-G4):\n- **G1**: Equal channel width minimizes Memory Access Cost (MAC).\n- **G2**: Excessive use of group convolutions increases MAC.\n- **G3**: Highly fragmented networks (many small branches) reduce the degree of parallelism.\n- **G4**: Element-wise operations (like Add and ReLU) have non-negligible costs on hardware."
+            },
+            {
+              "type": "mcq",
+              "question": "According to ShuffleNetV2 guidelines, why is the 'Channel Shuffle' operation potentially problematic despite having 0 FLOPs?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It requires complex floating-point multiplications."
+                },
+                {
+                  "id": "b",
+                  "text": "It destroys the manifold structure of the features."
+                },
+                {
+                  "id": "c",
+                  "text": "It incurs significant Memory Access Cost (MAC) due to data reshaping."
+                },
+                {
+                  "id": "d",
+                  "text": "It reduces the accuracy of the depthwise convolution."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "Channel shuffle involves reshaping and transposing memory buffers. While these are not arithmetic operations (0 FLOPs), they require moving data in memory, which increases latency on hardware where memory bandwidth is the primary bottleneck."
+            }
+          ]
+        },
+        {
+          "id": "nas-and-mnasnet",
+          "title": "Neural Architecture Search (NAS)",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "As neural networks became more complex, designing them by hand became increasingly difficult. Neural Architecture Search, or NAS, treats the design of a network as an optimization problem. Instead of a human engineer deciding on expansion factors or kernel sizes, an algorithm searches through thousands of possibilities to find the best configuration. NAS consists of three components: a search space, a search strategy, and a performance estimation strategy. The search space defines what types of blocks we can use, such as three by three IRBs, five by five IRBs, or whether to include an SE module. The search strategy, often based on reinforcement learning or evolutionary algorithms, picks a candidate architecture. Finally, the performance estimation tells us how good that candidate is. A critical advancement in this field was Hardware Aware NAS, or MNasNet. Older NAS methods optimized only for accuracy or FLOPs, but we've seen that FLOPs don't always equal speed. MNasNet incorporates actual latency measured on real target hardware, like a specific mobile phone processor, into its reward function. The reward is typically defined as accuracy multiplied by the ratio of actual latency to target latency, raised to a power beta. This forces the search algorithm to find models that are not just accurate, but also fast on the specific chip they will eventually run on. This is how MobileNetV3 was created. Unlike MobileNetV2, which uses the same expansion factor across the whole network, MobileNetV3 has varying kernel sizes and expansion factors throughout its depth, because the NAS algorithm found that some layers benefit from more complexity while others should be kept very light for speed.",
+              "audio_path": null,
+              "transcript": "As neural networks became more complex, designing them by hand became increasingly difficult. Neural Architecture Search, or NAS, treats the design of a network as an optimization problem. Instead of a human engineer deciding on expansion factors or kernel sizes, an algorithm searches through thousands of possibilities to find the best configuration. NAS consists of three components: a search space, a search strategy, and a performance estimation strategy. The search space defines what types of blocks we can use, such as three by three IRBs, five by five IRBs, or whether to include an SE module. The search strategy, often based on reinforcement learning or evolutionary algorithms, picks a candidate architecture. Finally, the performance estimation tells us how good that candidate is. A critical advancement in this field was Hardware Aware NAS, or MNasNet. Older NAS methods optimized only for accuracy or FLOPs, but we've seen that FLOPs don't always equal speed. MNasNet incorporates actual latency measured on real target hardware, like a specific mobile phone processor, into its reward function. The reward is typically defined as accuracy multiplied by the ratio of actual latency to target latency, raised to a power beta. This forces the search algorithm to find models that are not just accurate, but also fast on the specific chip they will eventually run on. This is how MobileNetV3 was created. Unlike MobileNetV2, which uses the same expansion factor across the whole network, MobileNetV3 has varying kernel sizes and expansion factors throughout its depth, because the NAS algorithm found that some layers benefit from more complexity while others should be kept very light for speed."
+            },
+            {
+              "type": "essay",
+              "prompt": "Compare the design methodology of MobileNetV2 (manual design) with MobileNetV3 (NAS-derived design). Discuss how the shift to hardware-aware NAS changed the structural characteristics of the resulting networks.",
+              "min_words": 150,
+              "max_words": 400,
+              "rubric": "1. Identification of V2 as manually designed with uniform blocks (20 pts). 2. Identification of V3 as NAS-designed with heterogeneous blocks (20 pts). 3. Explanation of the 'Hardware-Aware' reward function in NAS (30 pts). 4. Discussion of actual performance/latency improvements (30 pts)."
+            }
+          ]
+        },
+        {
+          "id": "real-world-latency-misconceptions",
+          "title": "Hardware Constraints and Misconceptions",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "### FLOPs vs. Latency\nA common misconception is that reducing FLOPs always results in a faster model. In reality, modern NPUs (Neural Processing Units) on chips like the Snapdragon series are often limited by **memory bandwidth** rather than raw computational power.\n\n| Model | FLOPs | Latency (Pixel 4) | Accuracy |\n| :--- | :--- | :--- | :--- |\n| MobileNetV2 | 300M | 75ms | 72.0% |\n| NASNet-A | 560M | 183ms | 74.0% |\n| MobileNetV3-L | 219M | 51ms | 75.2% |\n\nAs shown in the data above, NASNet-A has roughly double the FLOPs of MobileNetV2 but more than **double the latency**. This is due to its highly fragmented structure, which prevents efficient parallelism on mobile hardware.\n\n### Summary of Design Principles\n- **Inverted Residuals**: Project to high-dim space for non-linearities.\n- **Depthwise Convolutions**: Drastically reduce arithmetic complexity.\n- **SE Modules**: Recalibrate channels based on global context.\n- **Hardware-Aware NAS**: Optimize for the specific bottleneck of the target chip."
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "Which of these is NOT a guideline for efficient network design according to ShuffleNetV2?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Equal channel width minimizes MAC."
+                    },
+                    {
+                      "id": "b",
+                      "text": "Network fragmentation should be maximized to increase complexity."
+                    },
+                    {
+                      "id": "c",
+                      "text": "Element-wise operations should be minimized."
+                    },
+                    {
+                      "id": "d",
+                      "text": "Excessive group convolutions increase memory access cost."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Guideline G3 explicitly states that network fragmentation reduces parallelism and efficiency; therefore, fragmentation should be minimized, not maximized."
+                },
+                {
+                  "type": "mcq",
+                  "question": "In MobileNetV3, why is 'Hard Sigmoid' used in the SE module instead of standard Sigmoid?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It provides higher accuracy for image classification."
+                    },
+                    {
+                      "id": "b",
+                      "text": "It is easier to compute on low-power mobile hardware."
+                    },
+                    {
+                      "id": "c",
+                      "text": "It prevents the gradient from vanishing during backpropagation."
+                    },
+                    {
+                      "id": "d",
+                      "text": "It reduces the number of parameters in the fully connected layers."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Standard Sigmoid uses exponential functions ($e^x$), which are computationally expensive on mobile CPUs/NPUs. Hard Sigmoid approximates this using simple linear functions ($min(max(x+3,0),6)/6$), which are much faster to execute."
+                },
+                {
+                  "type": "mcq",
+                  "question": "What happens to the skip connection in an IRB if the stride is set to 2?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It is performed as usual to preserve gradients."
+                    },
+                    {
+                      "id": "b",
+                      "text": "The input is downsampled using Max Pooling before addition."
+                    },
+                    {
+                      "id": "c",
+                      "text": "The skip connection is omitted to avoid dimension mismatch."
+                    },
+                    {
+                      "id": "d",
+                      "text": "The skip connection is replaced by a channel shuffle."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "If stride is 2, the output resolution is smaller than the input. Addition is only possible if the dimensions match, so the shortcut is omitted unless a downsampling operation is also applied to the skip branch."
+                },
+                {
+                  "type": "mcq",
+                  "question": "The 'Linear Bottleneck' refers to:",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "A layer with no weights that only performs reshapes."
+                    },
+                    {
+                      "id": "b",
+                      "text": "A projection layer where the non-linear activation (ReLU) is removed."
+                    },
+                    {
+                      "id": "c",
+                      "text": "A fully connected layer at the end of the network."
+                    },
+                    {
+                      "id": "d",
+                      "text": "The global average pooling step in an SE module."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "In an IRB, the final 1x1 convolution (projection) is called a linear bottleneck because it does not use a non-linear activation function, helping to preserve information when projecting into a lower-dimensional space."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Comprehensive Review: Mobile Architectures",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "Why does MobileNetV2 use an 'Inverted' residual block rather than a standard one?",
+            "options": [
+              {
+                "id": "a",
+                "text": "To increase the number of parameters for better learning."
+              },
+              {
+                "id": "b",
+                "text": "To allow ReLU to operate in a high-dimensional space and preserve the manifold."
+              },
+              {
+                "id": "c",
+                "text": "To avoid using 1x1 convolutions entirely."
+              },
+              {
+                "id": "d",
+                "text": "To make the model compatible with standard GPUs."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "The expansion layer in the IRB allows the non-linear ReLU activation to process high-dimensional features, which prevents the information loss that occurs when applying non-linearities to narrow bottlenecks."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the primary computational benefit of Depthwise Convolutions?",
+            "options": [
+              {
+                "id": "a",
+                "text": "They use larger kernels to capture more context."
+              },
+              {
+                "id": "b",
+                "text": "They combine spatial and channel information in one step."
+              },
+              {
+                "id": "c",
+                "text": "They process each channel independently, reducing operations by a factor of the output channel count."
+              },
+              {
+                "id": "d",
+                "text": "They eliminate the need for memory access."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Standard convolutions multiply spatial and channel dimensions. Depthwise convolutions separate them, applying one filter per channel, which significantly reduces FLOPs and parameters."
+          },
+          {
+            "type": "mcq",
+            "question": "In ShuffleNet, what is the mathematical purpose of the Channel Shuffle operation?",
+            "options": [
+              {
+                "id": "a",
+                "text": "To compress the model size."
+              },
+              {
+                "id": "b",
+                "text": "To allow information flow between independent groups of channels."
+              },
+              {
+                "id": "c",
+                "text": "To increase the number of FLOPs for higher accuracy."
+              },
+              {
+                "id": "d",
+                "text": "To apply spatial attention to the feature map."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Group convolutions restrict filters to a subset of channels. Without shuffling, groups would never see information from other groups, leading to poor feature representation."
+          },
+          {
+            "type": "mcq",
+            "question": "Which of the following is a component of Hardware-Aware NAS (MNasNet)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Manually fixing the expansion factor to 6 for all layers."
+              },
+              {
+                "id": "b",
+                "text": "Using only FLOPs as the primary optimization metric."
+              },
+              {
+                "id": "c",
+                "text": "Incorporating measured latency from actual mobile devices into the reward function."
+              },
+              {
+                "id": "d",
+                "text": "Replacing all convolutions with pooling layers."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "MNasNet differentiates itself by including 'Latency' as a key part of the optimization reward, ensuring the resulting model is efficient on specific target hardware."
+          },
+          {
+            "type": "mcq",
+            "question": "If an IRB has an expansion factor $t=1$, what does it effectively become?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A standard residual block."
+              },
+              {
+                "id": "b",
+                "text": "A depthwise separable convolution without expansion."
+              },
+              {
+                "id": "c",
+                "text": "A fully connected network."
+              },
+              {
+                "id": "d",
+                "text": "A max pooling layer."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "If $t=1$, the first pointwise convolution does not change the channel count (no expansion), making the block a simple depthwise convolution followed by a projection."
+          },
+          {
+            "type": "mcq",
+            "question": "Which design guideline from ShuffleNetV2 addresses the issue of parallelism?",
+            "options": [
+              {
+                "id": "a",
+                "text": "G1: Equal channel width."
+              },
+              {
+                "id": "b",
+                "text": "G2: Excessive group convolutions."
+              },
+              {
+                "id": "c",
+                "text": "G3: Minimize network fragmentation."
+              },
+              {
+                "id": "d",
+                "text": "G4: Minimize element-wise operations."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Guideline G3 notes that fragmented architectures (multiple small branches) are unfriendly to parallel computing power (like GPUs/NPUs) because they reduce the size of the kernel computations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "npu-acceleration-real-time-inference",
+      "title": "Hardware-Software Co-Design for NPU-Accelerated Edge Inference",
+      "week": 5,
+      "learning_objectives": [
+        "Explain the dataflow architecture of Neural Processing Units (NPUs) and their advantage over general-purpose CPUs",
+        "Analyze the integration of CNN backbones with light-weight Vision Transformer (ViT) blocks for 2026-era edge vision",
+        "Evaluate the deployment pipeline from high-level frameworks to hardware-specific runtimes (e.g., CoreML, TensorRT, OpenVINO)",
+        "Design a real-time inference strategy that accounts for thermal throttling and power consumption on mobile SoCs"
+      ],
+      "segments": [
+        {
+          "id": "s1-npu-architecture",
+          "title": "The Dataflow Revolution: NPU vs. CPU",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "To understand the state of edge computing in 2026, we first have to look at why our traditional hardware fell short. For decades, the CPU has been the brain of the computer, operating on a von Neumann architecture. In this setup, the process is linear: you fetch an instruction, you decode it, you execute it, and then you write the result back to global memory. While this is great for general logic and multitasking, it is remarkably inefficient for the billions of simple additions and multiplications required by a neural network. This is where the Neural Processing Unit, or NPU, comes in. Unlike CPUs, 2026-era NPUs like the Qualcomm Snapdragon 8 Gen 5 or the Apple A19 Pro Neural Engine utilize a dataflow architecture. Instead of moving data back and forth from the memory to the processor for every single operation, the NPU moves the instructions to the data. It uses a grid of processing elements known as a systolic array. Think of this like a pulse. Data flows through the grid, being transformed at each step and passed immediately to the neighbor without ever hitting the main memory. One of the most critical advances in modern NPUs is something called Micro Tile Inferencing, or MTI. In older systems, every time you finished a convolution layer, you had to write the result back to the slow LPDDR5X DRAM. MTI allows us to fuse up to ten or more layers, like convolutions, batch normalization, and ReLU activations, into a single execution pass. By keeping the intermediate results in a software-managed SRAM cache right on the chip, we can eliminate roughly eighty percent of the energy consumption typically lost to memory traffic. This shift from instruction-centric to data-centric design is what allows a modern smartphone to process complex vision tasks at over one hundred frames per second with cycle-accurate determinism, a level of predictability that a general-purpose CPU simply cannot match due to its reliance on branch prediction and operating system context switching.",
+              "audio_path": null,
+              "transcript": "To understand the state of edge computing in 2026, we first have to look at why our traditional hardware fell short. For decades, the CPU has been the brain of the computer, operating on a von Neumann architecture. In this setup, the process is linear: you fetch an instruction, you decode it, you execute it, and then you write the result back to global memory. While this is great for general logic and multitasking, it is remarkably inefficient for the billions of simple additions and multiplications required by a neural network. This is where the Neural Processing Unit, or NPU, comes in. Unlike CPUs, 2026-era NPUs like the Qualcomm Snapdragon 8 Gen 5 or the Apple A19 Pro Neural Engine utilize a dataflow architecture. Instead of moving data back and forth from the memory to the processor for every single operation, the NPU moves the instructions to the data. It uses a grid of processing elements known as a systolic array. Think of this like a pulse. Data flows through the grid, being transformed at each step and passed immediately to the neighbor without ever hitting the main memory. One of the most critical advances in modern NPUs is something called Micro Tile Inferencing, or MTI. In older systems, every time you finished a convolution layer, you had to write the result back to the slow LPDDR5X DRAM. MTI allows us to fuse up to ten or more layers, like convolutions, batch normalization, and ReLU activations, into a single execution pass. By keeping the intermediate results in a software-managed SRAM cache right on the chip, we can eliminate roughly eighty percent of the energy consumption typically lost to memory traffic. This shift from instruction-centric to data-centric design is what allows a modern smartphone to process complex vision tasks at over one hundred frames per second with cycle-accurate determinism, a level of predictability that a general-purpose CPU simply cannot match due to its reliance on branch prediction and operating system context switching."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmRmZGZkIiAvPgoKICA8IS0tIEdyaWQgUGF0dGVybiBmb3IgYWVzdGhldGljIC0tPgogIDxkZWZzPgogICAgPHBhdHRlcm4gaWQ9InNtYWxsR3JpZCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTSAyMCAwIEwgMCAwIDAgMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwZjBmMCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz4KICAgIDwvcGF0dGVybj4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGVHcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0YTkwZTI7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzM1N2FiZDtzdG9wLW9wYWNpdHk6MSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNyYW1HcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZTFlNWVhO3N0b3Atb3BhY2l0eToxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNjZWQ0ZGE7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJtdGlHcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojNmM1Y2U3O3N0b3Atb3BhY2l0eToxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNhMjliZmU7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNzbWFsbEdyaWQpIiAvPgoKICA8IS0tIERhdGFmbG93IGFycm93cyAoYmFja2dyb3VuZCBsYXllcikgLS0+CiAgPHBhdGggZD0iTSAxNjAgMjUwIEwgMTYwIDMwMCBMIDI1MCAzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NiZDVlMCIgc3Ryb2tlLXdpZHRoPSI4IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+CiAgPHBhdGggZD0iTSA0MDAgMTYwIEwgNDAwIDI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2JkNWUwIiBzdHJva2Utd2lkdGg9IjgiIC8+CiAgPHBhdGggZD0iTSA2NDAgNDUwIEwgNjQwIDMwMCBMIDU1MCAzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NiZDVlMCIgc3Ryb2tlLXdpZHRoPSI4IiAvPgoKICA8IS0tIE1hcmtlciAzOiBEUkFNIEludGVyZmFjZSAoQm90dG9tIFJpZ2h0KSAtLT4KICA8cmVjdCB4PSI1NDAiIHk9IjQ0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4MCIgcng9IjQiIGZpbGw9IiMyZDM0MzYiIC8+CiAgPGcgb3BhY2l0eT0iMC4zIj4KICAgIDxyZWN0IHg9IjU1MCIgeT0iNDUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNjAiIGZpbGw9IiNmZmYiIC8+CiAgICA8cmVjdCB4PSI1NzAiIHk9IjQ1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjZmZmIiAvPgogICAgPHJlY3QgeD0iNTkwIiB5PSI0NTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2ZmZiIgLz4KICAgIDxyZWN0IHg9IjYxMCIgeT0iNDUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNjAiIGZpbGw9IiNmZmYiIC8+CiAgICA8cmVjdCB4PSI2MzAiIHk9IjQ1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjZmZmIiAvPgogICAgPHJlY3QgeD0iNjUwIiB5PSI0NTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2ZmZiIgLz4KICAgIDxyZWN0IHg9IjY3MCIgeT0iNDUwIiB3aWR0aD0iMTAiIGhlaWdodD0iNjAiIGZpbGw9IiNmZmYiIC8+CiAgPC9nPgoKICA8IS0tIE1hcmtlciAyOiBTUkFNIEJsb2NrcyAoVG9wIExlZnQgQXJlYSkgLS0+CiAgPHJlY3QgeD0iNjAiIHk9IjEwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxNjAiIHJ4PSI4IiBmaWxsPSJ1cmwoI3NyYW1HcmFkaWVudCkiIHN0cm9rZT0iI2FkYjViZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxyZWN0IHg9Ijc1IiB5PSIxMTUiIHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgcng9IjIiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC42IiAvPgogIDxyZWN0IHg9IjE2NSIgeT0iMTE1IiB3aWR0aD0iODAiIGhlaWdodD0iNjAiIHJ4PSIyIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNiIgLz4KICA8cmVjdCB4PSI3NSIgeT0iMTg1IiB3aWR0aD0iODAiIGhlaWdodD0iNjAiIHJ4PSIyIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuNiIgLz4KICA8cmVjdCB4PSIxNjUiIHk9IjE4NSIgd2lkdGg9IjgwIiBoZWlnaHQ9IjYwIiByeD0iMiIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjYiIC8+CgogIDwhLS0gTWFya2VyIDQ6IE1USSBFbmdpbmUgKFRvcCBDZW50ZXIpIC0tPgogIDxyZWN0IHg9IjMyMCIgeT0iODAiIHdpZHRoPSIxNjAiIGhlaWdodD0iODAiIHJ4PSIxMCIgZmlsbD0idXJsKCNtdGlHcmFkaWVudCkiIHN0cm9rZT0iIzVmMjdjZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjEyMCIgcj0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIiAvPgogIDxyZWN0IHg9IjM5MCIgeT0iMTA1IiB3aWR0aD0iNjAiIGhlaWdodD0iMzAiIHJ4PSI0IiBmaWxsPSJ3aGl0ZSIgZmlsbC1vcGFjaXR5PSIwLjIiIC8+CgogIDwhLS0gTWFya2VyIDE6IFN5c3RvbGljIEFycmF5IChDZW50ZXIpIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MCwgMjQwKSI+CiAgICA8IS0tIEdyaWQgb2YgUEVzIC0tPgogICAgPCEtLSBSb3cgMSAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSI0NSIgeT0iMCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjkwIiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTgwIiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMjI1IiB5PSIwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPCEtLSBSb3cgMiAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iNDUiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iOTAiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSI0NSIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjE4MCIgeT0iNDUiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSIyMjUiIHk9IjQ1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPCEtLSBSb3cgMyAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iNDUiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iOTAiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSI5MCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjE4MCIgeT0iOTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSIyMjUiIHk9IjkwIiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPCEtLSBSb3cgNCAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjEzNSIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjQ1IiB5PSIxMzUiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSI5MCIgeT0iMTM1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgogICAgPHJlY3QgeD0iMTM1IiB5PSIxMzUiIHdpZHRoPSIzNSIgaGVpZ2h0PSIzNSIgcng9IjQiIGZpbGw9InVybCgjcGVHcmFkaWVudCkiIC8+CiAgICA8cmVjdCB4PSIxODAiIHk9IjEzNSIgd2lkdGg9IjM1IiBoZWlnaHQ9IjM1IiByeD0iNCIgZmlsbD0idXJsKCNwZUdyYWRpZW50KSIgLz4KICAgIDxyZWN0IHg9IjIyNSIgeT0iMTM1IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIHJ4PSI0IiBmaWxsPSJ1cmwoI3BlR3JhZGllbnQpIiAvPgoKICAgIDwhLS0gQ29ubmVjdGluZyB3aXJlcyAoaG9yaXpvbnRhbCkgLS0+CiAgICA8bGluZSB4MT0iMzUiIHkxPSIxNyIgeDI9IjQ1IiB5Mj0iMTciIHN0cm9rZT0iIzM1N2FiZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGxpbmUgeDE9IjgwIiB5MT0iMTciIHgyPSI5MCIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIxMjUiIHkxPSIxNyIgeDI9IjEzNSIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIxNzAiIHkxPSIxNyIgeDI9IjE4MCIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIyMTUiIHkxPSIxNyIgeDI9IjIyNSIgeTI9IjE3IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KCiAgICA8bGluZSB4MT0iMzUiIHkxPSI2MiIgeDI9IjQ1IiB5Mj0iNjIiIHN0cm9rZT0iIzM1N2FiZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGxpbmUgeDE9IjgwIiB5MT0iNjIiIHgyPSI5MCIgeTI9IjYyIiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSIxMjUiIHkxPSI2MiIgeDI9IjEzNSIgeTI9IjYyIiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDwhLS0gQ29ubmVjdGluZyB3aXJlcyAodmVydGljYWwpIC0tPgogICAgPGxpbmUgeDE9IjE3IiB5MT0iMzUiIHgyPSIxNyIgeTI9IjQ1IiBzdHJva2U9IiMzNTdhYmQiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxsaW5lIHgxPSI2MiIgeTE9IjM1IiB4Mj0iNjIiIHkyPSI0NSIgc3Ryb2tlPSIjMzU3YWJkIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8bGluZSB4MT0iMTA3IiB5MT0iMzUiIHgyPSIxMDciIHkyPSI0NSIgc3Ryb2tlPSIjMzU3YWJkIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPC9nPgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciAxIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjMwNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciAyIC0tPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjE4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIxNjAiIHk9IjE4NSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciAzIC0tPgogIDxjaXJjbGUgY3g9IjY0MCIgY3k9IjQ4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2NDAiIHk9IjQ4NSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0PgoKICA8IS0tIE51bWJlcmVkIE1hcmtlciA0IC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEyNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0Pgo8L3N2Zz4=",
+              "instruction": "Label the components of a 2026-era NPU Systolic Array and Dataflow pipeline.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 50.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Systolic Array (MAC Units)"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 20.0,
+                  "y_pct": 30.0,
+                  "correct_label": "Software-Managed SRAM (L0/L1)"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 80.0,
+                  "y_pct": 80.0,
+                  "correct_label": "LPDDR5X DRAM Interface"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 50.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Micro Tile Inferencing (MTI) Engine"
+                }
+              ],
+              "word_bank": [
+                "Systolic Array (MAC Units)",
+                "Software-Managed SRAM (L0/L1)",
+                "LPDDR5X DRAM Interface",
+                "Micro Tile Inferencing (MTI) Engine",
+                "Branch Predictor",
+                "Instruction Decoder"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2-precision-memory",
+          "title": "Precision-Adaptive Inference and the Memory Wall",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Overcoming the Memory Wall\n\nA common misconception is that a higher **TOPS** (Tera Operations Per Second) rating always results in faster inference. However, peak TOPS is a theoretical maximum. Real-world performance is frequently bottlenecked by the **Memory Wall**—the speed at which data can be moved from the LPDDR5X memory to the NPU's processing elements.\n\nFor example, the **Apple A19 Pro** supports memory bandwidths up to $76.8$ GB/s. While impressive, a model with 500 million parameters running at high frame rates can easily saturate this bandwidth. To mitigate this, 2026 NPUs utilize **Precision-Adaptive Inference**.\n\n### Mixed-Precision Support\nModern systolic arrays support a variety of data types, allowing developers to trade off numerical precision for throughput:\n\n- **FP16/FP8:** Used for sensitive layers like the Softmax in Vision Transformers or final regression heads to prevent accuracy collapse.\n- **INT8:** The standard for bulk convolutional layers, offering a balance of 99%+ accuracy retention and high efficiency.\n- **INT4/INT2:** Used in weight-only quantization (W4A8), where weights are compressed to 4 bits to save bandwidth but activations are upsampled to 8 bits during computation.\n\n| Precision | Relative Throughput | Memory Footprint (per weight) |\n| :--- | :--- | :--- |\n| FP16 | $1.0\\times$ | 16 bits |\n| INT8 | $2.0\\times$ - $4.0\\times$ | 8 bits |\n| INT4 | $4.0\\times$ - $8.0\\times$ | 4 bits |\n\nBy using **Post-Training Quantization (PTQ)** and **Quantization-Aware Training (QAT)**, the accuracy loss from moving to INT8 is often less than $0.5\\%$, while the energy efficiency gains are an order of magnitude higher than CPU-based execution."
+            },
+            {
+              "type": "mcq",
+              "question": "A developer finds that their 50 TOPS NPU is underperforming despite the model having low FLOP counts. The model utilizes large, uncompressed high-resolution feature maps. What is the most likely bottleneck?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Instruction decoding delay in the CPU"
+                },
+                {
+                  "id": "b",
+                  "text": "Memory Bandwidth (The Memory Wall)"
+                },
+                {
+                  "id": "c",
+                  "text": "Lack of FP64 support in the systolic array"
+                },
+                {
+                  "id": "d",
+                  "text": "Insufficient MAC units for the compute intensity"
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "High TOPS only measures computational capacity. If a model requires moving massive amounts of data (like large feature maps) relative to the number of operations performed, the LPDDR memory bandwidth becomes the bottleneck, not the compute units themselves. This is the definition of the Memory Wall."
+            }
+          ]
+        },
+        {
+          "id": "s3-hybrid-architectures",
+          "title": "Hybrid CNN-ViT: The 2026 Vision Standard",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "In the world of 2026 edge vision, the debate between CNNs and Vision Transformers has largely been settled by the emergence of hybrid architectures. Pure CNNs, like the older MobileNet models, are fantastic at extracting local features, like edges and textures, because they use a sliding window approach that inherently understands spatial relationships. However, they struggle with global context. They cannot easily 'see' how a foot at the bottom of an image relates to a head at the top. On the other hand, pure Vision Transformers, or ViTs, are excellent at capturing this global context through self-attention mechanisms. But they have a major flaw: their computational complexity grows quadratically with the number of pixels. If you double the resolution, the compute requirement quadruples. To solve this, we now use a CNN-Stem plus Transformer-Body approach. In models like MobileViT version three or NeuroFusion-ViT, we use depthwise separable convolutions in the early stages to handle the high-resolution local features. Then, we replace the deepest, lowest-resolution layers with something called Separable Self-Attention, or SSA. SSA is a game-changer because it factorizes the attention matrix, reducing that quadratic complexity down to a linear relationship. This means we can get the global understanding of a Transformer with the efficiency and spatial inductive bias of a CNN. Furthermore, we use mechanisms like Gated Cross-Attention, which allows the fine-grained CNN feature maps to query the global tokens from the ViT blocks. This ensures that the model doesn't just know there is a car in the image; it knows exactly where the car's edges are in relation to the entire street scene. These hybrid models, such as MobileViT-XS, are now outperforming pure CNNs in accuracy while maintaining nearly identical latency on modern NPUs.",
+              "audio_path": null,
+              "transcript": "In the world of 2026 edge vision, the debate between CNNs and Vision Transformers has largely been settled by the emergence of hybrid architectures. Pure CNNs, like the older MobileNet models, are fantastic at extracting local features, like edges and textures, because they use a sliding window approach that inherently understands spatial relationships. However, they struggle with global context. They cannot easily 'see' how a foot at the bottom of an image relates to a head at the top. On the other hand, pure Vision Transformers, or ViTs, are excellent at capturing this global context through self-attention mechanisms. But they have a major flaw: their computational complexity grows quadratically with the number of pixels. If you double the resolution, the compute requirement quadruples. To solve this, we now use a CNN-Stem plus Transformer-Body approach. In models like MobileViT version three or NeuroFusion-ViT, we use depthwise separable convolutions in the early stages to handle the high-resolution local features. Then, we replace the deepest, lowest-resolution layers with something called Separable Self-Attention, or SSA. SSA is a game-changer because it factorizes the attention matrix, reducing that quadratic complexity down to a linear relationship. This means we can get the global understanding of a Transformer with the efficiency and spatial inductive bias of a CNN. Furthermore, we use mechanisms like Gated Cross-Attention, which allows the fine-grained CNN feature maps to query the global tokens from the ViT blocks. This ensures that the model doesn't just know there is a car in the image; it knows exactly where the car's edges are in relation to the entire street scene. These hybrid models, such as MobileViT-XS, are now outperforming pure CNNs in accuracy while maintaining nearly identical latency on modern NPUs."
+            },
+            {
+              "type": "mcq",
+              "question": "What is the primary computational benefit of using Separable Self-Attention (SSA) in hybrid models?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It eliminates the need for any convolutional layers in the model."
+                },
+                {
+                  "id": "b",
+                  "text": "It reduces the complexity from quadratic $O(n^2)$ to linear/factorized $O(n \\cdot k)$."
+                },
+                {
+                  "id": "c",
+                  "text": "It allows the model to run entirely in L1 cache without using SRAM."
+                },
+                {
+                  "id": "d",
+                  "text": "It converts global tokens into local convolutional kernels automatically."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Standard self-attention requires calculating weights for every patch against every other patch, leading to $O(n^2)$ complexity. SSA factorizes this process, making it significantly more efficient for edge devices by reducing the complexity to a near-linear scale."
+            }
+          ]
+        },
+        {
+          "id": "s4-latency-quant",
+          "title": "Quantitative Latency Modeling",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Calculating Inference Latency\n\nWhen designing a real-time system (e.g., 120 FPS obstacle avoidance), we must calculate the latency for each block to ensure it fits within our frame budget (e.g., $8.33$ ms for 120 FPS).\n\n### Mathematical Formulation\nFor a **MobileViT-XS** block with $N$ patches and embedding dimension $D$:\n\n1.  **Standard Attention FLOPs:** $\\approx 12ND^2 + 2N^2D$\n2.  **2026 Separable Attention FLOPs:** $\\approx 12ND^2 + 4ND$\n\nTotal Latency ($L$) is calculated as:\n$$L = \\frac{FLOPs_{total}}{TOPS \\cdot \\eta}$$\nWhere $\\eta$ represents the hardware utilization efficiency (typically $0.3$ to $0.6$ on modern NPUs).\n\n### Worked Example\nConsider an input image of $224 \\times 224$ pixels, resulting in $n = 196$ patches and $d = 144$ embedding dimensions. We are deploying on an NPU with $40$ TOPS and an efficiency $\\eta = 0.5$.\n\n**Step 1: Calculate Separable Attention FLOPs**\n$$FLOPs = 12(196)(144^2) + 4(196)(144)$$\n$$FLOPs = 12(196)(20736) + 112896$$\n$$FLOPs = 48,771,072 + 112,896 \\approx 48.9 \\text{ million ops}$$\n\n**Step 2: Calculate Latency per block**\n$$L = \\frac{48.9 \\times 10^6}{40 \\times 10^{12} \\cdot 0.5}$$\n$$L = \\frac{48.9 \\times 10^6}{20 \\times 10^{12}} = 2.445 \\times 10^{-6} \\text{ seconds}$$\n$$L \\approx 2.45 \\mu\\text{s}$$\n\n*Note: A complete model consists of many such blocks, but this illustrates how individual architectural choices like SSA drastically lower the compute floor compared to standard ViTs.*"
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "If the hardware efficiency ($\\eta$) drops from 0.5 to 0.25 due to poor memory optimization, what happens to the latency?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "The latency is halved."
+                    },
+                    {
+                      "id": "b",
+                      "text": "The latency remains unchanged."
+                    },
+                    {
+                      "id": "c",
+                      "text": "The latency doubles."
+                    },
+                    {
+                      "id": "d",
+                      "text": "The latency quadruples."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "Latency is inversely proportional to efficiency. Since the efficiency is halved (0.5 to 0.25), the time required for the operation doubles."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Which term in the FLOPs equation represents the 'Quadratic Bottleneck' that SSA successfully avoids?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "$12ND^2$"
+                    },
+                    {
+                      "id": "b",
+                      "text": "$2N^2D$"
+                    },
+                    {
+                      "id": "c",
+                      "text": "$4ND$"
+                    },
+                    {
+                      "id": "d",
+                      "text": "$TOPS \\cdot \\eta$"
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "$2N^2D$ contains the $N^2$ term, which means the computational cost grows with the square of the number of patches. SSA replaces this with $4ND$."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-deployment-runtimes",
+          "title": "Deployment Pipelines and Unified Runtimes",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## From PyTorch to Silicon\n\nThe 2026 deployment pipeline is highly automated but requires target-specific optimization. Most models start in **PyTorch** or **JAX**, are exported to **ONNX**, and then compiled for a specific runtime.\n\n### Key 2026 Runtimes\n\n1.  **OpenVINO 2026.0 (Intel):**\n    -   **Ahead-of-Time (AOT) Compilation:** Traditional runtimes compile the model at 'first run,' causing a massive lag. AOT allows developers to ship pre-compiled NPU binaries, reducing 'first-frame latency' from over 500ms to under 20ms.\n    -   Supports Intel Lunar Lake NPUs for industrial inspection tasks.\n\n2.  **CoreML (Apple A19 Pro):**\n    -   **Neural Accelerator GPU Offloading:** In a breakthrough for 2026, CoreML can now split a single model. The NPU handles the heavy Matrix Multiplications (MLP layers), while the GPU's fixed-function AI units handle the non-sequential Attention heads.\n\n3.  **TensorRT (NVIDIA Jetson):**\n    -   **W4A8 Quantization:** TensorRT excels in weight-only quantization. It keeps weights in 4-bit (to fit in small edge caches) but dynamically upsamples activations to 8-bit during the MAC operations to preserve accuracy.\n\n### The Deployment Workflow\n1.  **Optimization:** Pruning and Quantization (QAT).\n2.  **Conversion:** Export to ONNX / Intermediate Representation.\n3.  **Graph Fusion:** The runtime fuses layers (e.g., Conv + ReLU) into single MTI tiles.\n4.  **Execution:** Deployment on the target NPU/SoC."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkRGREZEIiAvPgoKICA8IS0tIENvbm5lY3RpbmcgQXJyb3dzIEZsb3cgLS0+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhcnJvd2hlYWQiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSI3IiByZWZYPSIwIiByZWZZPSIzLjUiIG9yaWVudD0iYXV0byI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMCAzLjUsIDAgNyIgZmlsbD0iIzg4OCIgLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KICA8bGluZSB4MT0iMTUwIiB5MT0iMzAwIiB4Mj0iMTkwIiB5Mj0iMzAwIiBzdHJva2U9IiNBQUEiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxsaW5lIHgxPSIzMjAiIHkxPSIzMDAiIHgyPSIzNjAiIHkyPSIzMDAiIHN0cm9rZT0iI0FBQSIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+CiAgPGxpbmUgeDE9IjUyMCIgeTE9IjMwMCIgeDI9IjU2MCIgeTI9IjMwMCIgc3Ryb2tlPSIjQUFBIiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KCiAgPCEtLSBGZWF0dXJlIDE6IFB5VG9yY2gvSkFYIE1vZGVsIFJlcHJlc2VudGF0aW9uIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwLCAyMjApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTYwIiByeD0iOCIgZmlsbD0iI0U4RjBGRSIgc3Ryb2tlPSIjNDI4NUY0IiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8cmVjdCB4PSIxNSIgeT0iMjAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iIzQyODVGNCIgb3BhY2l0eT0iMC4zIiAvPgogICAgPHJlY3QgeD0iMTUiIHk9IjQwIiB3aWR0aD0iNTAiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiM0Mjg1RjQiIG9wYWNpdHk9IjAuMyIgLz4KICAgIDxyZWN0IHg9IjE1IiB5PSI2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjNDI4NUY0IiBvcGFjaXR5PSIwLjMiIC8+CiAgICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjExMCIgcj0iOCIgZmlsbD0iIzQyODVGNCIgLz4KICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iMTEwIiByPSI4IiBmaWxsPSIjNDI4NUY0IiAvPgogICAgPGNpcmNsZSBjeD0iNzAiIGN5PSIxMTAiIHI9IjgiIGZpbGw9IiM0Mjg1RjQiIC8+CiAgICA8bGluZSB4MT0iMzAiIHkxPSIxMTAiIHgyPSI1MCIgeTI9IjEzNSIgc3Ryb2tlPSIjNDI4NUY0IiBzdHJva2Utd2lkdGg9IjEuNSIgLz4KICAgIDxsaW5lIHgxPSI3MCIgeTE9IjExMCIgeDI9IjUwIiB5Mj0iMTM1IiBzdHJva2U9IiM0Mjg1RjQiIHN0cm9rZS13aWR0aD0iMS41IiAvPgogICAgPGNpcmNsZSBjeD0iNTAiIGN5PSIxMzUiIHI9IjgiIGZpbGw9IiM0Mjg1RjQiIC8+CiAgPC9nPgoKICA8IS0tIEZlYXR1cmUgMjogT05OWCBFeHBvcnQgR3JhcGggLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLCAyMjApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTYwIiByeD0iOCIgZmlsbD0iI0ZGRjRFNSIgc3Ryb2tlPSIjRkY5ODAwIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjQwIiByPSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRjk4MDAiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iNDAiIHI9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGOTgwMCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGNpcmNsZSBjeD0iNTUiIGN5PSI4MCIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkY5ODAwIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8Y2lyY2xlIGN4PSI1NSIgY3k9IjEyMCIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkY5ODAwIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8cGF0aCBkPSJNMzAgNDYgTDUwIDc1IE04MCA0NiBMNjAgNzUgTTU1IDg2IEw1NSAxMTQiIHN0cm9rZT0iI0ZGOTgwMCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDwvZz4KCiAgPCEtLSBGZWF0dXJlIDM6IEFPVCBDb21waWxhdGlvbiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzAsIDIyMCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNjAiIHJ4PSI4IiBmaWxsPSIjRjFGOEU5IiBzdHJva2U9IiM0Q0FGNTAiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDxwYXRoIGQ9Ik00MCA1MCBMMTAwIDUwIEwxMDAgMTEwIEw0MCAxMTAgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNENBRjUwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjQiIC8+CiAgICA8Y2lyY2xlIGN4PSI3MCIgY3k9IjgwIiByPSIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNENBRjUwIiBzdHJva2Utd2lkdGg9IjMiIC8+CiAgICA8cGF0aCBkPSJNNzAgNjAgTDcwIDEwMCBNNTAgODAgTDkwIDgwIiBzdHJva2U9IiM0Q0FGNTAiIHN0cm9rZS13aWR0aD0iMyIgLz4KICAgIDx0ZXh0IHg9IjcwIiB5PSIxMzUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiMyRTdEMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjAxMTAxMTAwMTA8L3RleHQ+CiAgICA8dGV4dCB4PSI3MCIgeT0iMTUwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEwIiBmaWxsPSIjMkU3RDMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDAxMDExMTAxPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBGZWF0dXJlIDQ6IE5QVSBNaWNyby1UaWxlIEV4ZWN1dGlvbiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OTAsIDIyMCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxNjAiIHJ4PSI0IiBmaWxsPSIjMzMzIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDwhLS0gTWljcm8tVGlsZSBHcmlkIC0tPgogICAgPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiM0NDQiIHN0cm9rZT0iIzY2NiIgLz4KICAgIDxyZWN0IHg9IjYwIiB5PSIyMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IiM2NjYiIG9wYWNpdHk9IjAuNiIgLz4KICAgIDxyZWN0IHg9IjEwMCIgeT0iMjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzQ0NCIgc3Ryb2tlPSIjNjY2IiAvPgogICAgPHJlY3QgeD0iMTQwIiB5PSIyMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICAKICAgIDxyZWN0IHg9IjIwIiB5PSI2MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICA8cmVjdCB4PSI2MCIgeT0iNjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzQ0NCIgc3Ryb2tlPSIjNjY2IiAvPgogICAgPHJlY3QgeD0iMTAwIiB5PSI2MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IiM2NjYiIG9wYWNpdHk9IjAuOSIgLz4KICAgIDxyZWN0IHg9IjE0MCIgeT0iNjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzQ0NCIgc3Ryb2tlPSIjNjY2IiAvPgogICAgCiAgICA8cmVjdCB4PSIyMCIgeT0iMTAwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0iIzY2NiIgb3BhY2l0eT0iMC40IiAvPgogICAgPHJlY3QgeD0iNjAiIHk9IjEwMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICA8cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjNDQ0IiBzdHJva2U9IiM2NjYiIC8+CiAgICA8cmVjdCB4PSIxNDAiIHk9IjEwMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IiM2NjYiIG9wYWNpdHk9IjAuNyIgLz4KICA8L2c+CgogIDwhLS0gTnVtYmVyZWQgTWFya2VycyAtLT4KICA8IS0tIE1hcmtlciAxIC0tPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjgwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgMiAtLT4KICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMjQwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgMyAtLT4KICA8Y2lyY2xlIGN4PSI0NDAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDQwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNCAtLT4KICA8Y2lyY2xlIGN4PSI2ODAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNjgwIiB5PSIzMDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDwvdGV4dD4KPC9zdmc+",
+              "instruction": "Arrange the steps of the 2026 Edge Deployment Pipeline from high-level code to hardware execution.",
+              "targets": [
+                {
+                  "id": "p1",
+                  "x_pct": 10.0,
+                  "y_pct": 50.0,
+                  "correct_label": "PyTorch/JAX Model"
+                },
+                {
+                  "id": "p2",
+                  "x_pct": 30.0,
+                  "y_pct": 50.0,
+                  "correct_label": "ONNX Export"
+                },
+                {
+                  "id": "p3",
+                  "x_pct": 55.0,
+                  "y_pct": 50.0,
+                  "correct_label": "AOT Compilation"
+                },
+                {
+                  "id": "p4",
+                  "x_pct": 85.0,
+                  "y_pct": 50.0,
+                  "correct_label": "NPU Micro-Tile Execution"
+                }
+              ],
+              "word_bank": [
+                "PyTorch/JAX Model",
+                "ONNX Export",
+                "AOT Compilation",
+                "NPU Micro-Tile Execution",
+                "Cloud Storage",
+                "Manual Assembly Code"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s6-thermal-power",
+          "title": "Thermal Throttling and Power Management",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "The final, and perhaps most difficult, hurdle in edge AI is not pure math, but physics: heat. On a mobile SoC like the Snapdragon 8 Gen 5, we are dealing with extreme power density. The system's thermal governor is constantly monitoring the Junction Temperature, or T-j. If that temperature hits ninety-five degrees Celsius, the governor will slash the NPU's frequency—sometimes dropping it from one point two gigahertz down to just four hundred and fifty megahertz. But there is a second, more restrictive limit known as the Skin Temperature Ceiling. On the newest high-end smartphones, if the outer chassis temperature exceeds forty-five degrees Celsius, the operating system enforces a strict four-watt power cap on the entire SoC to prevent burning the user. This causes a massive performance cliff, where a model running at sixty frames per second might suddenly drop to thirty frames after only a few minutes of heavy use. To counter this, 2026 engineers use a 'Burst-and-Sleep' strategy powered by Agentic Gating. We don't run the primary NPU constantly. Instead, we use an ultra-low-power micro-NPU, like the Qualcomm Sensing Hub, which consumes milliwatts to monitor the camera for movement or scene changes. Only when a significant event is detected does the system 'wake' the main NPU for a high-fidelity inference burst. This preserves the thermal budget, ensuring that when the user actually needs high performance, the device isn't already throttled to its floor. This co-design of hardware-aware software is what separates laboratory AI from reliable, real-world edge products.",
+              "audio_path": null,
+              "transcript": "The final, and perhaps most difficult, hurdle in edge AI is not pure math, but physics: heat. On a mobile SoC like the Snapdragon 8 Gen 5, we are dealing with extreme power density. The system's thermal governor is constantly monitoring the Junction Temperature, or T-j. If that temperature hits ninety-five degrees Celsius, the governor will slash the NPU's frequency—sometimes dropping it from one point two gigahertz down to just four hundred and fifty megahertz. But there is a second, more restrictive limit known as the Skin Temperature Ceiling. On the newest high-end smartphones, if the outer chassis temperature exceeds forty-five degrees Celsius, the operating system enforces a strict four-watt power cap on the entire SoC to prevent burning the user. This causes a massive performance cliff, where a model running at sixty frames per second might suddenly drop to thirty frames after only a few minutes of heavy use. To counter this, 2026 engineers use a 'Burst-and-Sleep' strategy powered by Agentic Gating. We don't run the primary NPU constantly. Instead, we use an ultra-low-power micro-NPU, like the Qualcomm Sensing Hub, which consumes milliwatts to monitor the camera for movement or scene changes. Only when a significant event is detected does the system 'wake' the main NPU for a high-fidelity inference burst. This preserves the thermal budget, ensuring that when the user actually needs high performance, the device isn't already throttled to its floor. This co-design of hardware-aware software is what separates laboratory AI from reliable, real-world edge products."
+            },
+            {
+              "type": "essay",
+              "prompt": "You are designing an autonomous drone obstacle avoidance system using a hybrid CNN-ViT model. The drone must maintain 90 FPS for safety. However, thermal testing shows the NPU throttles from 1.0 GHz to 500 MHz after 2 minutes of flight. Propose a mitigation strategy using concepts like Agentic Gating, Mixed Precision, and Micro Tile Inferencing.",
+              "min_words": 150,
+              "max_words": 400,
+              "rubric": "1. Identification of the thermal bottleneck (20 points). 2. Application of Agentic Gating to reduce sustained load (30 points). 3. Use of Mixed Precision (INT4/INT8) to reduce power-per-op (30 points). 4. Explanation of how MTI reduces memory power (20 points)."
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Final Assessment: NPU-Accelerated Edge Inference",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "Which architectural feature allows 2026 NPUs to eliminate up to 80% of energy consumption related to DRAM traffic?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Branch Prediction"
+              },
+              {
+                "id": "b",
+                "text": "Micro Tile Inferencing (MTI)"
+              },
+              {
+                "id": "c",
+                "text": "L1 Cache write-back loops"
+              },
+              {
+                "id": "d",
+                "text": "Global Memory Paging"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "MTI fuses layers and keeps intermediate results in SRAM, preventing the need to write back to the power-hungry LPDDR5X DRAM."
+          },
+          {
+            "type": "mcq",
+            "question": "In a Hybrid CNN-ViT architecture, what is the specific role of the 'CNN Stem'?",
+            "options": [
+              {
+                "id": "a",
+                "text": "To provide global contextual understanding of the entire scene."
+              },
+              {
+                "id": "b",
+                "text": "To perform final classification using a fully connected layer."
+              },
+              {
+                "id": "c",
+                "text": "To extract high-resolution local features like edges and textures."
+              },
+              {
+                "id": "d",
+                "text": "To replace the Softmax layer with linear attention."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "CNN stems use depthwise convolutions to handle high-resolution spatial details where Transformers would be too computationally expensive."
+          },
+          {
+            "type": "mcq",
+            "question": "What is 'Skin Temperature Throttling' in the context of mobile SoC inference?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A hardware failure where the silicon melts at 45°C."
+              },
+              {
+                "id": "b",
+                "text": "A software cap enforced when the outer chassis becomes too hot for human contact."
+              },
+              {
+                "id": "c",
+                "text": "A mechanism to increase NPU voltage during cold weather."
+              },
+              {
+                "id": "d",
+                "text": "The temperature at which INT8 precision becomes unstable."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Modern OSs enforce a power cap (e.g., 4W) if the phone's exterior reaches roughly 45°C, even if the internal chip temperature (Tj) is within safe limits."
+          },
+          {
+            "type": "mcq",
+            "question": "How does AOT (Ahead-of-Time) compilation in OpenVINO 2026 improve the user experience?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It increases the peak TOPS of the NPU by 20%."
+              },
+              {
+                "id": "b",
+                "text": "It allows the model to run on CPUs without an NPU."
+              },
+              {
+                "id": "c",
+                "text": "It eliminates the initial startup delay (first-frame latency) by pre-compiling the model."
+              },
+              {
+                "id": "d",
+                "text": "It automatically converts FP32 models to INT4 without loss."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "AOT compilation bypasses the driver-level shader/kernel compilation that usually happens at runtime, making the application responsive immediately upon launch."
+          },
+          {
+            "type": "mcq",
+            "question": "Which memory standard provides the bandwidth necessary for 2026 flagship NPU performance?",
+            "options": [
+              {
+                "id": "a",
+                "text": "DDR4-3200"
+              },
+              {
+                "id": "b",
+                "text": "LPDDR5X-9600"
+              },
+              {
+                "id": "c",
+                "text": "SDR-SDRAM"
+              },
+              {
+                "id": "d",
+                "text": "HBM3 exclusively"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "LPDDR5X-9600 provides approximately 76.8 GB/s of bandwidth, which is the 2026 standard for high-end mobile SoCs like the A19 Pro."
+          },
+          {
+            "type": "mcq",
+            "question": "If a model uses INT4 weight-only quantization with 8-bit activations (W4A8), what is the primary benefit?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It increases the mathematical precision of the model."
+              },
+              {
+                "id": "b",
+                "text": "It reduces the memory bandwidth requirement for loading model weights."
+              },
+              {
+                "id": "c",
+                "text": "It allows the model to bypass the NPU and run on the Sensing Hub."
+              },
+              {
+                "id": "d",
+                "text": "It eliminates the need for thermal management."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "W4A8 keeps weights in 4-bit, effectively halving the bandwidth required to fetch them from memory compared to INT8, while compute is performed at 8-bit to maintain accuracy."
+          }
+        ]
+      }
+    }
+  ],
+  "final_test": null
+}

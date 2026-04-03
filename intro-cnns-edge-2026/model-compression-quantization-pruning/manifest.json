@@ -1,0 +1,382 @@
+{
+  "id": "model-compression-quantization-pruning",
+  "title": "Model Compression: Post-Training Quantization and Weight Pruning",
+  "week": 3,
+  "learning_objectives": [
+    "Distinguish between INT8, FP16, and BFloat16 numerical representations for model weights",
+    "Analyze the trade-offs between structured and unstructured pruning on hardware acceleration",
+    "Explain the process of Quantization-Aware Training (QAT) to maintain accuracy at low bit-widths",
+    "Evaluate the relationship between weight sparsity and memory bandwidth limitations on edge devices"
+  ],
+  "segments": [
+    {
+      "id": "numerical-representations",
+      "title": "Numerical Precision in Edge AI",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "Welcome to our deep dive into model compression. As we move into 2026, the demand for high performance AI on edge devices like mobile phones and robotics has never been higher. However, these devices are constrained by memory and power. The first tool in our compression toolkit is changing the numerical precision of our model weights. Traditionally, deep learning models were trained and deployed using 32 bit floating point numbers, or FP32. But for edge deployment, this is often overkill. We focus on three primary alternatives: FP16, B-Float 16, and INT8. FP16, or half precision, uses 16 bits divided into 1 sign bit, 5 exponent bits, and 10 mantissa bits. This format provides a solid balance between range and precision and is currently the standard for most edge inference. However, it has a narrow 5 bit exponent, meaning it can only represent values between approximately 6 times 10 to the power of negative 8 and 65,504. This makes it susceptible to overflow and underflow. To solve this, Google developed B-Float 16, or Brain Floating Point. Like FP16, it is 16 bits, but it uses 8 bits for the exponent and 7 bits for the mantissa. This gives it the exact same dynamic range as a full FP32 number, but with less precision. By 2026, B-Float 16 has become the preferred format for on device fine tuning because its wide range means developers do not have to worry about the loss scaling techniques required for standard FP16. Finally, we have INT8. This is an 8 bit integer format. Instead of scientific notation, we map floating point numbers to a discrete grid from negative 128 to 127. While this reduces memory by 4 times compared to FP32, it requires a calibration step to ensure the mapping does not destroy the information the model has learned.",
+          "audio_path": "audio/seg00_blk00.mp3",
+          "transcript": "Welcome to our deep dive into model compression. As we move into 2026, the demand for high performance AI on edge devices like mobile phones and robotics has never been higher. However, these devices are constrained by memory and power. The first tool in our compression toolkit is changing the numerical precision of our model weights. Traditionally, deep learning models were trained and deployed using 32 bit floating point numbers, or FP32. But for edge deployment, this is often overkill. We focus on three primary alternatives: FP16, B-Float 16, and INT8. FP16, or half precision, uses 16 bits divided into 1 sign bit, 5 exponent bits, and 10 mantissa bits. This format provides a solid balance between range and precision and is currently the standard for most edge inference. However, it has a narrow 5 bit exponent, meaning it can only represent values between approximately 6 times 10 to the power of negative 8 and 65,504. This makes it susceptible to overflow and underflow. To solve this, Google developed B-Float 16, or Brain Floating Point. Like FP16, it is 16 bits, but it uses 8 bits for the exponent and 7 bits for the mantissa. This gives it the exact same dynamic range as a full FP32 number, but with less precision. By 2026, B-Float 16 has become the preferred format for on device fine tuning because its wide range means developers do not have to worry about the loss scaling techniques required for standard FP16. Finally, we have INT8. This is an 8 bit integer format. Instead of scientific notation, we map floating point numbers to a discrete grid from negative 128 to 127. While this reduces memory by 4 times compared to FP32, it requires a calibration step to ensure the mapping does not destroy the information the model has learned."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIiAvPgoKICA8IS0tIEZQMTYgRm9ybWF0IEJhciAoVG9wKSAtLT4KICA8ZyBzdHJva2U9IiM0QjU1NjMiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8IS0tIFNpZ24gQml0ICgxIGJpdCkgLS0+CiAgICA8cmVjdCB4PSI2MCIgeT0iOTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzkzQzVGRCIgLz4KICAgIDwhLS0gRXhwb25lbnQgKDUgYml0cykgLS0+CiAgICA8cmVjdCB4PSIxMDAiIHk9IjkwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjQTdGM0QwIiAvPgogICAgPCEtLSBNYW50aXNzYSAoMTAgYml0cykgLS0+CiAgICA8cmVjdCB4PSI0NjAiIHk9IjkwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjRkRFNjhBIiAvPgogIDwvZz4KCiAgPCEtLSBGUDE2IEJpdCBEaXZpZGVycyAtLT4KICA8ZyBzdHJva2U9IiM0QjU1NjMiIHN0cm9rZS13aWR0aD0iMC41Ij4KICAgIDwhLS0gRXhwb25lbnQgZGl2aWRlcnMgKDUgc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjE3MiIgeTE9IjkwIiB4Mj0iMTcyIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjI0NCIgeTE9IjkwIiB4Mj0iMjQ0IiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjMxNiIgeTE9IjkwIiB4Mj0iMzE2IiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjM4OCIgeTE9IjkwIiB4Mj0iMzg4IiB5Mj0iMTUwIiAvPgogICAgPCEtLSBNYW50aXNzYSBkaXZpZGVycyAoMTAgc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjQ4MCIgeTE9IjkwIiB4Mj0iNDgwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjUwMCIgeTE9IjkwIiB4Mj0iNTAwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjUyMCIgeTE9IjkwIiB4Mj0iNTIwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjU0MCIgeTE9IjkwIiB4Mj0iNTQwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjU2MCIgeTE9IjkwIiB4Mj0iNTYwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjU4MCIgeTE9IjkwIiB4Mj0iNTgwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjYwMCIgeTE9IjkwIiB4Mj0iNjAwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjYyMCIgeTE9IjkwIiB4Mj0iNjIwIiB5Mj0iMTUwIiAvPgogICAgPGxpbmUgeDE9IjY0MCIgeTE9IjkwIiB4Mj0iNjQwIiB5Mj0iMTUwIiAvPgogIDwvZz4KCiAgPCEtLSBCRjE2IEZvcm1hdCBCYXIgKEJvdHRvbSkgLS0+CiAgPGcgc3Ryb2tlPSIjNEI1NTYzIiBzdHJva2Utd2lkdGg9IjIiPgogICAgPCEtLSBTaWduIEJpdCAoMSBiaXQpIC0tPgogICAgPHJlY3QgeD0iNjAiIHk9IjI3MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjOTNDNUZEIiAvPgogICAgPCEtLSBFeHBvbmVudCAoOCBiaXRzKSAtLT4KICAgIDxyZWN0IHg9IjEwMCIgeT0iMjcwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjQTdGM0QwIiAvPgogICAgPCEtLSBNYW50aXNzYSAoNyBiaXRzKSAtLT4KICAgIDxyZWN0IHg9IjQ2MCIgeT0iMjcwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjRkRFNjhBIiAvPgogIDwvZz4KCiAgPCEtLSBCRjE2IEJpdCBEaXZpZGVycyAtLT4KICA8ZyBzdHJva2U9IiM0QjU1NjMiIHN0cm9rZS13aWR0aD0iMC41Ij4KICAgIDwhLS0gRXhwb25lbnQgZGl2aWRlcnMgKDggc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjE0NSIgeTE9IjI3MCIgeDI9IjE0NSIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSIxOTAiIHkxPSIyNzAiIHgyPSIxOTAiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iMjM1IiB5MT0iMjcwIiB4Mj0iMjM1IiB5Mj0iMzMwIiAvPgogICAgPGxpbmUgeDE9IjI4MCIgeTE9IjI3MCIgeDI9IjI4MCIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSIzMjUiIHkxPSIyNzAiIHgyPSIzMjUiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iMzcwIiB5MT0iMjcwIiB4Mj0iMzcwIiB5Mj0iMzMwIiAvPgogICAgPGxpbmUgeDE9IjQxNSIgeTE9IjI3MCIgeDI9IjQxNSIgeTI9IjMzMCIgLz4KICAgIDwhLS0gTWFudGlzc2EgZGl2aWRlcnMgKDcgc2VjdGlvbnMpIC0tPgogICAgPGxpbmUgeDE9IjQ4OC41IiB5MT0iMjcwIiB4Mj0iNDg4LjUiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iNTE3LjEiIHkxPSIyNzAiIHgyPSI1MTcuMSIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSI1NDUuNyIgeTE9IjI3MCIgeDI9IjU0NS43IiB5Mj0iMzMwIiAvPgogICAgPGxpbmUgeDE9IjU3NC4zIiB5MT0iMjcwIiB4Mj0iNTc0LjMiIHkyPSIzMzAiIC8+CiAgICA8bGluZSB4MT0iNjAyLjkiIHkxPSIyNzAiIHgyPSI2MDIuOSIgeTI9IjMzMCIgLz4KICAgIDxsaW5lIHgxPSI2MzEuNCIgeTE9IjI3MCIgeDI9IjYzMS40IiB5Mj0iMzMwIiAvPgogIDwvZz4KCiAgPCEtLSBOdW1iZXJlZCBNYXJrZXJzIC0tPgogIDwhLS0gTWFya2VyIDE6IFNpZ24gQml0IC0tPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iMTIwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjgwIiB5PSIxMjAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IEZQMTYgRXhwb25lbnQgLS0+CiAgPGNpcmNsZSBjeD0iMjgwIiBjeT0iMTIwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMTIwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBGUDE2IE1hbnRpc3NhIC0tPgogIDxjaXJjbGUgY3g9IjU2MCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI1NjAiIHk9IjEyMCIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNDogQkYxNiBFeHBvbmVudCAtLT4KICA8Y2lyY2xlIGN4PSIyODAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMjgwIiB5PSIzMDAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjQ8L3RleHQ+CgogIDwhLS0gTWFya2VyIDU6IEJGMTYgTWFudGlzc2EgLS0+CiAgPGNpcmNsZSBjeD0iNTYwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjU2MCIgeT0iMzAwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj41PC90ZXh0Pgo8L3N2Zz4=",
+          "instruction": "Label the bit components and formats of these 16-bit numerical representations.",
+          "targets": [
+            {
+              "id": "t1",
+              "x_pct": 10.0,
+              "y_pct": 20.0,
+              "correct_label": "Sign Bit"
+            },
+            {
+              "id": "t2",
+              "x_pct": 35.0,
+              "y_pct": 20.0,
+              "correct_label": "FP16 Exponent (5-bit)"
+            },
+            {
+              "id": "t3",
+              "x_pct": 70.0,
+              "y_pct": 20.0,
+              "correct_label": "FP16 Mantissa (10-bit)"
+            },
+            {
+              "id": "t4",
+              "x_pct": 35.0,
+              "y_pct": 50.0,
+              "correct_label": "BF16 Exponent (8-bit)"
+            },
+            {
+              "id": "t5",
+              "x_pct": 70.0,
+              "y_pct": 50.0,
+              "correct_label": "BF16 Mantissa (7-bit)"
+            }
+          ],
+          "word_bank": [
+            "Sign Bit",
+            "FP16 Exponent (5-bit)",
+            "FP16 Mantissa (10-bit)",
+            "BF16 Exponent (8-bit)",
+            "BF16 Mantissa (7-bit)",
+            "INT8 Grid",
+            "Zero Point"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantization-mechanics",
+      "title": "The Mechanics of Asymmetric Quantization",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "To map a high-precision floating-point range to a low-precision integer grid, we use **Asymmetric Quantization**. This process relies on two main parameters: the **Scale ($S$)** and the **Zero-point ($Z$)**.\n\n### Core Formulas\n\n1. **Scale ($S$):** Determines the step size of the integer grid.\n   $$S = \\frac{R_{max} - R_{min}}{Q_{max} - Q_{min}}$$\n2. **Zero-point ($Z$):** An integer that maps to the floating-point value of 0.0, ensuring that zero padding in neural networks doesn't introduce bias.\n   $$Z = \\text{round}\\left(Q_{min} - \\frac{R_{min}}{S}\\right)$$\n3. **Quantization Function:** Maps the float $W_{fp}$ to the quantized $W_q$.\n   $$W_{q} = \\text{clamp}\\left(\\text{round}\\left(\\frac{W_{fp}}{S} + Z\\right), Q_{min}, Q_{max}\\right)$$\n\n### Worked Example\nSuppose we want to quantize a weight tensor where the actual values range from $-1.2$ to $2.8$ into a standard **UINT8** range $[0, 255]$.\n\n- **Step 1 (Scale):**\n  $$S = \\frac{2.8 - (-1.2)}{255 - 0} = \\frac{4.0}{255} \\approx 0.01568$$\n- **Step 2 (Zero-point):**\n  $$Z = \\text{round}\\left(0 - \\frac{-1.2}{0.01568}\\right) = \\text{round}(76.53) = 77$$\n- **Step 3 (Quantizing a single value):** Let's quantize the weight $W = 0.5$.\n  $$W_{q} = \\text{round}\\left(\\frac{0.5}{0.01568} + 77\\right) = \\text{round}(31.88 + 77) = \\text{round}(108.88) = 109$$\n- **Verification (Dequantize):**\n  $$W_{\\text{approx}} = S \\times (W_{q} - Z) = 0.01568 \\times (109 - 77) = 0.50176$$\n  The error introduced is small ($0.00176$), but across millions of weights, this \"quantization noise\" can accumulate."
+        },
+        {
+          "type": "mcq",
+          "question": "What is the primary function of the Zero-point ($Z$) in asymmetric quantization?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To increase the dynamic range of the INT8 format to match FP32."
+            },
+            {
+              "id": "b",
+              "text": "To ensure that the floating-point value 0.0 is exactly represented in the integer domain."
+            },
+            {
+              "id": "c",
+              "text": "To act as a multiplier for the gradients during backpropagation."
+            },
+            {
+              "id": "d",
+              "text": "To determine the maximum possible value (clipping range) of the weights."
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "The Zero-point (Z) ensures that 0.0 in floating point maps to a specific integer, which is critical for layers that use zero-padding. Without it (symmetric quantization), 0.0 might be mapped to a non-zero value, introducing systematic bias. It does not increase dynamic range (Scale does that) or act as a gradient multiplier."
+        }
+      ]
+    },
+    {
+      "id": "qat-and-ste",
+      "title": "Quantization-Aware Training (QAT)",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "While Post-Training Quantization, or PTQ, works well for INT8, it often fails when we push to lower bit widths like INT4. This is because the quantization noise is introduced after the model has already converged to its optimal floating point values. To fix this, we use Quantization Aware Training, or QAT. In QAT, we simulate the effects of quantization during the training process itself. We introduce something called Fake Quantization nodes into the computational graph. During the forward pass, these nodes round the weights and activations to the target bit width. This allows the model to see the errors and learn to compensate for them. However, we hit a mathematical snag during the backward pass. The rounding function used in quantization is a step function. Its derivative is zero almost everywhere and undefined at the steps. If we used the true gradient, training would stop because no updates would flow back to the weights. To solve this, we use the Straight Through Estimator, or STE. The STE simply ignores the rounding function during the backward pass and treats the gradient as an identity function, essentially letting the gradient pass through as if no rounding had occurred. By using QAT and STE, models can recover over 99 percent of their original floating point accuracy, even when compressed to INT8. IBM Research has shown that for sensitive models like MobileNet-V2, which can lose 10 to 15 percent accuracy with standard PTQ, QAT keeps that loss to less than 1 percent.",
+          "audio_path": "audio/seg02_blk00.mp3",
+          "transcript": "While Post-Training Quantization, or PTQ, works well for INT8, it often fails when we push to lower bit widths like INT4. This is because the quantization noise is introduced after the model has already converged to its optimal floating point values. To fix this, we use Quantization Aware Training, or QAT. In QAT, we simulate the effects of quantization during the training process itself. We introduce something called Fake Quantization nodes into the computational graph. During the forward pass, these nodes round the weights and activations to the target bit width. This allows the model to see the errors and learn to compensate for them. However, we hit a mathematical snag during the backward pass. The rounding function used in quantization is a step function. Its derivative is zero almost everywhere and undefined at the steps. If we used the true gradient, training would stop because no updates would flow back to the weights. To solve this, we use the Straight Through Estimator, or STE. The STE simply ignores the rounding function during the backward pass and treats the gradient as an identity function, essentially letting the gradient pass through as if no rounding had occurred. By using QAT and STE, models can recover over 99 percent of their original floating point accuracy, even when compressed to INT8. IBM Research has shown that for sensitive models like MobileNet-V2, which can lose 10 to 15 percent accuracy with standard PTQ, QAT keeps that loss to less than 1 percent."
+        },
+        {
+          "type": "quiz",
+          "title": "Summary quiz",
+          "questions": [
+            {
+              "type": "mcq",
+              "question": "What is the role of the Straight-Through Estimator (STE) in QAT?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It calculates the exact derivative of the rounding function."
+                },
+                {
+                  "id": "b",
+                  "text": "It approximates the gradient of the quantization step as an identity function."
+                },
+                {
+                  "id": "c",
+                  "text": "It reduces the number of bits in the weight tensor during backpropagation."
+                },
+                {
+                  "id": "d",
+                  "text": "It scales the loss to prevent underflow in FP16 training."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "The rounding function has a gradient of 0, which would stop learning. STE allows the gradient to pass through the quantization node as if it were an identity function ($1$), enabling backpropagation to update the underlying floating-point weights."
+            },
+            {
+              "type": "mcq",
+              "question": "Why is 'Fake Quantization' used during QAT?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "To permanently convert weights to INT8 to speed up training."
+                },
+                {
+                  "id": "b",
+                  "text": "To simulate rounding errors while maintaining high-precision weights for small updates."
+                },
+                {
+                  "id": "c",
+                  "text": "To replace all activations with zeros to test sparsity."
+                },
+                {
+                  "id": "d",
+                  "text": "To encrypt the model weights for secure edge deployment."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Fake quantization simulates the loss of precision that will happen at inference time, but keeps the underlying weights in floating point so they can still receive small gradient updates during the training process."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pruning-strategies",
+      "title": "Pruning Paradigms: Structured vs. Unstructured",
+      "blocks": [
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmNmY2ZjIiAvPgoKICA8IS0tIE1hdHJpeCAxOiBVbnN0cnVjdHVyZWQgU3BhcnNpdHkgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAsIDIzMCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAgIDwhLS0gUm93IDAgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPCEtLSBSb3cgMSAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAyIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPCEtLSBSb3cgMyAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMTIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgPC9nPgoKICA8IS0tIE1hdHJpeCAyOiBTdHJ1Y3R1cmVkIFNwYXJzaXR5IChSb3ctd2lzZSkgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLCAyMzApIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8IS0tIFJvdyAwOiBFbXB0eSAtLT4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI4MCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAxOiBGdWxsIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iNDAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjgwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDwhLS0gUm93IDI6IEVtcHR5IC0tPgogICAgPHJlY3QgeD0iMCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAzOiBGdWxsIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iMTIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjEyMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgPC9nPgoKICA8IS0tIE1hdHJpeCAzOiAyOjQgU2VtaS1zdHJ1Y3R1cmVkIFNwYXJzaXR5IC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2MCwgMjMwKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPCEtLSBSb3cgMDogMiB3ZWlnaHRzLCAyIHplcm9zIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI0MCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAxOiAyIHdlaWdodHMsIDIgemVyb3MgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iNDAiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiM0QTkwRTIiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjgwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSI0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAyOiAyIHdlaWdodHMsIDIgemVyb3MgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSI4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNEE5MEUyIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSI0MCIgeT0iODAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iODAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjgwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNjY2MiIC8+CiAgICA8IS0tIFJvdyAzOiAyIHdlaWdodHMsIDIgemVyb3MgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjQwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2NjYyIgLz4KICAgIDxyZWN0IHg9IjgwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogICAgPHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzRBOTBFMiIgc3Ryb2tlPSIjY2NjIiAvPgogIDwvZz4KCiAgPCEtLSBOdW1iZXJlZCBNYXJrZXJzIC0tPgogIDwhLS0gTWFya2VyIDEgLS0+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDIgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiPjI8L3RleHQ+CgogIDwhLS0gTWFya2VyIDMgLS0+CiAgPGNpcmNsZSBjeD0iNjQwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjY0MCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiPjM8L3RleHQ+Cjwvc3ZnPg==",
+          "instruction": "Identify the different types of weight sparsity patterns in these $4 \\times 4$ matrices.",
+          "targets": [
+            {
+              "id": "s1",
+              "x_pct": 20.0,
+              "y_pct": 30.0,
+              "correct_label": "Unstructured (Fine-grained)"
+            },
+            {
+              "id": "s2",
+              "x_pct": 50.0,
+              "y_pct": 30.0,
+              "correct_label": "Structured (Coarse-grained)"
+            },
+            {
+              "id": "s3",
+              "x_pct": 80.0,
+              "y_pct": 30.0,
+              "correct_label": "2:4 Semi-structured Sparsity"
+            }
+          ],
+          "word_bank": [
+            "Unstructured (Fine-grained)",
+            "Structured (Coarse-grained)",
+            "2:4 Semi-structured Sparsity",
+            "Weight Decay",
+            "Dead Neurons"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Pruning involves removing redundant weights to reduce model size and computation. However, the *way* you remove them determines if you actually see a speedup on real hardware.\n\n### 1. Unstructured Pruning\n- **Mechanism:** Individual weights are removed based on a saliency criterion (e.g., smallest magnitude $|w|$).\n- **Pros:** Minimal impact on accuracy; effectively removes \"noise.\"\n- **Cons:** Creates irregular zero patterns. Standard NPUs use **SIMD** (Single Instruction, Multiple Data) or systolic arrays which require contiguous blocks of data. Managing these \"holey\" matrices introduces overhead that often results in **$0\\times$ speedup**.\n\n### 2. Structured Pruning\n- **Mechanism:** Removes entire structural components like filters, channels, or layers.\n- **Pros:** Directly reduces tensor dimensions (e.g., $64 \\times 64 \\rightarrow 32 \\times 64$). This is inherently compatible with all hardware.\n- **Cons:** Significantly harder to maintain accuracy. If you remove a filter, you remove a learned \"feature,\" not just a single weight.\n\n### 3. The Hybrid: 2:4 Semi-Structured Sparsity\nBy 2026, the **NVIDIA/ARM standard** has moved toward semi-structured sparsity. In every block of 4 contiguous weights, exactly 2 must be zero. \n- **Performance:** Hardware like the Jetson Thor uses **Sparse Tensor Cores** to skip zero entries. This yields a theoretical $2\\times$ and practical **$1.2\\times$ to $1.5\\times$** throughput increase without the complex indexing required by unstructured sparsity."
+        }
+      ]
+    },
+    {
+      "id": "memory-wall",
+      "title": "The Memory Wall and Edge Constraints",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "One of the most critical concepts in 2026 edge computing is the Memory Wall. When we talk about speeding up a model, we often focus on FLOPs, or floating point operations per second. But on an edge device like a mobile chip or a robotic NPU, the bottleneck is rarely the math. It is the data movement. Moving a single bit of data from off chip DRAM to the NPU consumes roughly 100 to 200 picojoules. In contrast, a 32 bit floating point addition consumes only 0.1 picojoules. That means moving the data is a thousand times more expensive in terms of energy than actually doing the calculation. This is why pruning is so essential. It is not just about reducing the number of multiplications; it is about reducing the number of weights that must be fetched from memory. Many edge NPUs are what we call memory bound. If a model has 50 million parameters and the device has a bandwidth of 50 gigabytes per second, the maximum possible frame rate is strictly limited by how fast those 50 million weights can be loaded. No matter how many Tera OPS the chip manufacturer claims, the memory bandwidth dictates the real world latency. This justifies the use of structured pruning in safety critical systems like automotive ADAS. In those systems, hitting a latency of less than 10 milliseconds is the priority, even if it means sacrificing a small amount of theoretical accuracy by removing redundant feature maps in early layers.",
+          "audio_path": "audio/seg04_blk00.mp3",
+          "transcript": "One of the most critical concepts in 2026 edge computing is the Memory Wall. When we talk about speeding up a model, we often focus on FLOPs, or floating point operations per second. But on an edge device like a mobile chip or a robotic NPU, the bottleneck is rarely the math. It is the data movement. Moving a single bit of data from off chip DRAM to the NPU consumes roughly 100 to 200 picojoules. In contrast, a 32 bit floating point addition consumes only 0.1 picojoules. That means moving the data is a thousand times more expensive in terms of energy than actually doing the calculation. This is why pruning is so essential. It is not just about reducing the number of multiplications; it is about reducing the number of weights that must be fetched from memory. Many edge NPUs are what we call memory bound. If a model has 50 million parameters and the device has a bandwidth of 50 gigabytes per second, the maximum possible frame rate is strictly limited by how fast those 50 million weights can be loaded. No matter how many Tera OPS the chip manufacturer claims, the memory bandwidth dictates the real world latency. This justifies the use of structured pruning in safety critical systems like automotive AD to ensure hitting a latency of less than 10 milliseconds is the priority, even if it means sacrificing a small amount of theoretical accuracy by removing redundant feature maps in early layers."
+        },
+        {
+          "type": "essay",
+          "prompt": "You are designing an ADAS (Advanced Driver Assistance System) for a vehicle using an edge NPU with limited memory bandwidth. Explain why you might choose structured pruning over unstructured pruning, and how the 'Memory Wall' influences your decision between pursuing higher FLOPs versus lower parameter counts.",
+          "min_words": 150,
+          "max_words": 400,
+          "rubric": "Criteria 1: Explains the hardware incompatibility of unstructured pruning with standard NPUs (25 pts). Criteria 2: Discusses the benefits of structured pruning for reducing tensor dimensions (25 pts). Criteria 3: References the 1000x energy/latency cost ratio of data movement versus computation (25 pts). Criteria 4: Correcty identifies that memory bandwidth, not Tera-OPS, is the primary latency bottleneck (25 pts)."
+        }
+      ]
+    }
+  ],
+  "summary_quiz": {
+    "type": "quiz",
+    "title": "Comprehensive Summary Quiz",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Which numerical format is preferred for on-device fine-tuning in 2026 due to its dynamic range?",
+        "options": [
+          {
+            "id": "a",
+            "text": "FP16"
+          },
+          {
+            "id": "b",
+            "text": "BFloat16"
+          },
+          {
+            "id": "c",
+            "text": "INT8"
+          },
+          {
+            "id": "d",
+            "text": "UINT8"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "BFloat16 maintains the same 8-bit exponent as FP32, providing a massive dynamic range that eliminates the need for loss scaling, making it superior to FP16 for fine-tuning."
+      },
+      {
+        "type": "mcq",
+        "question": "If a weight tensor spans $[-1.0, 3.0]$ and is quantized to a 256-level UINT8 grid $[0, 255]$, what is the Scale ($S$)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$0.01176$"
+          },
+          {
+            "id": "b",
+            "text": "$0.01568$"
+          },
+          {
+            "id": "c",
+            "text": "$0.00392$"
+          },
+          {
+            "id": "d",
+            "text": "$0.02500$"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "$S = (R_{max} - R_{min}) / (Q_{max} - Q_{min}) = (3.0 - (-1.0)) / 255 = 4.0 / 255 \\approx 0.01568$."
+      },
+      {
+        "type": "mcq",
+        "question": "Why does unstructured pruning often result in $0\\times$ speedup on standard NPU hardware?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The total number of weights remains the same."
+          },
+          {
+            "id": "b",
+            "text": "The hardware requires contiguous data blocks for SIMD/systolic array efficiency."
+          },
+          {
+            "id": "c",
+            "text": "Unstructured pruning increases the precision required for the remaining weights."
+          },
+          {
+            "id": "d",
+            "text": "It is mathematically impossible to multiply a sparse matrix."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Modern NPUs are designed for dense matrix operations. The irregular zero patterns in unstructured sparsity break the contiguous data flow required for SIMD units, leading to significant overhead."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the theoretical throughput increase provided by 2:4 semi-structured sparsity on compatible hardware like NVIDIA Jetson Thor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$1.2\\times$"
+          },
+          {
+            "id": "b",
+            "text": "$4\\times$"
+          },
+          {
+            "id": "c",
+            "text": "$2\\times$"
+          },
+          {
+            "id": "d",
+            "text": "$10\\times$"
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Since 2 out of every 4 weights are zero, the hardware can skip half the work, leading to a theoretical $2\\times$ speedup (though practical speedup is often $1.2\\text{--}1.5\\times$)."
+      },
+      {
+        "type": "mcq",
+        "question": "According to Stanford Research (2024), how does the energy cost of data movement compare to a 32-bit addition?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are roughly equal."
+          },
+          {
+            "id": "b",
+            "text": "Data movement is $10\\times$ more expensive."
+          },
+          {
+            "id": "c",
+            "text": "Data movement is $1000\\times\\text{--}2000\\times$ more expensive."
+          },
+          {
+            "id": "d",
+            "text": "Addition is more expensive due to complex logic gates."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "A 32-bit addition costs $\\approx 0.1$ pJ, while moving a bit from DRAM costs $100\\text{--}200$ pJ. Therefore, moving 32 bits costs $\\approx 3200\\text{--}6400$ pJ, which is thousands of times more than the math operation."
+      },
+      {
+        "type": "mcq",
+        "question": "Which quantization method is typically necessary to maintain accuracy for bit-widths below INT8?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Post-Training Quantization (PTQ)"
+          },
+          {
+            "id": "b",
+            "text": "Quantization-Aware Training (QAT)"
+          },
+          {
+            "id": "c",
+            "text": "Symmetric Clipping"
+          },
+          {
+            "id": "d",
+            "text": "Dynamic Range Scaling"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "QAT allows the model to learn to compensate for quantization noise during the training process, which is essential for preserving accuracy at 4-bit or lower widths."
+      }
+    ]
+  }
+}
