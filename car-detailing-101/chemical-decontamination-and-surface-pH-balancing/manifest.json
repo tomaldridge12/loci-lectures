@@ -1,0 +1,342 @@
+{
+  "id": "chemical-decontamination-and-surface-pH-balancing",
+  "title": "Chemical Decontamination and Surface pH Balancing",
+  "week": 1,
+  "learning_objectives": [
+    "Analyze the chemical interaction between iron fallout removers and metallic oxidation on clear coats",
+    "Distinguish between acidic and alkaline cleaning agents based on their reactivity with organic and inorganic contaminants",
+    "Evaluate the risk of surface etching when using high-pH degreasers on aluminum and chrome trim",
+    "Apply the principle of chemical neutralization to ensure safe rinsing of acidic decon chemicals"
+  ],
+  "segments": [
+    {
+      "id": "iron-chelation-mechanism",
+      "title": "Iron Fallout Removal and Chelation",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "When we talk about iron fallout removers, we are essentially discussing the science of chelation. These products use active ingredients like sodium thioglycolate to target iron oxide particles embedded in a vehicle clear coat. The thioglycolate acts as a ligand, wrapping itself around the iron particle in a redox reaction to form a water-soluble complex called ferric thioglycolate. This process is visually striking because the complexation creates a chromophore that absorbs green light and reflects purple, giving us that signature bleeding effect. While these cleaners are generally pH neutral, they are chemically active and generate heat, so it is vital never to let them dry on the surface.",
+          "audio_path": "audio/seg00_blk00.mp3",
+          "transcript": "When we talk about iron fallout removers, we are essentially discussing the science of chelation. These products use active ingredients like sodium thioglycolate to target iron oxide particles embedded in a vehicle clear coat. The thioglycolate acts as a ligand, wrapping itself around the iron particle in a redox reaction to form a water-soluble complex called ferric thioglycolate. This process is visually striking because the complexation creates a chromophore that absorbs green light and reflects purple, giving us that signature bleeding effect. While these cleaners are generally pH neutral, they are chemically active and generate heat, so it is vital never to let them dry on the surface."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IndoaXRlIiAvPgogIAogIDwhLS0gRmxvdyBsaW5lcyAtLT4KICA8cGF0aCBkPSJNMTUwIDMwMCBINjUwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgLz4KICAKICA8IS0tIFN0ZXAgMTogRW1iZWRkZWQgSXJvbiBPeGlkZSAtLT4KICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIzMDAiIHI9IjQwIiBmaWxsPSIjRTBFMEUwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8Y2lyY2xlIGN4PSIxNDAiIGN5PSIyOTAiIHI9IjEwIiBmaWxsPSIjQTUyQTJBIiAvPgogIDxjaXJjbGUgY3g9IjE2NSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iI0E1MkEyQSIgLz4KICA8dGV4dCB4PSIxNTAiIHk9IjM4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCI+MS4gRW1iZWRkZWQgSXJvbiBPeGlkZTwvdGV4dD4KICAKICA8IS0tIFN0ZXAgMjogVGhpb2dseWNvbGF0ZSBDb29yZGluYXRpb24gLS0+CiAgPHJlY3QgeD0iMzUwIiB5PSIyNjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNFMUY1RkUiIHN0cm9rZT0iIzAyNzdCRCIgc3Ryb2tlLXdpZHRoPSIyIiByeD0iMTAiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIzMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiI+SFMtQ0gyLUNPT0g8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSIzODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPjIuIFRoaW9nbHljb2xhdGU8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPkNvb3JkaW5hdGlvbjwvdGV4dD4KICAKICA8IS0tIFN0ZXAgMzogRmVycmljIFRoaW9nbHljb2xhdGUgQ29tcGxleCAtLT4KICA8Y2lyY2xlIGN4PSI2NTAiIGN5PSIzMDAiIHI9IjQwIiBmaWxsPSIjRkZDQzgwIiBzdHJva2U9IiNFRjZDMDAiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2NTAiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0VGNkMwMCI+W0ZlKFNDTildwrLigbo8L3RleHQ+CiAgPHRleHQgeD0iNjUwIiB5PSIzODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPjMuIEZlcnJpYyBUaGlvZ2x5Y29sYXRlPC90ZXh0PgogIDx0ZXh0IHg9IjY1MCIgeT0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIj5Db21wbGV4PC90ZXh0PgogIAogIDwhLS0gQXJyb3dzIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzAwLDMwMCAyODAsMjkwIDI4MCwzMTAiIGZpbGw9IiMzMzMiIC8+CiAgPHBvbHlnb24gcG9pbnRzPSI1NTAsMzAwIDUzMCwyOTAgNTMwLDMxMCIgZmlsbD0iIzMzMyIgLz4KICAKICA8IS0tIFRpdGxlIC0tPgogIDx0ZXh0IHg9IjQwMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPklyb24gUGFydGljbGUgRXh0cmFjdGlvbiBQcm9jZXNzPC90ZXh0Pgo8L3N2Zz4=",
+          "instruction": "Identify the stages of the iron particle extraction process.",
+          "targets": [
+            {
+              "id": "t1",
+              "x_pct": 20.0,
+              "y_pct": 20.0,
+              "correct_label": "Embedded Iron Oxide"
+            },
+            {
+              "id": "t2",
+              "x_pct": 50.0,
+              "y_pct": 50.0,
+              "correct_label": "Thioglycolate Coordination"
+            },
+            {
+              "id": "t3",
+              "x_pct": 80.0,
+              "y_pct": 80.0,
+              "correct_label": "Ferric Thioglycolate Complex"
+            }
+          ],
+          "word_bank": [
+            "Embedded Iron Oxide",
+            "Thioglycolate Coordination",
+            "Ferric Thioglycolate Complex",
+            "Surface Abrasion",
+            "Polymer Crosslinking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acid-alkaline-reactivity",
+      "title": "Acidic vs. Alkaline Cleaning Agents",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## Understanding Chemical pH\nDetailing chemicals are categorized by their pH levels to effectively target specific types of contamination.\n\n### Alkaline Agents (pH 8–14)\n- **Primary Target:** Organic contaminants such as oils, greases, waxes, and bird droppings.\n- **Saponification:** Alkalines trigger a reaction that breaks fats and esters into water-soluble soaps.\n- **Zeta Potential:** By increasing the negative surface charge, these cleaners create electrostatic repulsion between the substrate and the soil.\n\n### Acidic Agents (pH 1–6)\n- **Primary Target:** Inorganic contaminants such as calcium carbonate, water spots, and salt.\n- **Mechanism:** Acids provide protons ($H^+$) that react with insoluble mineral salts to produce water-soluble ions and gas (e.g., $CaCO_3 + 2H^+ \\rightarrow Ca^{2+} + H_2O + CO_2$).\n\n### Warning: Surface Etching\nHigh-pH degreasers, particularly those containing sodium hydroxide, pose extreme risks to aluminum. Because aluminum is **amphoteric**, it reacts with both acids and bases. High-pH agents strip the protective aluminum oxide layer, leading to permanent white rust or chalking."
+        }
+      ]
+    },
+    {
+      "id": "quantitative-dilution-analysis",
+      "title": "Quantitative Dilution and pH Impact",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "### Calculating Dilution Ratios\nTo safely manage chemical concentrations, we use the formula $C_1V_1 = C_2V_2$. \n\n**Worked Example:**\nYou have a cleaner with a pH of 13 and you dilute it at a 1:10 ratio (1 part chemical, 10 parts water).\n\n1. **Determine Dilution Factor (DF):**\n$$DF = \\frac{10 + 1}{1} = 11$$\n\n2. **Analyze the pH shift:**\nSince pH is logarithmic, a 1:10 dilution typically reduces the concentration by one order of magnitude, lowering the pH by roughly 1 unit.\n\n3. **Resulting pH:**\n$13 - 1 = 12$.\n\n*Crucial Insight:* Even at a 1:10 dilution, the solution is still highly caustic and dangerous for aluminum components."
+        },
+        {
+          "type": "essay",
+          "prompt": "Evaluate the risks of using high-pH degreasers on modern vehicle trim. Include the impact of temperature on reaction rates and explain why mechanical agitation is often more effective than simple rinsing for pH management.",
+          "min_words": 150,
+          "max_words": 300,
+          "rubric": "Clarity of explanation: 30 pts; Application of the Arrhenius/temperature concept: 30 pts; Understanding of chemical vs. mechanical cleaning: 40 pts"
+        }
+      ]
+    },
+    {
+      "id": "neutralization-and-final-review",
+      "title": "Neutralization and Safety",
+      "blocks": [
+        {
+          "type": "quiz",
+          "title": "Chemical Safety Quiz",
+          "questions": [
+            {
+              "type": "mcq",
+              "question": "What does the purple color in an iron fallout remover signify?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The successful removal of organic road film."
+                },
+                {
+                  "id": "b",
+                  "text": "The chemical complexation of iron particles."
+                },
+                {
+                  "id": "c",
+                  "text": "The acidity of the chemical reacting with the clear coat."
+                },
+                {
+                  "id": "d",
+                  "text": "The presence of wax residues on the surface."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "The purple color is specific to the ferric thioglycolate complex formed by the reaction with iron."
+            },
+            {
+              "type": "mcq",
+              "question": "Why is aluminum particularly susceptible to high-pH cleaners?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It is not reactive; it is simply brittle."
+                },
+                {
+                  "id": "b",
+                  "text": "It acts as a buffer and increases pH."
+                },
+                {
+                  "id": "c",
+                  "text": "It is amphoteric and its protective oxide layer is stripped by bases."
+                },
+                {
+                  "id": "d",
+                  "text": "It forms a permanent bond with hydroxide ions."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "Aluminum is amphoteric, meaning it reacts with both bases and acids, leading to the destruction of the passivating oxide layer."
+            },
+            {
+              "type": "mcq",
+              "question": "According to the Arrhenius principle, what is the effect of a 10-degree Celsius increase in surface temperature?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The reaction rate remains unchanged."
+                },
+                {
+                  "id": "b",
+                  "text": "The reaction rate is halved."
+                },
+                {
+                  "id": "c",
+                  "text": "The reaction rate doubles."
+                },
+                {
+                  "id": "d",
+                  "text": "The reaction rate becomes ten times faster."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "Chemical reaction rates roughly double with every 10 degree Celsius increase."
+            },
+            {
+              "type": "mcq",
+              "question": "Which of the following is true regarding chemical neutralization?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It is impossible to neutralize caustic salts."
+                },
+                {
+                  "id": "b",
+                  "text": "It prevents concentration of corrosive salts in crevices."
+                },
+                {
+                  "id": "c",
+                  "text": "It is only necessary for interior cleaning."
+                },
+                {
+                  "id": "d",
+                  "text": "It relies solely on the dilution factor of water."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Neutralizing an alkaline pre-soak with an acidic shampoo prevents the concentration of caustic salts in tight areas."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary_quiz": {
+    "type": "quiz",
+    "title": "Final Summary Quiz",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "If a vehicle has high levels of calcium carbonate water spots, which cleaner type is most effective?",
+        "options": [
+          {
+            "id": "a",
+            "text": "High-pH degreaser"
+          },
+          {
+            "id": "b",
+            "text": "Neutral pH soap"
+          },
+          {
+            "id": "c",
+            "text": "Acidic cleaner"
+          },
+          {
+            "id": "d",
+            "text": "Solvent-based cleaner"
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Acidic cleaners dissolve calcium carbonate through proton donation."
+      },
+      {
+        "type": "mcq",
+        "question": "What process describes the conversion of fats into water-soluble soaps via high-pH chemicals?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Chelation"
+          },
+          {
+            "id": "b",
+            "text": "Saponification"
+          },
+          {
+            "id": "c",
+            "text": "Oxidation"
+          },
+          {
+            "id": "d",
+            "text": "Polymerization"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Saponification is the hydrolysis of fats into soaps using a strong base."
+      },
+      {
+        "type": "mcq",
+        "question": "Using the dilution formula $C_1V_1 = C_2V_2$, what is the dilution factor if you mix 2 parts chemical with 8 parts water?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4"
+          },
+          {
+            "id": "b",
+            "text": "5"
+          },
+          {
+            "id": "c",
+            "text": "8"
+          },
+          {
+            "id": "d",
+            "text": "10"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "The factor is (8+2)/2 = 5."
+      },
+      {
+        "type": "mcq",
+        "question": "Why can rinsing with water be inefficient for removing high-pH chemicals?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Water is acidic."
+          },
+          {
+            "id": "b",
+            "text": "Cling surfactants require chemical neutralization."
+          },
+          {
+            "id": "c",
+            "text": "Water evaporates too quickly."
+          },
+          {
+            "id": "d",
+            "text": "Water neutralizes the pH instantly, making it ineffective."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Surfactants cause chemicals to cling to the surface, making simple water rinsing insufficient."
+      },
+      {
+        "type": "mcq",
+        "question": "Which of these is a common misconception about wheel cleaners?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They react with iron."
+          },
+          {
+            "id": "b",
+            "text": "They are safe for all paint types if they are safe for wheels."
+          },
+          {
+            "id": "c",
+            "text": "They often use thioglycolates."
+          },
+          {
+            "id": "d",
+            "text": "They should not be allowed to dry."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Wheel cleaners are often more concentrated and aggressive than paint-safe chemicals."
+      },
+      {
+        "type": "mcq",
+        "question": "Anodized aluminum trim can be permanently damaged by:",
+        "options": [
+          {
+            "id": "a",
+            "text": "pH-neutral soap."
+          },
+          {
+            "id": "b",
+            "text": "High-pH cleaners."
+          },
+          {
+            "id": "c",
+            "text": "Pure water."
+          },
+          {
+            "id": "d",
+            "text": "Wax coatings."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "High-pH cleaners penetrate porous anodized layers, causing permanent staining."
+      }
+    ]
+  }
+}

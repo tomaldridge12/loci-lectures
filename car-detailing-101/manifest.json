@@ -1,0 +1,873 @@
+{
+  "id": "car-detailing-101",
+  "topic": "Car Detailing: A Course",
+  "description": "An investigation into the correct methods for correctly detailing and maintaining vehicle cleanliness",
+  "difficulty": "university",
+  "duration_weeks": 3,
+  "lectures": [
+    {
+      "id": "chemical-decontamination-and-surface-pH-balancing",
+      "title": "Chemical Decontamination and Surface pH Balancing",
+      "week": 1,
+      "learning_objectives": [
+        "Analyze the chemical interaction between iron fallout removers and metallic oxidation on clear coats",
+        "Distinguish between acidic and alkaline cleaning agents based on their reactivity with organic and inorganic contaminants",
+        "Evaluate the risk of surface etching when using high-pH degreasers on aluminum and chrome trim",
+        "Apply the principle of chemical neutralization to ensure safe rinsing of acidic decon chemicals"
+      ],
+      "segments": [
+        {
+          "id": "iron-chelation-mechanism",
+          "title": "Iron Fallout Removal and Chelation",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "When we talk about iron fallout removers, we are essentially discussing the science of chelation. These products use active ingredients like sodium thioglycolate to target iron oxide particles embedded in a vehicle clear coat. The thioglycolate acts as a ligand, wrapping itself around the iron particle in a redox reaction to form a water-soluble complex called ferric thioglycolate. This process is visually striking because the complexation creates a chromophore that absorbs green light and reflects purple, giving us that signature bleeding effect. While these cleaners are generally pH neutral, they are chemically active and generate heat, so it is vital never to let them dry on the surface.",
+              "audio_path": null,
+              "transcript": "When we talk about iron fallout removers, we are essentially discussing the science of chelation. These products use active ingredients like sodium thioglycolate to target iron oxide particles embedded in a vehicle clear coat. The thioglycolate acts as a ligand, wrapping itself around the iron particle in a redox reaction to form a water-soluble complex called ferric thioglycolate. This process is visually striking because the complexation creates a chromophore that absorbs green light and reflects purple, giving us that signature bleeding effect. While these cleaners are generally pH neutral, they are chemically active and generate heat, so it is vital never to let them dry on the surface."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IndoaXRlIiAvPgogIAogIDwhLS0gRmxvdyBsaW5lcyAtLT4KICA8cGF0aCBkPSJNMTUwIDMwMCBINjUwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgLz4KICAKICA8IS0tIFN0ZXAgMTogRW1iZWRkZWQgSXJvbiBPeGlkZSAtLT4KICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIzMDAiIHI9IjQwIiBmaWxsPSIjRTBFMEUwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8Y2lyY2xlIGN4PSIxNDAiIGN5PSIyOTAiIHI9IjEwIiBmaWxsPSIjQTUyQTJBIiAvPgogIDxjaXJjbGUgY3g9IjE2NSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iI0E1MkEyQSIgLz4KICA8dGV4dCB4PSIxNTAiIHk9IjM4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCI+MS4gRW1iZWRkZWQgSXJvbiBPeGlkZTwvdGV4dD4KICAKICA8IS0tIFN0ZXAgMjogVGhpb2dseWNvbGF0ZSBDb29yZGluYXRpb24gLS0+CiAgPHJlY3QgeD0iMzUwIiB5PSIyNjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iODAiIGZpbGw9IiNFMUY1RkUiIHN0cm9rZT0iIzAyNzdCRCIgc3Ryb2tlLXdpZHRoPSIyIiByeD0iMTAiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIzMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiI+SFMtQ0gyLUNPT0g8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSIzODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPjIuIFRoaW9nbHljb2xhdGU8L3RleHQ+CiAgPHRleHQgeD0iNDAwIiB5PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPkNvb3JkaW5hdGlvbjwvdGV4dD4KICAKICA8IS0tIFN0ZXAgMzogRmVycmljIFRoaW9nbHljb2xhdGUgQ29tcGxleCAtLT4KICA8Y2lyY2xlIGN4PSI2NTAiIGN5PSIzMDAiIHI9IjQwIiBmaWxsPSIjRkZDQzgwIiBzdHJva2U9IiNFRjZDMDAiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2NTAiIHk9IjI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0VGNkMwMCI+W0ZlKFNDTildwrLigbo8L3RleHQ+CiAgPHRleHQgeD0iNjUwIiB5PSIzODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPjMuIEZlcnJpYyBUaGlvZ2x5Y29sYXRlPC90ZXh0PgogIDx0ZXh0IHg9IjY1MCIgeT0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIj5Db21wbGV4PC90ZXh0PgogIAogIDwhLS0gQXJyb3dzIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzAwLDMwMCAyODAsMjkwIDI4MCwzMTAiIGZpbGw9IiMzMzMiIC8+CiAgPHBvbHlnb24gcG9pbnRzPSI1NTAsMzAwIDUzMCwyOTAgNTMwLDMxMCIgZmlsbD0iIzMzMyIgLz4KICAKICA8IS0tIFRpdGxlIC0tPgogIDx0ZXh0IHg9IjQwMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPklyb24gUGFydGljbGUgRXh0cmFjdGlvbiBQcm9jZXNzPC90ZXh0Pgo8L3N2Zz4=",
+              "instruction": "Identify the stages of the iron particle extraction process.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 20.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Embedded Iron Oxide"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 50.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Thioglycolate Coordination"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 80.0,
+                  "y_pct": 80.0,
+                  "correct_label": "Ferric Thioglycolate Complex"
+                }
+              ],
+              "word_bank": [
+                "Embedded Iron Oxide",
+                "Thioglycolate Coordination",
+                "Ferric Thioglycolate Complex",
+                "Surface Abrasion",
+                "Polymer Crosslinking"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "acid-alkaline-reactivity",
+          "title": "Acidic vs. Alkaline Cleaning Agents",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Understanding Chemical pH\nDetailing chemicals are categorized by their pH levels to effectively target specific types of contamination.\n\n### Alkaline Agents (pH 8–14)\n- **Primary Target:** Organic contaminants such as oils, greases, waxes, and bird droppings.\n- **Saponification:** Alkalines trigger a reaction that breaks fats and esters into water-soluble soaps.\n- **Zeta Potential:** By increasing the negative surface charge, these cleaners create electrostatic repulsion between the substrate and the soil.\n\n### Acidic Agents (pH 1–6)\n- **Primary Target:** Inorganic contaminants such as calcium carbonate, water spots, and salt.\n- **Mechanism:** Acids provide protons ($H^+$) that react with insoluble mineral salts to produce water-soluble ions and gas (e.g., $CaCO_3 + 2H^+ \\rightarrow Ca^{2+} + H_2O + CO_2$).\n\n### Warning: Surface Etching\nHigh-pH degreasers, particularly those containing sodium hydroxide, pose extreme risks to aluminum. Because aluminum is **amphoteric**, it reacts with both acids and bases. High-pH agents strip the protective aluminum oxide layer, leading to permanent white rust or chalking."
+            }
+          ]
+        },
+        {
+          "id": "quantitative-dilution-analysis",
+          "title": "Quantitative Dilution and pH Impact",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "### Calculating Dilution Ratios\nTo safely manage chemical concentrations, we use the formula $C_1V_1 = C_2V_2$. \n\n**Worked Example:**\nYou have a cleaner with a pH of 13 and you dilute it at a 1:10 ratio (1 part chemical, 10 parts water).\n\n1. **Determine Dilution Factor (DF):**\n$$DF = \\frac{10 + 1}{1} = 11$$\n\n2. **Analyze the pH shift:**\nSince pH is logarithmic, a 1:10 dilution typically reduces the concentration by one order of magnitude, lowering the pH by roughly 1 unit.\n\n3. **Resulting pH:**\n$13 - 1 = 12$.\n\n*Crucial Insight:* Even at a 1:10 dilution, the solution is still highly caustic and dangerous for aluminum components."
+            },
+            {
+              "type": "essay",
+              "prompt": "Evaluate the risks of using high-pH degreasers on modern vehicle trim. Include the impact of temperature on reaction rates and explain why mechanical agitation is often more effective than simple rinsing for pH management.",
+              "min_words": 150,
+              "max_words": 300,
+              "rubric": "Clarity of explanation: 30 pts; Application of the Arrhenius/temperature concept: 30 pts; Understanding of chemical vs. mechanical cleaning: 40 pts"
+            }
+          ]
+        },
+        {
+          "id": "neutralization-and-final-review",
+          "title": "Neutralization and Safety",
+          "blocks": [
+            {
+              "type": "quiz",
+              "title": "Chemical Safety Quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "What does the purple color in an iron fallout remover signify?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "The successful removal of organic road film."
+                    },
+                    {
+                      "id": "b",
+                      "text": "The chemical complexation of iron particles."
+                    },
+                    {
+                      "id": "c",
+                      "text": "The acidity of the chemical reacting with the clear coat."
+                    },
+                    {
+                      "id": "d",
+                      "text": "The presence of wax residues on the surface."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "The purple color is specific to the ferric thioglycolate complex formed by the reaction with iron."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Why is aluminum particularly susceptible to high-pH cleaners?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It is not reactive; it is simply brittle."
+                    },
+                    {
+                      "id": "b",
+                      "text": "It acts as a buffer and increases pH."
+                    },
+                    {
+                      "id": "c",
+                      "text": "It is amphoteric and its protective oxide layer is stripped by bases."
+                    },
+                    {
+                      "id": "d",
+                      "text": "It forms a permanent bond with hydroxide ions."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "Aluminum is amphoteric, meaning it reacts with both bases and acids, leading to the destruction of the passivating oxide layer."
+                },
+                {
+                  "type": "mcq",
+                  "question": "According to the Arrhenius principle, what is the effect of a 10-degree Celsius increase in surface temperature?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "The reaction rate remains unchanged."
+                    },
+                    {
+                      "id": "b",
+                      "text": "The reaction rate is halved."
+                    },
+                    {
+                      "id": "c",
+                      "text": "The reaction rate doubles."
+                    },
+                    {
+                      "id": "d",
+                      "text": "The reaction rate becomes ten times faster."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "Chemical reaction rates roughly double with every 10 degree Celsius increase."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Which of the following is true regarding chemical neutralization?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It is impossible to neutralize caustic salts."
+                    },
+                    {
+                      "id": "b",
+                      "text": "It prevents concentration of corrosive salts in crevices."
+                    },
+                    {
+                      "id": "c",
+                      "text": "It is only necessary for interior cleaning."
+                    },
+                    {
+                      "id": "d",
+                      "text": "It relies solely on the dilution factor of water."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Neutralizing an alkaline pre-soak with an acidic shampoo prevents the concentration of caustic salts in tight areas."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Final Summary Quiz",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "If a vehicle has high levels of calcium carbonate water spots, which cleaner type is most effective?",
+            "options": [
+              {
+                "id": "a",
+                "text": "High-pH degreaser"
+              },
+              {
+                "id": "b",
+                "text": "Neutral pH soap"
+              },
+              {
+                "id": "c",
+                "text": "Acidic cleaner"
+              },
+              {
+                "id": "d",
+                "text": "Solvent-based cleaner"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Acidic cleaners dissolve calcium carbonate through proton donation."
+          },
+          {
+            "type": "mcq",
+            "question": "What process describes the conversion of fats into water-soluble soaps via high-pH chemicals?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chelation"
+              },
+              {
+                "id": "b",
+                "text": "Saponification"
+              },
+              {
+                "id": "c",
+                "text": "Oxidation"
+              },
+              {
+                "id": "d",
+                "text": "Polymerization"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Saponification is the hydrolysis of fats into soaps using a strong base."
+          },
+          {
+            "type": "mcq",
+            "question": "Using the dilution formula $C_1V_1 = C_2V_2$, what is the dilution factor if you mix 2 parts chemical with 8 parts water?",
+            "options": [
+              {
+                "id": "a",
+                "text": "4"
+              },
+              {
+                "id": "b",
+                "text": "5"
+              },
+              {
+                "id": "c",
+                "text": "8"
+              },
+              {
+                "id": "d",
+                "text": "10"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "The factor is (8+2)/2 = 5."
+          },
+          {
+            "type": "mcq",
+            "question": "Why can rinsing with water be inefficient for removing high-pH chemicals?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Water is acidic."
+              },
+              {
+                "id": "b",
+                "text": "Cling surfactants require chemical neutralization."
+              },
+              {
+                "id": "c",
+                "text": "Water evaporates too quickly."
+              },
+              {
+                "id": "d",
+                "text": "Water neutralizes the pH instantly, making it ineffective."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Surfactants cause chemicals to cling to the surface, making simple water rinsing insufficient."
+          },
+          {
+            "type": "mcq",
+            "question": "Which of these is a common misconception about wheel cleaners?",
+            "options": [
+              {
+                "id": "a",
+                "text": "They react with iron."
+              },
+              {
+                "id": "b",
+                "text": "They are safe for all paint types if they are safe for wheels."
+              },
+              {
+                "id": "c",
+                "text": "They often use thioglycolates."
+              },
+              {
+                "id": "d",
+                "text": "They should not be allowed to dry."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Wheel cleaners are often more concentrated and aggressive than paint-safe chemicals."
+          },
+          {
+            "type": "mcq",
+            "question": "Anodized aluminum trim can be permanently damaged by:",
+            "options": [
+              {
+                "id": "a",
+                "text": "pH-neutral soap."
+              },
+              {
+                "id": "b",
+                "text": "High-pH cleaners."
+              },
+              {
+                "id": "c",
+                "text": "Pure water."
+              },
+              {
+                "id": "d",
+                "text": "Wax coatings."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "High-pH cleaners penetrate porous anodized layers, causing permanent staining."
+          }
+        ]
+      }
+    },
+    {
+      "id": "abrasive-mechanics-and-clear-coat-leveling",
+      "title": "Abrasive Mechanics and Clear Coat Leveling",
+      "week": 2,
+      "learning_objectives": [
+        "Explain the physics of diminishing versus non-diminishing abrasive technologies in polishing compounds",
+        "Calculate the material removal rate based on pad density, rotational velocity, and pressure distribution",
+        "Analyze the relationship between heat generation and polymer deformation during machine buffing",
+        "Evaluate the structural integrity of the clear coat to determine the maximum permissible cut depth"
+      ],
+      "segments": [
+        {
+          "id": "abrasive-technologies",
+          "title": "Abrasive Technologies: DAT vs. SMAT",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "When we talk about paint correction, we are essentially managing a microscopic manufacturing process on the surface of a vehicle. The primary tools for this are the abrasive grains suspended within our polishing compounds. We categorize these into two main technologies. First, we have Diminishing Abrasive Technology, or DAT. Think of DAT as a system of clustered grains. When you first apply mechanical energy with your polisher, these large clusters provide a high level of cut. As you continue to work the polish, the kinetic energy causes these clusters to fracture and break down into significantly smaller particles. This creates a natural progression from aggressive correction to fine finishing. You must complete the full cycle, waiting for the carrier oils to turn translucent, to ensure all larger grains have broken down, otherwise, you will leave haze behind. Conversely, we have Super Micro Abrasive Technology, or SMAT. Here, the abrasive particles are engineered to be non-friable. They do not break down. Their size remains constant from the beginning of your buffing cycle to the very end. This means the level of cut remains consistent, and you, as the operator, determine when the process is finished. SMAT is particularly effective on modern, hard ceramic clear coats where consistent force is required to move material efficiently.",
+              "audio_path": null,
+              "transcript": "When we talk about paint correction, we are essentially managing a microscopic manufacturing process on the surface of a vehicle. The primary tools for this are the abrasive grains suspended within our polishing compounds. We categorize these into two main technologies. First, we have Diminishing Abrasive Technology, or DAT. Think of DAT as a system of clustered grains. When you first apply mechanical energy with your polisher, these large clusters provide a high level of cut. As you continue to work the polish, the kinetic energy causes these clusters to fracture and break down into significantly smaller particles. This creates a natural progression from aggressive correction to fine finishing. You must complete the full cycle, waiting for the carrier oils to turn translucent, to ensure all larger grains have broken down, otherwise, you will leave haze behind. Conversely, we have Super Micro Abrasive Technology, or SMAT. Here, the abrasive particles are engineered to be non-friable. They do not break down. Their size remains constant from the beginning of your buffing cycle to the very end. This means the level of cut remains consistent, and you, as the operator, determine when the process is finished. SMAT is particularly effective on modern, hard ceramic clear coats where consistent force is required to move material efficiently."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0id2hpdGUiLz4KICAKICA8IS0tIFRpdGxlIC0tPgogIDx0ZXh0IHg9IjQwMCIgeT0iNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFicmFzaXZlIFRlY2hub2xvZ3k6IFBhcnRpY2xlIEJlaGF2aW9yPC90ZXh0PgoKICA8IS0tIERBVCBTZWN0aW9uIC0tPgogIDxyZWN0IHg9IjUwIiB5PSIxMDAiIHdpZHRoPSIzMjAiIGhlaWdodD0iNDAwIiByeD0iMTAiIGZpbGw9IiNmMGY3ZmYiIHN0cm9rZT0iIzAwN2JmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iMjEwIiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRBVCAoQ29udmVudGlvbmFsKTwvdGV4dD4KICAKICA8IS0tIERBVCBQYXJ0aWNsZXMgLS0+CiAgPGNpcmNsZSBjeD0iMjEwIiBjeT0iMjIwIiByPSI0MCIgZmlsbD0iI2EwYTBhMCIgc3Ryb2tlPSIjNTA1MDUwIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSIyMzAiIHI9IjE1IiBmaWxsPSIjYzBjMGMwIiBzdHJva2U9IiM1MDUwNTAiLz4KICA8Y2lyY2xlIGN4PSIyMzAiIGN5PSIyMTAiIHI9IjIwIiBmaWxsPSIjYzBjMGMwIiBzdHJva2U9IiM1MDUwNTAiLz4KICAKICA8bGluZSB4MT0iMjEwIiB5MT0iMjgwIiB4Mj0iMjEwIiB5Mj0iMzUwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICAKICA8Y2lyY2xlIGN4PSIxNzAiIGN5PSI0MjAiIHI9IjUiIGZpbGw9IiM4MDgwODAiLz4KICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSI0MTAiIHI9IjUiIGZpbGw9IiM4MDgwODAiLz4KICA8Y2lyY2xlIGN4PSIyMzAiIGN5PSI0MzAiIHI9IjUiIGZpbGw9IiM4MDgwODAiLz4KICA8Y2lyY2xlIGN4PSIyNTAiIGN5PSI0MTUiIHI9IjUiIGZpbGw9IiM4MDgwODAiLz4KCiAgPCEtLSBTTUFUIFNlY3Rpb24gLS0+CiAgPHJlY3QgeD0iNDMwIiB5PSIxMDAiIHdpZHRoPSIzMjAiIGhlaWdodD0iNDAwIiByeD0iMTAiIGZpbGw9IiNmZmY1ZjAiIHN0cm9rZT0iI2ZmN2YwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNTkwIiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNNQVQgKEVuZ2luZWVyZWQpPC90ZXh0PgogIAogIDwhLS0gU01BVCBQYXJ0aWNsZXMgLS0+CiAgPGNpcmNsZSBjeD0iNTMwIiBjeT0iMzAwIiByPSIyNSIgZmlsbD0iI2ZmY2M5OSIgc3Ryb2tlPSIjZTY1YzAwIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI1OTAiIGN5PSIzMDAiIHI9IjI1IiBmaWxsPSIjZmZjYzk5IiBzdHJva2U9IiNlNjVjMDAiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjMwMCIgcj0iMjUiIGZpbGw9IiNmZmNjOTkiIHN0cm9rZT0iI2U2NWMwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+CgogIDwhLS0gTGFiZWxzIC0tPgogIDx0ZXh0IHg9IjIxMCIgeT0iMjI1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSI+MTwvdGV4dD4KICA8dGV4dCB4PSIyMTAiIHk9IjUyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MS4gTGFyZ2UgQWJyYXNpdmUgQ2x1c3RlciAoREFUKTwvdGV4dD4KICAKICA8dGV4dCB4PSIyMTAiIHk9IjQ2MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Mi4gU3ViLW1pY3JvbiBQYXJ0aWNsZSAoREFUKTwvdGV4dD4KICAKICA8dGV4dCB4PSI1OTAiIHk9IjMwNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KICA8dGV4dCB4PSI1OTAiIHk9IjM3MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MyAmYW1wOyA0LiBFbmdpbmVlcmVkIFNwaGVyZSAoU01BVCk8L3RleHQ+CgogIDwhLS0gQXJyb3cgRGVmaW5pdGlvbiAtLT4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjkiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj4KICAgICAgPHBhdGggZD0iTTAsMCBMMCw2IEw5LDMgeiIgZmlsbD0iIzMzMyIgLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KPC9zdmc+",
+              "instruction": "Label the particle behavior across the two abrasive technologies. Note the progression from cluster to fine powder in DAT, versus the consistent sizing in SMAT.",
+              "targets": [
+                {
+                  "id": "dat_start",
+                  "x_pct": 20.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Large Abrasive Cluster (DAT)"
+                },
+                {
+                  "id": "dat_end",
+                  "x_pct": 20.0,
+                  "y_pct": 80.0,
+                  "correct_label": "Sub-micron Particle (DAT)"
+                },
+                {
+                  "id": "smat_start",
+                  "x_pct": 70.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Engineered Sphere (SMAT)"
+                },
+                {
+                  "id": "smat_end",
+                  "x_pct": 70.0,
+                  "y_pct": 80.0,
+                  "correct_label": "Engineered Sphere (SMAT)"
+                }
+              ],
+              "word_bank": [
+                "Large Abrasive Cluster (DAT)",
+                "Sub-micron Particle (DAT)",
+                "Engineered Sphere (SMAT)",
+                "Jagged Polymer Fragment",
+                "Metallic Oxide Granule"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "preston-equation",
+          "title": "Material Removal Rate and Preston's Equation",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Material Removal Rate (MRR)\nTo quantify how much clear coat is being removed, we utilize **Preston's Equation**:\n\n$$MRR = k \\cdot P \\cdot V$$\n\n- **$k$ (Preston Coefficient):** Represents the interaction efficiency between the pad, abrasive, and paint.\n- **$P$ (Pressure):** Downward force distributed over the contact area.\n- **$V$ (Velocity):** The linear speed of the abrasive grains, calculated as $V = \\frac{RPM \\cdot 2\\pi \\cdot R}{60}$.\n\n### Worked Example\nGiven a 5-inch pad ($R = 0.0635\\text{m}$), 3000 RPM, $P = 10,000\\text{ Pa}$, and $k = 1.5 \\times 10^{-11} \\text{ m}^2/\\text{N}$:\n\n1. **Velocity calculation:**\n   $$V = \\frac{3000 \\cdot 6.283 \\cdot 0.0635}{60} = 19.95 \\text{ m/s}$$\n2. **MRR calculation:**\n   $$MRR = (1.5 \\times 10^{-11}) \\cdot (10,000) \\cdot (19.95) \\approx 3 \\times 10^{-6} \\text{ m/s}$$\n\n*Note: This results in an removal rate of approximately 3 microns per second at the pad edge.*"
+            }
+          ]
+        },
+        {
+          "id": "thermodynamics-and-safety",
+          "title": "Thermodynamics, Safety, and Structural Integrity",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Heat and Polymer Dynamics\nMachine buffing converts mechanical work into thermal energy. Clear coat has low thermal conductivity, meaning heat stays trapped at the surface.\n\n- **Glass Transition Temperature ($T_g$):** The range of $60^{\\circ}\\text{C}$ to $85^{\\circ}\\text{C}$ ($140^{\\circ}\\text{F} - 185^{\\circ}\\text{F}$) where clear coat loses rigidity.\n- **Oil Injection Effect:** Heat expands polymer pores, allowing oils to hide scratches temporarily. These reappear once the paint cools.\n\n## Structural Integrity: The 8-Micron Rule\n- **UV Protection:** The top 7–15 microns contain the highest concentration of UV inhibitors.\n- **Maximum Cut:** To avoid premature failure, never remove more than **8 microns (0.3 mils)** of clear coat.\n- **Total Thickness:** A standard factory clear coat is $35-50$ microns; always aim to preserve at least $75\\%$ of the total film."
+            },
+            {
+              "type": "mcq",
+              "question": "Why is it dangerous to exceed a surface temperature of 85°C (185°F) during buffing?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The abrasive particles immediately shatter into dust."
+                },
+                {
+                  "id": "b",
+                  "text": "The clear coat surpasses its glass transition temperature, leading to irreversible polymer deformation and potential liquefaction."
+                },
+                {
+                  "id": "c",
+                  "text": "The backing plate of the machine will fuse to the paint surface."
+                },
+                {
+                  "id": "d",
+                  "text": "It causes the basecoat to dry out and lose its metallic flake orientation."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "At the glass transition temperature, the clear coat softens significantly. Exceeding this range causes the polymer to lose its structural integrity, risking permanent damage or burning. Option A is incorrect as heat does not cause fracture in SMAT. Option C is a mechanical failure, not a polymer property. Option D is unlikely compared to the direct impact on the clear coat layer."
+            }
+          ]
+        },
+        {
+          "id": "synthesis",
+          "title": "Application Analysis",
+          "blocks": [
+            {
+              "type": "essay",
+              "prompt": "Compare the approach taken for a 'hard' ceramic clear coat (e.g., CeramiClear) versus a 'soft' clear coat (e.g., modern Honda) in terms of abrasive selection, pad density (PPI), and heat management. How do you mitigate the risk of premature clear coat failure in both scenarios?",
+              "min_words": 150,
+              "max_words": 300,
+              "rubric": "Technical Accuracy (40pts); Application Logic regarding PPI and Abrasives (40pts); Safety/Structural Considerations (20pts)."
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Final Assessment",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "Which technology allows for 'short cycling' because the abrasive particles maintain a constant size?",
+            "options": [
+              {
+                "id": "a",
+                "text": "DAT"
+              },
+              {
+                "id": "b",
+                "text": "SMAT"
+              },
+              {
+                "id": "c",
+                "text": "Non-Polymerized Buffing"
+              },
+              {
+                "id": "d",
+                "text": "Clustered Grain Technology"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "SMAT (Super Micro Abrasive Technology) uses consistent particle sizes, unlike DAT, which relies on the breakdown of clusters."
+          },
+          {
+            "type": "mcq",
+            "question": "According to the 8-Micron Rule, what is the maximum recommended amount of clear coat to remove?",
+            "options": [
+              {
+                "id": "a",
+                "text": "0.3 microns"
+              },
+              {
+                "id": "b",
+                "text": "8 microns"
+              },
+              {
+                "id": "c",
+                "text": "15 microns"
+              },
+              {
+                "id": "d",
+                "text": "50 microns"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "The research brief explicitly states that removing more than 0.3 mils, or approximately 8 microns, can lead to premature failure."
+          },
+          {
+            "type": "mcq",
+            "question": "What happens to the Material Removal Rate (MRR) at the exact center of a rotary polisher pad ($R=0$)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It is at its maximum."
+              },
+              {
+                "id": "b",
+                "text": "It is constant."
+              },
+              {
+                "id": "c",
+                "text": "It is zero."
+              },
+              {
+                "id": "d",
+                "text": "It is undefined."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Since $MRR$ is proportional to velocity, and velocity at the center of rotation is zero, the removal rate is zero."
+          },
+          {
+            "type": "mcq",
+            "question": "Why is the top 10 microns of a clear coat critical?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It is where the basecoat pigment is held."
+              },
+              {
+                "id": "b",
+                "text": "It contains the highest concentration of UV inhibitors."
+              },
+              {
+                "id": "c",
+                "text": "It provides the structural hardness of the paint."
+              },
+              {
+                "id": "d",
+                "text": "It prevents the paint from shrinking during the curing process."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "UV stabilizers migrate to the surface during curing, making the top layer essential for long-term protection."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the primary indicator that DAT abrasives have completed their 'finishing' phase?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The polisher stops vibrating."
+              },
+              {
+                "id": "b",
+                "text": "The carrier oils turn translucent."
+              },
+              {
+                "id": "c",
+                "text": "The temperature reaches 185°F."
+              },
+              {
+                "id": "d",
+                "text": "The pad density increases."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "The 'flash point'—when carrier oils turn translucent—signals the transition to the finishing phase in DAT."
+          },
+          {
+            "type": "mcq",
+            "question": "Which of these is a common misconception about buffing heat?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Heat is a byproduct of friction."
+              },
+              {
+                "id": "b",
+                "text": "Heat softens the polymer matrix."
+              },
+              {
+                "id": "c",
+                "text": "High heat is required to 'melt' scratches away."
+              },
+              {
+                "id": "d",
+                "text": "Heat can cause the oil injection effect."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Correction is achieved through mechanical abrasion, not melting; heat is merely an unwanted byproduct that can hinder performance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "polymer-cross-linking-and-silica-protection-mechanisms",
+      "title": "Polymer Cross-Linking and Silica Protection Mechanisms",
+      "week": 3,
+      "learning_objectives": [
+        "Explain the chemical cross-linking process involved in the curing of ceramic coatings",
+        "Distinguish between sacrificial wax layers and semi-permanent hydrophobic bond protection",
+        "Analyze the impact of surface preparation on the contact angle and durability of sealants",
+        "Evaluate the performance of different synthetic polymers in protecting against UV-induced oxidative degradation"
+      ],
+      "segments": [
+        {
+          "id": "sol-gel-curing-process",
+          "title": "The Sol-Gel Transition and Chemical Cross-Linking",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "Welcome to our final deep dive into surface chemistry. To understand why ceramic coatings perform so differently from traditional waxes, we must look at the sol-gel process. Imagine a liquid sol, a colloidal suspension, transforming into a solid, integrated network. This happens through two primary stages. First, hydrolysis, where alkoxy groups react with ambient moisture to form silanol groups. Second, polycondensation, where these silanol groups bond with each other and the hydroxyl groups on your car's clear coat. This creates a dense, three-dimensional siloxane network. Whether it is silicon dioxide or the more advanced silicon carbide, the goal is the same: forming a covalent bond that effectively welds the coating to the vehicle. This is a far cry from the temporary, physical adhesion we see in traditional products.",
+              "audio_path": null,
+              "transcript": "Welcome to our final deep dive into surface chemistry. To understand why ceramic coatings perform so differently from traditional waxes, we must look at the sol-gel process. Imagine a liquid sol, a colloidal suspension, transforming into a solid, integrated network. This happens through two primary stages. First, hydrolysis, where alkoxy groups react with ambient moisture to form silanol groups. Second, polycondensation, where these silanol groups bond with each other and the hydroxyl groups on your car's clear coat. This creates a dense, three-dimensional siloxane network. Whether it is silicon dioxide or the more advanced silicon carbide, the goal is the same: forming a covalent bond that effectively welds the coating to the vehicle. This is a far cry from the temporary, physical adhesion we see in traditional products."
+            },
+            {
+              "type": "text",
+              "content": "## The Sol-Gel Pathway\n\nThe curing mechanism is defined by the following chemical progression:\n\n1. **Hydrolysis:** $Si(OC_2H_5)_4 + H_2O \\rightarrow Si-OH + C_2H_5OH$\n2. **Condensation:** $Si-OH + OH-Substrate \\rightarrow Si-O-Substrate + H_2O$\n\n### Material Comparison\n- **SiO2 (Silicon Dioxide):** Relies on resin suspension; susceptible to oxidative breakdown over time.\n- **SiC (Silicon Carbide):** Creates a direct covalent bond; offers thermal stability up to $2,730^{\\circ}C$.\n- **Polysilazanes:** Uses a $Si-N$ backbone that undergoes ammonolysis, creating a dense $SiO_2$ and $Si_3N_4$ matrix."
+            }
+          ]
+        },
+        {
+          "id": "surface-energy-physics",
+          "title": "Surface Physics and Young's Equation",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Young's Equation and Surface Energy\n\nTo measure the efficacy of a coating, we analyze the contact angle $\\theta$ between a liquid and the surface. The relationship is governed by:\n\n$$\\gamma_{SG} = \\gamma_{SL} + \\gamma_{LG} \\cos \\theta$$\n\n- $\\gamma_{SG}$: Solid surface energy.\n- $\\gamma_{SL}$: Interfacial tension (Solid-Liquid).\n- $\\gamma_{LG}$: Liquid surface tension (approx. $72.8 \\text{ mN/m}$ for water).\n\n### Understanding Wettability\n- **Hydrophilic:** $\\theta < 90^{\\circ}$ (high surface energy).\n- **Hydrophobic:** $\\theta > 90^{\\circ}$ (low surface energy).\n- **Superhydrophobic:** $\\theta > 150^{\\circ}$.\n\n**Note on Hysteresis:** A high contact angle is insufficient if the 'sliding angle' is high. Low contact angle hysteresis is vital to prevent water-spotting and ensure self-cleaning properties."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ3aGl0ZSIgLz4KCiAgPCEtLSBTb2xpZCBTdXJmYWNlIC0tPgogIDxyZWN0IHg9IjEwMCIgeT0iNDUwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjYTBhMGEwIiAvPgogIAogIDwhLS0gRHJvcGxldCAtLT4KICA8cGF0aCBkPSJNIDQwMCA0NTAgUSA1NTAgNDUwIDU1MCAzMDAgUSA1NTAgMTUwIDQwMCAxNTAgUSAyNTAgMTUwIDI1MCAzMDAgUSAyNTAgNDUwIDQwMCA0NTAgWiIgZmlsbD0iI2IzZTBmZiIgc3Ryb2tlPSIjNGE5MGUyIiBzdHJva2Utd2lkdGg9IjMiIC8+CgogIDwhLS0gVHJpcGxlIFBvaW50IC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjQ1MCIgcj0iNiIgZmlsbD0iIzMzMyIgLz4KCiAgPCEtLSBWZWN0b3JzIC0tPgogIDwhLS0gR2FtbWEgU0cgKFN1cmZhY2UtR2FzKSAtLT4KICA8bGluZSB4MT0iNDAwIiB5MT0iNDUwIiB4Mj0iNjAwIiB5Mj0iNDUwIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KICA8IS0tIEdhbW1hIFNMIChTb2xpZC1MaXF1aWQpIC0tPgogIDxsaW5lIHgxPSI0MDAiIHkxPSI0NTAiIHgyPSIyMDAiIHkyPSI0NTAiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDwhLS0gR2FtbWEgTEcgKExpcXVpZC1HYXMpIC0tPgogIDxsaW5lIHgxPSI0MDAiIHkxPSI0NTAiIHgyPSI1MjAiIHkyPSIyODAiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgoKICA8IS0tIExhYmVscyAtLT4KICA8dGV4dCB4PSI1MDAiIHk9IjQzMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iYm9sZCI+zrNfU0c8L3RleHQ+CiAgPHRleHQgeD0iMjUwIiB5PSI0MzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiPs6zX1NMPC90ZXh0PgogIDx0ZXh0IHg9IjUzMCIgeT0iMjUwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSJib2xkIj7Os19MRzwvdGV4dD4KCiAgPCEtLSBUaGV0YSBBbmdsZSAtLT4KICA8cGF0aCBkPSJNIDQ2MCA0NTAgQSA2MCA2MCAwIDAgMCA0MzUgMzc1IiBmaWxsPSJub25lIiBzdHJva2U9InJlZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQ3MCIgeT0iNDAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9InJlZCIgZm9udC1zdHlsZT0iaXRhbGljIj7OuDwvdGV4dD4KICAKICA8IS0tIEFubm90YXRpb24gbWFya2VycyAtLT4KICA8Y2lyY2xlIGN4PSI2NTAiIGN5PSIxMDAiIHI9IjE1IiBmaWxsPSIjZjBmMGYwIiBzdHJva2U9ImJsYWNrIiAvPgogIDx0ZXh0IHg9IjY0NSIgeT0iMTA3IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIj4xPC90ZXh0PgogIDx0ZXh0IHg9IjY3NSIgeT0iMTA1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPjE6IM6zX1NHIChTb2xpZC1HYXMgaW50ZXJmYWNpYWwgdGVuc2lvbik8L3RleHQ+CgogIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjE0MCIgcj0iMTUiIGZpbGw9IiNmMGYwZjAiIHN0cm9rZT0iYmxhY2siIC8+CiAgPHRleHQgeD0iNjQ1IiB5PSIxNDciIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiPjI8L3RleHQ+CiAgPHRleHQgeD0iNjc1IiB5PSIxNDUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiI+MjogzrNfU0wgKFNvbGlkLUxpcXVpZCBpbnRlcmZhY2lhbCB0ZW5zaW9uKTwvdGV4dD4KCiAgPGNpcmNsZSBjeD0iNjUwIiBjeT0iMTgwIiByPSIxNSIgZmlsbD0iI2YwZjBmMCIgc3Ryb2tlPSJibGFjayIgLz4KICA8dGV4dCB4PSI2NDUiIHk9IjE4NyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD4KICA8dGV4dCB4PSI2NzUiIHk9IjE4NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij4zOiDOs19MRyAoTGlxdWlkLUdhcyBpbnRlcmZhY2lhbCB0ZW5zaW9uKTwvdGV4dD4KCiAgPGNpcmNsZSBjeD0iNjUwIiBjeT0iMjIwIiByPSIxNSIgZmlsbD0iI2YwZjBmMCIgc3Ryb2tlPSJibGFjayIgLz4KICA8dGV4dCB4PSI2NDUiIHk9IjIyNyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD4KICA8dGV4dCB4PSI2NzUiIHk9IjIyNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij40OiDOuCAoQ29udGFjdCBhbmdsZSk8L3RleHQ+CgogIDwhLS0gTWFya2VyIGRlZmluaXRpb24gLS0+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhcnJvd2hlYWQiIG1hcmtlcldpZHRoPSIxMCIgbWFya2VySGVpZ2h0PSI3IiByZWZYPSI5IiByZWZZPSIzLjUiIG9yaWVudD0iYXV0byI+CiAgICAgIDxwb2x5Z29uIHBvaW50cz0iMCAwLCAxMCAzLjUsIDAgNyIgZmlsbD0iYmxhY2siIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+Cjwvc3ZnPg==",
+              "instruction": "Identify the vectors and parameters in the Young's Equation droplet model.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 50.0,
+                  "y_pct": 20.0,
+                  "correct_label": "gamma_LG"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 30.0,
+                  "y_pct": 80.0,
+                  "correct_label": "gamma_SG"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 60.0,
+                  "y_pct": 70.0,
+                  "correct_label": "gamma_SL"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 42.0,
+                  "y_pct": 60.0,
+                  "correct_label": "contact_angle_theta"
+                }
+              ],
+              "word_bank": [
+                "gamma_LG",
+                "gamma_SG",
+                "gamma_SL",
+                "contact_angle_theta",
+                "Youngs_Modulus",
+                "Surface_Tension_Gradient"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "uv-degradation-mechanisms",
+          "title": "UV-Induced Oxidative Degradation",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Protecting the Polymer Backbone\n\nUV radiation (290–400 nm) causes catastrophic failure in clear coats via:\n\n- **Norrish Type I:** Photolysis of carbonyl ($C=O$) bonds, creating reactive free radicals.\n- **Norrish Type II:** Intramolecular hydrogen abstraction, leading to chain scission.\n\n### Mitigation Strategies\n- **UV Absorbers (UVA):** Benzotriazoles dissipate photon energy as heat.\n- **HALS (Hindered Amine Light Stabilizers):** Radical scavengers that are non-consumable, providing long-term structural integrity against yellowing and chalking."
+            }
+          ]
+        },
+        {
+          "id": "analytical-application",
+          "title": "Analysis of Protection Performance",
+          "blocks": [
+            {
+              "type": "essay",
+              "prompt": "Compare the performance mechanisms of traditional carnauba waxes versus polysilazane-based ceramic coatings. In your analysis, address the differences in chemical bonding, environmental resistance (pH tolerance), and durability. Why is the '9H' hardness claim often misunderstood by consumers?",
+              "min_words": 150,
+              "max_words": 300,
+              "rubric": "Understanding of bonding types (30pts); Discussion of pH and environmental resistance (30pts); Explanation of the 9H hardness misconception (30pts); Clarity and terminology accuracy (10pts)."
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Summary Quiz",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "Which process describes the reaction of alkoxy groups with water to form silanol groups?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Condensation"
+              },
+              {
+                "id": "b",
+                "text": "Ammonolysis"
+              },
+              {
+                "id": "c",
+                "text": "Hydrolysis"
+              },
+              {
+                "id": "d",
+                "text": "Photolysis"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Hydrolysis is the first step where alkoxy groups react with H2O to form silanol groups."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the primary difference between sacrificial waxes and ceramic coatings?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Waxes use covalent bonds; ceramics use Van der Waals forces."
+              },
+              {
+                "id": "b",
+                "text": "Waxes use Van der Waals forces; ceramics use covalent bonds."
+              },
+              {
+                "id": "c",
+                "text": "Both use covalent bonds but differ in chemical concentration."
+              },
+              {
+                "id": "d",
+                "text": "Ceramics are hydrophobic, while waxes are hydrophilic."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Waxes rely on weak physical adhesion (Van der Waals), whereas ceramics form covalent bonds with the paint surface."
+          },
+          {
+            "type": "mcq",
+            "question": "What does a high Contact Angle Hysteresis (CAH) imply for a vehicle surface?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The surface is superhydrophobic."
+              },
+              {
+                "id": "b",
+                "text": "Water droplets will roll off easily."
+              },
+              {
+                "id": "c",
+                "text": "The surface is highly prone to water pinning and spotting."
+              },
+              {
+                "id": "d",
+                "text": "The coating has bonded effectively."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "High hysteresis means the advancing and receding angles differ significantly, causing droplets to stick rather than roll."
+          },
+          {
+            "type": "mcq",
+            "question": "Which molecule acts as a regenerative radical scavenger to prevent polymer degradation?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Benzotriazoles"
+              },
+              {
+                "id": "b",
+                "text": "HALS"
+              },
+              {
+                "id": "c",
+                "text": "Siloxane"
+              },
+              {
+                "id": "d",
+                "text": "Carbonyl"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "HALS (Hindered Amine Light Stabilizers) regenerate to provide ongoing protection against free radicals."
+          },
+          {
+            "type": "mcq",
+            "question": "Why is the 9H hardness claim often misinterpreted?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It refers to Mohs mineral hardness, not pencil hardness."
+              },
+              {
+                "id": "b",
+                "text": "It implies the surface is impenetrable by all external materials."
+              },
+              {
+                "id": "c",
+                "text": "It refers to the ASTM D3363 test, not diamond-like scratch immunity."
+              },
+              {
+                "id": "d",
+                "text": "It is a measurement of thermal stability only."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "9H refers to the pencil hardness test grade, which is a standardized scratch test, not an indicator of absolute scratch immunity."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the result of Norrish Type I degradation?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Improved hydrophobic performance."
+              },
+              {
+                "id": "b",
+                "text": "Cleavage of carbonyl bonds creating free radicals."
+              },
+              {
+                "id": "c",
+                "text": "Strengthening of the siloxane bond."
+              },
+              {
+                "id": "d",
+                "text": "Increase in surface energy."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Norrish Type I involves the cleavage of carbonyl bonds which initiates the radical degradation chain."
+          }
+        ]
+      }
+    }
+  ],
+  "final_test": null
+}
