@@ -1,0 +1,1419 @@
+{
+  "id": "bike-maintenance-expedition-prep",
+  "topic": "Bike Maintenance and Repair",
+  "description": "How to maintain a bike and understand the mechanics of how things work in order to do basic fixes on the road. The ultimate goal is to solo bike-pack across the country.",
+  "difficulty": "high_school",
+  "duration_weeks": 3,
+  "lectures": [
+    {
+      "id": "field-troubleshooting-drivetrains",
+      "title": "Field Troubleshooting: Drivetrains and Gear Mechanics",
+      "week": 1,
+      "learning_objectives": [
+        "Explain the physics of gear ratios and how mechanical advantage changes during uphill versus flat-terrain cycling",
+        "Diagnose and correct indexing issues in the field by adjusting cable tension and limit screw settings",
+        "Assess drivetrain wear (chain 'stretch' and cassette profiling) to predict and prevent mechanical failure",
+        "Analyze the chemical properties of lubricants to select the optimal solution for specific environmental conditions"
+      ],
+      "segments": [
+        {
+          "id": "physics-of-gears",
+          "title": "The Physics of Mechanical Advantage",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "Welcome to the fundamental physics of the bicycle drivetrain. At its core, the bicycle is a machine designed to transform the human body's relatively low torque and low angular velocity into a range of speeds and forces suitable for various terrains. We understand this through the gear ratio, which is the simple relationship between the number of teeth on your front chainring and those on your rear sprocket. When we calculate the gear ratio, we are looking at how many times the rear wheel rotates for every single full rotation of the pedals. A high gear ratio, like a fifty tooth front ring paired with an eleven tooth rear cog, yields a high speed but requires significant force to turn. Conversely, a low gear ratio, often called a granny gear, uses a small front chainring and a large rear cog. This maximizes our mechanical advantage. In physics terms, mechanical advantage is the factor by which a machine multiplies the force put into it. When you are climbing a steep hill, you are fighting gravity. By using a lower gear ratio, you increase your mechanical advantage, allowing you to overcome that gravitational force with less pressure on the pedals, although you must increase your cadence or your pedaling speed to maintain forward motion. Power is the product of torque and angular velocity. The beauty of a multi gear system is that it allows a rider to keep their power output relatively constant, swapping high torque and low velocity for climbing with low torque and high velocity for descents or flat roads. Understanding this relationship is the first step in diagnosing why a drivetrain might be struggling under specific loads.",
+              "audio_path": null,
+              "transcript": "Welcome to the fundamental physics of the bicycle drivetrain. At its core, the bicycle is a machine designed to transform the human body's relatively low torque and low angular velocity into a range of speeds and forces suitable for various terrains. We understand this through the gear ratio, which is the simple relationship between the number of teeth on your front chainring and those on your rear sprocket. When we calculate the gear ratio, we are looking at how many times the rear wheel rotates for every single full rotation of the pedals. A high gear ratio, like a fifty tooth front ring paired with an eleven tooth rear cog, yields a high speed but requires significant force to turn. Conversely, a low gear ratio, often called a granny gear, uses a small front chainring and a large rear cog. This maximizes our mechanical advantage. In physics terms, mechanical advantage is the factor by which a machine multiplies the force put into it. When you are climbing a steep hill, you are fighting gravity. By using a lower gear ratio, you increase your mechanical advantage, allowing you to overcome that gravitational force with less pressure on the pedals, although you must increase your cadence or your pedaling speed to maintain forward motion. Power is the product of torque and angular velocity. The beauty of a multi gear system is that it allows a rider to keep their power output relatively constant, swapping high torque and low velocity for climbing with low torque and high velocity for descents or flat roads. Understanding this relationship is the first step in diagnosing why a drivetrain might be struggling under specific loads."
+            },
+            {
+              "type": "text",
+              "content": "## Quantifying Performance: Gear Inches and Development\n\nTo compare bicycles with different wheel sizes or gearing setups, mechanics use two primary metrics: **Gear Inches (GI)** and **Development**.\n\n### Mathematical Definitions\n- **Gear Ratio ($R$):** $R = \\frac{T_{front}}{T_{rear}}$\n- **Gear Inches ($GI$):** $GI = D \\times R$ (where $D$ is the wheel diameter in inches)\n- **Development ($Dev$):** The distance traveled per pedal stroke in meters. \n$$Dev = GI \\times \\pi \\times 0.0254$$\n- **Mechanical Advantage ($MA$):** \n$$MA = \\frac{L_{crank}}{r_{wheel}} \\times \\frac{T_{rear}}{T_{front}}$$\n\n### Worked Example\nImagine a bikepacker climbing a $10\\%$ grade with a $29$-inch wheel, a $30t$ front chainring, and a $50t$ rear climbing cog.\n\n1. **Calculate GI:** \n   $$29 \\times (30/50) = 17.4 \\text{ Gear Inches}$$\n2. **Calculate Development:** \n   $$17.4 \\times 3.14159 \\times 0.0254 = 1.38 \\text{ meters per stroke}$$\n\nIf the rider shifts to an $11t$ cog for a sprint:\n1. **Calculate GI:** \n   $$29 \\times (30/11) = 79.1 \\text{ Gear Inches}$$\n2. **Calculate Development:** \n   $$79.1 \\times 3.14159 \\times 0.0254 = 6.31 \\text{ meters per stroke}$$\n\n**Conclusion:** The sprinting gear covers nearly $5 \\times$ the distance per stroke but requires $5 \\times$ the torque output from the rider's legs."
+            },
+            {
+              "type": "mcq",
+              "question": "If a rider is struggling to maintain a high cadence on a steep climb, which adjustment to the gear ratio would provide the most relief?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Decrease the number of teeth on the rear cog."
+                },
+                {
+                  "id": "b",
+                  "text": "Increase the number of teeth on the front chainring."
+                },
+                {
+                  "id": "c",
+                  "text": "Decrease the number of teeth on the front chainring."
+                },
+                {
+                  "id": "d",
+                  "text": "Increase the wheel diameter."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "Decreasing the front chainring size (c) reduces the gear ratio, which increases mechanical advantage. Options a and b would increase the gear ratio, making the climb harder. Increasing wheel diameter (d) increases the effective gearing, also making it harder."
+            }
+          ]
+        },
+        {
+          "id": "indexing-mechanics",
+          "title": "Indexing and Cable Tension",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "Modern bicycle shifting relies on the principle of indexing. In the early days of cycling, shifting was friction based, meaning the rider had to feel for the correct position. Today, shifters use precise internal notches that pull a set length of steel cable with every click, usually between two point five and three millimeters. This cable pull moves the derailleur a specific lateral distance across the cassette to align the jockey wheels with the next cog. When shifting feels clunky or the chain hesitates, we are usually dealing with an indexing issue. Most often, this is caused by what people call cable stretch, though it is actually the compression of the cable housing over time. This creates a slackness in the system. The tool for correcting this in the field is the barrel adjuster. If your chain hesitates when you are trying to shift to a larger, easier gear, your cable tension is too low. To fix this, you turn the barrel adjuster anti clockwise. This effectively lengthens the housing, pulling the cable tighter and moving the derailleur inward toward the wheel. If the chain hesitates when shifting to a smaller cog, the tension is too high, and you turn the adjuster clockwise. Mastering this small dial is the difference between a smooth ride and a frustrating mechanical failure on the trail.",
+              "audio_path": null,
+              "transcript": "Modern bicycle shifting relies on the principle of indexing. In the early days of cycling, shifting was friction based, meaning the rider had to feel for the correct position. Today, shifters use precise internal notches that pull a set length of steel cable with every click, usually between two point five and three millimeters. This cable pull moves the derailleur a specific lateral distance across the cassette to align the jockey wheels with the next cog. When shifting feels clunky or the chain hesitates, we are usually dealing with an indexing issue. Most often, this is caused by what people call cable stretch, though it is actually the compression of the cable housing over time. This creates a slackness in the system. The tool for correcting this in the field is the barrel adjuster. If your chain hesitates when you are trying to shift to a larger, easier gear, your cable tension is too low. To fix this, you turn the barrel adjuster anti clockwise. This effectively lengthens the housing, pulling the cable tighter and moving the derailleur inward toward the wheel. If the chain hesitates when shifting to a smaller cog, the tension is too high, and you turn the adjuster clockwise. Mastering this small dial is the difference between a smooth ride and a frustrating mechanical failure on the trail."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmNmY2ZjIiAvPgoKICA8IS0tIFJlYXIgRGVyYWlsbGV1ciBTaGFkb3cgLS0+CiAgPHBhdGggZD0iTSAxMjAsMTMwIFEgMTUwLDExMCAyMDAsMTQwIEwgNTgwLDIxMCBMIDYyMCwzMDAgTCA1MjAsNTQwIEwgNDQwLDU0MCBMIDQwMCwzMjAgWiIgZmlsbD0iI2VlZWVlZSIgLz4KCiAgPCEtLSBNb3VudGluZyBIYW5nZXIgYW5kIEItS251Y2tsZSAtLT4KICA8Y2lyY2xlIGN4PSIxMzAiIGN5PSIxMjAiIHI9IjE1IiBmaWxsPSIjNDQ0IiAvPgogIDxyZWN0IHg9IjExNSIgeT0iMTE1IiB3aWR0aD0iMzAiIGhlaWdodD0iNDAiIHJ4PSI1IiBmaWxsPSIjNTU1IiAvPgogIDxwYXRoIGQ9Ik0gMTIwLDE0MCBMIDE4MCwxNjAgTCAxODAsMjQwIEwgMTIwLDIyMCBaIiBmaWxsPSIjNjY2IiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAKICA8IS0tIEJhcnJlbCBBZGp1c3RlciAoTWFya2VyIDQgcmVnaW9uKSAtLT4KICA8cmVjdCB4PSIxNDAiIHk9IjE2NSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjMwIiByeD0iNCIgZmlsbD0iIzMzMyIgLz4KICA8cmVjdCB4PSIxMzUiIHk9IjE3MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0iIzk5OSIgLz4KICA8bGluZSB4MT0iODAiIHkxPSIxODAiIHgyPSIxMzUiIHkyPSIxODAiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSI2IiAvPiA8IS0tIEhvdXNpbmcgLS0+CiAgPGxpbmUgeDE9IjE4MCIgeTE9IjE4MCIgeDI9IjUyMCIgeTI9IjI4MCIgc3Ryb2tlPSIjYWFhIiBzdHJva2Utd2lkdGg9IjIiIC8+IDwhLS0gRXhwb3NlZCBDYWJsZSAtLT4KCiAgPCEtLSBQYXJhbGxlbCBMaW5rYWdlIChNYXJrZXIgMSByZWdpb24pIC0tPgogIDxwYXRoIGQ9Ik0gMTgwLDE3MCBMIDU1MCwyMjAgTCA1NTAsMjYwIEwgMTgwLDIxMCBaIiBmaWxsPSIjODg4IiBzdHJva2U9IiM0NDQiIHN0cm9rZS13aWR0aD0iMiIgLz4gPCEtLSBVcHBlciBhcm0gLS0+CiAgPHBhdGggZD0iTSAxODAsMjMwIEwgNTUwLDI4MCBMIDU1MCwzMjAgTCAxODAsMjcwIFoiIGZpbGw9IiM3NzciIHN0cm9rZT0iIzQ0NCIgc3Ryb2tlLXdpZHRoPSIyIiAvPiA8IS0tIExvd2VyIGFybSAtLT4KICA8cmVjdCB4PSIzNTAiIHk9IjIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzk5OSIgc3Ryb2tlPSIjNDQ0IiBzdHJva2Utd2lkdGg9IjEiIHJ4PSI1IiAvPiA8IS0tIE1haW4gTGluayBCb2R5IC0tPgoKICA8IS0tIFAtS251Y2tsZSBhbmQgTGltaXQgU2NyZXdzIChNYXJrZXIgMiAmIDMgcmVnaW9uKSAtLT4KICA8cGF0aCBkPSJNIDU1MCwyMjAgTCA2NTAsMjAwIEwgNjUwLDMyMCBMIDU1MCwzNDAgWiIgZmlsbD0iIzY2NiIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPCEtLSBIaWdoIExpbWl0IFNjcmV3IC0tPgogIDxjaXJjbGUgY3g9IjYwMCIgY3k9IjE1MCIgcj0iOCIgZmlsbD0iI2RkZCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjU5NiIgeTE9IjE1MCIgeDI9IjYwNCIgeTI9IjE1MCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjYwMCIgeTE9IjE0NiIgeDI9IjYwMCIgeTI9IjE1NCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBMb3cgTGltaXQgU2NyZXcgLS0+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMjEwIiByPSI4IiBmaWxsPSIjZGRkIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNTk2IiB5MT0iMjEwIiB4Mj0iNjA0IiB5Mj0iMjEwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNjAwIiB5MT0iMjA2IiB4Mj0iNjAwIiB5Mj0iMjE0IiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIgLz4KCiAgPCEtLSBEZXJhaWxsZXVyIENhZ2UgYW5kIEpvY2tleSBXaGVlbHMgKE1hcmtlciA1IHJlZ2lvbikgLS0+CiAgPHBhdGggZD0iTSA1ODAsMzAwIEwgNDUwLDM1MCBMIDUyMCw1MzAgTCA1NjAsNTEwIFoiIGZpbGw9IiM0NDQiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSIyIiAvPiA8IS0tIElubmVyIFBsYXRlIC0tPgogIAogIDwhLS0gVXBwZXIgSm9ja2V5IFdoZWVsIChHdWlkZSBQdWxsZXkpIC0tPgogIDxjaXJjbGUgY3g9IjQ4MCIgY3k9IjM1MCIgcj0iMjgiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxjaXJjbGUgY3g9IjQ4MCIgY3k9IjM1MCIgcj0iMTAiIGZpbGw9IiM5OTkiIC8+IDwhLS0gUHVsbGV5IGJvbHQgLS0+CiAgPHBhdGggZD0iTSA0ODAsMzIyIEwgNDg1LDMzMCBMIDQ3NSwzMzAgWiIgZmlsbD0iIzAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMzAsIDQ4MCwgMzUwKSIgLz4KICA8cGF0aCBkPSJNIDQ4MCwzMjIgTCA0ODUsMzMwIEwgNDc1LDMzMCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDE1MCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDIxMCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDMzMCwgNDgwLCAzNTApIiAvPgoKICA8IS0tIExvd2VyIEpvY2tleSBXaGVlbCAoVGVuc2lvbiBQdWxsZXkpIC0tPgogIDxjaXJjbGUgY3g9IjUxMCIgY3k9IjUwMCIgcj0iMzIiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxjaXJjbGUgY3g9IjUxMCIgY3k9IjUwMCIgcj0iMTAiIGZpbGw9IiM5OTkiIC8+IDwhLS0gUHVsbGV5IGJvbHQgLS0+CiAgPHBhdGggZD0iTSA1MTAsNDY4IEwgNTE2LDQ3OCBMIDUwNCw0NzggWiIgZmlsbD0iIzAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMCwgNTEwLCA1MDApIiAvPgogIDxwYXRoIGQ9Ik0gNTEwLDQ2OCBMIDUxNiw0NzggTCA1MDQsNDc4IFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDQ1LCA1MTAsIDUwMCkiIC8+CiAgPHBhdGggZD0iTSA1MTAsNDY4IEwgNTE2LDQ3OCBMIDUwNCw0NzggWiIgZmlsbD0iIzAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgyMjUsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUsIDUxMCwgNTAwKSIgLz4KCiAgPCEtLSBPdXRlciBDYWdlIFBsYXRlIChQYXJ0aWFsKSAtLT4KICA8cGF0aCBkPSJNIDQ2MCwzMzAgTCA0NDAsMzUwIEwgNTEwLDU0MCBMIDUzNSw1MjAgWiIgZmlsbD0iIzU1NSIgZmlsbC1vcGFjaXR5PSIwLjgiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSIxIiAvPgoKICA8IS0tIE51bWJlcmVkIE1hcmtlcnMgLS0+CiAgPCEtLSBNYXJrZXIgMTogUGFyYWxsZWwgTGlua2FnZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIyNDAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IEhpZ2ggTGltaXQgU2NyZXcgLS0+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMTUwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjYwMCIgeT0iMTUwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBMb3cgTGltaXQgU2NyZXcgLS0+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMjEwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjYwMCIgeT0iMjEwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4zPC90ZXh0PgoKICA8IS0tIE1hcmtlciA0OiBCYXJyZWwgQWRqdXN0ZXIgLS0+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTgwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj40PC90ZXh0PgoKICA8IS0tIE1hcmtlciA1OiBKb2NrZXkgV2hlZWxzIC0tPgogIDxjaXJjbGUgY3g9IjQ4MCIgY3k9IjQ4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0ODAiIHk9IjQ4MCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+NTwvdGV4dD4KPC9zdmc+",
+              "instruction": "Label the key components of the rear derailleur system used for indexing and range management.",
+              "targets": [
+                {
+                  "id": "target1",
+                  "x_pct": 50.0,
+                  "y_pct": 40.0,
+                  "correct_label": "Parallel Linkage"
+                },
+                {
+                  "id": "target2",
+                  "x_pct": 75.0,
+                  "y_pct": 25.0,
+                  "correct_label": "High Limit Screw"
+                },
+                {
+                  "id": "target3",
+                  "x_pct": 75.0,
+                  "y_pct": 35.0,
+                  "correct_label": "Low Limit Screw"
+                },
+                {
+                  "id": "target4",
+                  "x_pct": 20.0,
+                  "y_pct": 30.0,
+                  "correct_label": "Barrel Adjuster"
+                },
+                {
+                  "id": "target5",
+                  "x_pct": 60.0,
+                  "y_pct": 80.0,
+                  "correct_label": "Jockey Wheels"
+                }
+              ],
+              "word_bank": [
+                "Parallel Linkage",
+                "High Limit Screw",
+                "Low Limit Screw",
+                "Barrel Adjuster",
+                "Jockey Wheels",
+                "B-Gap Screw",
+                "Quick Release"
+              ]
+            },
+            {
+              "type": "mcq",
+              "question": "A rider finds that their chain is making a rubbing noise against the next larger cog while in the middle of the cassette. How should they adjust the barrel adjuster?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Turn it anti-clockwise to increase cable tension."
+                },
+                {
+                  "id": "b",
+                  "text": "Turn it clockwise to decrease cable tension."
+                },
+                {
+                  "id": "c",
+                  "text": "Tighten the High Limit (H) screw."
+                },
+                {
+                  "id": "d",
+                  "text": "Loosen the Low Limit (L) screw."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "If the chain is rubbing against a larger cog, the derailleur is being pulled too far inward, meaning the cable tension is too high. Turning the barrel adjuster clockwise (b) reduces cable tension. Limit screws (c and d) do not affect middle-gear alignment."
+            }
+          ]
+        },
+        {
+          "id": "limit-screws",
+          "title": "Limit Screws: The Safety Guards",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## The Role of Limit Screws\n\nWhile indexing handles the precision of shifting between gears, **Limit Screws** act as physical boundaries for the derailleur's range of motion. They are stop-bolts that prevent the chain from leaving the cassette entirely.\n\n### High (H) Limit Screw\n- **Function:** Restricts the outward travel of the derailleur.\n- **Risk:** If set too loose, the chain can jump off the smallest cog and wedge between the frame's dropout and the cassette, potentially damaging the frame.\n\n### Low (L) Limit Screw\n- **Function:** Restricts the inward travel of the derailleur toward the wheel.\n- **Risk:** If set too loose, the derailleur can shift the chain over the largest cog and directly into the spinning spokes. This is a **catastrophic failure** that often results in a broken derailleur, snapped spokes, and a crashed rider.\n\n### Common Diagnostic Errors\nMany novice mechanics attempt to fix skipping in the middle of the cassette by turning limit screws. This is a mistake. Limit screws **only** affect the extreme ends of the derailleur's path. If your gears are skipping on the 4th or 5th cog, the issue is cable tension or a bent derailleur hanger, not the limit screws."
+            },
+            {
+              "type": "mcq",
+              "question": "Under what circumstance would you adjust the Low (L) limit screw?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The chain is hesitating to shift from the 3rd to the 4th cog."
+                },
+                {
+                  "id": "b",
+                  "text": "The chain falls off the smallest cog into the frame."
+                },
+                {
+                  "id": "c",
+                  "text": "The chain is jumping past the largest cog into the spokes."
+                },
+                {
+                  "id": "d",
+                  "text": "The shifter feels too stiff when moving to a harder gear."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "The Low (L) screw prevents over-shifting past the largest cog into the spokes (c). The High (H) screw handles the smallest cog (b), and middle-gear indexing is handled by the barrel adjuster (a)."
+            }
+          ]
+        },
+        {
+          "id": "chain-wear",
+          "title": "Drivetrain Wear and Elongation",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "A common term in bike shops is chain stretch, but it is a bit of a misnomer. Bicycle chains are made of steel, and they do not actually stretch like a rubber band under the force of your legs. Instead, what we are seeing is elongation due to wear. Inside every link of your chain, there are pins and bushings. As you ride, especially in grit or mud, these metal components grind against each other. Over thousands of revolutions, this friction wears down the surface of the pins and the internal diameter of the bushings. This creates microscopic gaps at every single link. When you multiply those tiny gaps across a chain with over one hundred links, the total length of the chain increases. This is critical because the teeth on your cassette and chainrings are designed to mesh with a specific chain pitch, which is the distance between pins. The industry standard is exactly zero point five inches from pin center to pin center. When a chain elongates, it no longer sits deep in the valley between the teeth. Instead, it rides higher up on the tooth profile. This concentrates all the force of your pedaling onto the tips of the teeth rather than distributing it. If you catch this early, you only need to replace the chain. If you wait too long, the chain will actually reshape the cassette teeth into what we call a shark fin profile. At that point, putting a new chain on will result in the chain skipping under load, because the new chain's pitch doesn't match the deformed teeth of the old cassette.",
+              "audio_path": null,
+              "transcript": "A common term in bike shops is chain stretch, but it is a bit of a misnomer. Bicycle chains are made of steel, and they do not actually stretch like a rubber band under the force of your legs. Instead, what we are seeing is elongation due to wear. Inside every link of your chain, there are pins and bushings. As you ride, especially in grit or mud, these metal components grind against each other. Over thousands of revolutions, this friction wears down the surface of the pins and the internal diameter of the bushings. This creates microscopic gaps at every single link. When you multiply those tiny gaps across a chain with over one hundred links, the total length of the chain increases. This is critical because the teeth on your cassette and chainrings are designed to mesh with a specific chain pitch, which is the distance between pins. The industry standard is exactly zero point five inches from pin center to pin center. When a chain elongates, it no longer sits deep in the valley between the teeth. Instead, it rides higher up on the tooth profile. This concentrates all the force of your pedaling onto the tips of the teeth rather than distributing it. If you catch this early, you only need to replace the chain. If you wait too long, the chain will actually reshape the cassette teeth into what we call a shark fin profile. At that point, putting a new chain on will result in the chain skipping under load, because the new chain's pitch doesn't match the deformed teeth of the old cassette."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkNGQ0ZDIiAvPgoKICA8IS0tIERlZmluaXRpb25zIGZvciBncmFkaWVudHMgYW5kIHNoYWRvd3MgLS0+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1ldGFsLWdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2JkYzNjNyIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5NWE1YTYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdmOGM4ZCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBpbi1ncmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3ZjhjOGQiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZWNmMGYxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5NWE1YTYiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJob2xlLXNoYWRvdyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSI3MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMzMzM7IHN0b3Atb3BhY2l0eTowLjMiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzMzMzsgc3RvcC1vcGFjaXR5OjAiIC8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KCiAgPCEtLSBDaGFpbiBMaW5rIENvbXBvbmVudHMgLSBCYWNrIFBsYXRlcyAtLT4KICA8IS0tIEJhY2sgSW5uZXIgUGxhdGUgLS0+CiAgPHJlY3QgeD0iMTAwIiB5PSIyMzAiIHdpZHRoPSIzNjAiIGhlaWdodD0iMTQwIiByeD0iNzAiIGZpbGw9IiM3ZjhjOGQiIHN0cm9rZT0iIzM0NDk1ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDwhLS0gQmFjayBPdXRlciBQbGF0ZSAtLT4KICA8cmVjdCB4PSIzNDAiIHk9IjIxMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIxODAiIHJ4PSI5MCIgZmlsbD0iIzk1YTVhNiIgc3Ryb2tlPSIjMmMzZTUwIiBzdHJva2Utd2lkdGg9IjIiIC8+CgogIDwhLS0gVGhlIEpvaW50IEFzc2VtYmx5IGF0ICg0MDAsIDMwMCkgLS0+CiAgCiAgPCEtLSBSb2xsZXIgLS0+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjMwMCIgcng9IjY1IiByeT0iNjUiIGZpbGw9IiM1ZDZkN2UiIHN0cm9rZT0iIzJjM2U1MCIgc3Ryb2tlLXdpZHRoPSIxLjUiIC8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjMwMCIgcng9IjU1IiByeT0iNTUiIGZpbGw9InVybCgjbWV0YWwtZ3JhZCkiIHN0cm9rZT0iIzM0NDk1ZSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIAogIDwhLS0gUGluICh2aXNpYmxlIGluIGNlbnRlcikgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIyOCIgZmlsbD0iIzJjM2U1MCIgLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjI1IiBmaWxsPSJ1cmwoI3Bpbi1ncmFkKSIgc3Ryb2tlPSIjMzQ0OTVlIiBzdHJva2Utd2lkdGg9IjEiIC8+CgogIDwhLS0gRnJvbnQgUGxhdGVzIChDdXRhd2F5IHN0eWxlIHRvIHNob3cgaW50ZXJuYWwgaW50ZXJhY3Rpb24pIC0tPgogIAogIDwhLS0gSW5uZXIgUGxhdGUgKExlZnQpIC0tPgogIDxwYXRoIGQ9Ik0gMTAwIDIzMCBBIDcwIDcwIDAgMCAxIDI0MCAyMzAgTCAyNDAgMzcwIEEgNzAgNzAgMCAwIDEgMTAwIDM3MCBaIiBmaWxsPSIjOTVhNWE2IiBzdHJva2U9IiMzNDQ5NWUiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC45IiAvPgogIDxyZWN0IHg9IjEwMCIgeT0iMjMwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE0MCIgcng9IjcwIiBmaWxsPSIjYmRjM2M3IiBzdHJva2U9IiMzNDQ5NWUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAKICA8IS0tIE91dGVyIFBsYXRlIChSaWdodCkgLS0+CiAgPHBhdGggZD0iTSA3MDAgMjEwIEEgOTAgOTAgMCAwIDAgNTYwIDIxMCBMIDU2MCAzOTAgQSA5MCA5MCAwIDAgMCA3MDAgMzkwIFoiIGZpbGw9IiM3ZjhjOGQiIHN0cm9rZT0iIzJjM2U1MCIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjkiIC8+CiAgPHJlY3QgeD0iNTIwIiB5PSIyMTAiIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iOTAiIGZpbGw9IiM5NWE1YTYiIHN0cm9rZT0iIzJjM2U1MCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgoKICA8IS0tIFN1YnRsZSBkZXRhaWxzIHRvIHNob3cgYXNzZW1ibHkgZGVwdGggLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMiIgc3Ryb2tlLXdpZHRoPSIxIiAvPgoKICA8IS0tIE1hcmtlciAxOiBQaW4gKENlbnRlcikgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzA1IiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IFJvbGxlciAoU3VyZmFjZSBvZiB0aGUgY3lsaW5kZXIpIC0tPgogIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjMzMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIzNjAiIHk9IjMzNSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBJbm5lciBQbGF0ZSAoVGhlIHBsYXRlIHRvIHRoZSBsZWZ0KSAtLT4KICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMjQwIiB5PSIzMDUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNDogT3V0ZXIgUGxhdGUgKFRoZSBwbGF0ZSB0byB0aGUgcmlnaHQpIC0tPgogIDxjaXJjbGUgY3g9IjU2MCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI1NjAiIHk9IjMwNSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0Pgo8L3N2Zz4=",
+              "instruction": "Identify the internal components of a chain link that contribute to 'stretch' through friction and wear.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 50.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Pin"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 45.0,
+                  "y_pct": 55.0,
+                  "correct_label": "Roller"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 30.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Inner Plate"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 70.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Outer Plate"
+                }
+              ],
+              "word_bank": [
+                "Pin",
+                "Roller",
+                "Inner Plate",
+                "Outer Plate",
+                "Jockey Cog",
+                "Cassette Tooth"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maintenance-thresholds",
+          "title": "Failure Prediction and Replacement",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Wear Thresholds for Field Maintenance\n\nFor riders in remote areas, such as the Great Divide Mountain Bike Route, understanding when a drivetrain will fail is a survival skill. We measure elongation as a percentage of the original length.\n\n| Elongation % | Action Required | Expected Outcome |\n| :--- | :--- | :--- |\n| **0.5%** | Replace Chain | Preserves life of 11/12-speed cassettes. |\n| **0.75%** | Replace Chain Immediately | Cassette likely worn; monitor for skipping. |\n| **1.0% +** | Replace Chain & Cassette | \"Point of no return\"; a new chain will not mesh. |\n\n### The \"Shark Fin\" Test\nVisually inspect the cassette teeth. \n1. **New Teeth:** Symmetrical, flat-topped or slightly chamfered.\n2. **Worn Teeth:** The trailing edge (the side the chain pulls against) is scooped out. The tooth looks like a breaking wave or a **shark fin**.\n\n**Field Tip:** If you are mid-expedition and your chain is at $1.0\\%$ but not skipping, **do not** replace just the chain. The old chain and old cassette have \"worn together.\" Adding a new chain to a $1.0\\%$ worn cassette will cause immediate skipping under load, rendering the bike unrideable on climbs."
+            },
+            {
+              "type": "essay",
+              "prompt": "You are 500 miles into a 2,000-mile bikepacking trip. You measure your chain and find $0.8\\%$ elongation. Your spare chain is in your pack, but you do not have a spare cassette. Explain your decision-making process: do you replace the chain now or wait? Justify your answer based on mechanical principles.",
+              "min_words": 150,
+              "max_words": 400,
+              "rubric": "1. Identification of the 0.75% threshold as a critical decision point (20 pts). 2. Analysis of the risk of chain skipping if a new chain is introduced to a worn cassette (30 pts). 3. Discussion of 'wearing together' vs. preventive maintenance (30 pts). 4. Clear logical conclusion for the specific scenario (20 pts)."
+            }
+          ]
+        },
+        {
+          "id": "lubricant-chemistry",
+          "title": "Lubricant Chemistry and Environment",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "The final piece of the drivetrain puzzle is lubrication. Lubricants serve two main purposes: reducing the metal on metal friction between pins and bushings, and preventing oxidation or rust. Choosing the right lubricant is entirely dependent on your environment. Wet lubricants are high viscosity synthetic oils with additives. They are hydrophobic, meaning they repel water, and they do not evaporate. This makes them essential for riding in rain, mud, or river crossings. However, their tackiness is a double edged sword. In dry, dusty conditions, a wet lube acts like a magnet for grit, creating an abrasive paste that actually accelerates wear. On the other hand, dry lubricants consist of a solid, like Teflon or wax, dissolved in a volatile carrier fluid like alcohol. You apply it wet, the carrier evaporates, and you are left with a dry, waxy film. This is perfect for arid, dusty environments because the dust won't stick. But, as soon as it rains, a dry lube will wash off almost instantly. Finally, there are ceramic and wax emulsions. These are highly efficient because they fill the microscopic imperfections in the metal surfaces. According to industry data, a clean, waxed drivetrain can save you up to fifteen watts of power compared to a dirty one. But remember, wax requires a perfectly clean, chemically degreased chain to bond. If you apply wax over old oil, it will simply flake off.",
+              "audio_path": null,
+              "transcript": "The final piece of the drivetrain puzzle is lubrication. Lubricants serve two main purposes: reducing the metal on metal friction between pins and bushings, and preventing oxidation or rust. Choosing the right lubricant is entirely dependent on your environment. Wet lubricants are high viscosity synthetic oils with additives. They are hydrophobic, meaning they repel water, and they do not evaporate. This makes them essential for riding in rain, mud, or river crossings. However, their tackiness is a double edged sword. In dry, dusty conditions, a wet lube acts like a magnet for grit, creating an abrasive paste that actually accelerates wear. On the other hand, dry lubricants consist of a solid, like Teflon or wax, dissolved in a volatile carrier fluid like alcohol. You apply it wet, the carrier evaporates, and you are left with a dry, waxy film. This is perfect for arid, dusty environments because the dust won't stick. But, as soon as it rains, a dry lube will wash off almost instantly. Finally, there are ceramic and wax emulsions. These are highly efficient because they fill the microscopic imperfections in the metal surfaces. According to industry data, a clean, waxed drivetrain can save you up to fifteen watts of power compared to a dirty one. But remember, wax requires a perfectly clean, chemically degreased chain to bond. If you apply wax over old oil, it will simply flake off."
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "Which lubricant is best suited for a multi-day trip through a rainforest?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "PTFE-based Dry Lube"
+                    },
+                    {
+                      "id": "b",
+                      "text": "High-viscosity Wet Lube"
+                    },
+                    {
+                      "id": "c",
+                      "text": "Isopropyl Alcohol"
+                    },
+                    {
+                      "id": "d",
+                      "text": "Standard WD-40"
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Wet lubes (b) are highly water-resistant and don't wash off in the rain. Dry lubes (a) wash off, alcohol (c) is a cleaner, and WD-40 (d) is a solvent that evaporates too quickly."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Why is standard WD-40 discouraged as a long-term chain lubricant?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It is too thick and attracts too much grit."
+                    },
+                    {
+                      "id": "b",
+                      "text": "It reacts chemically with the aluminum of the cassette."
+                    },
+                    {
+                      "id": "c",
+                      "text": "It is primarily a solvent that strips internal grease and evaporates."
+                    },
+                    {
+                      "id": "d",
+                      "text": "It increases the wattage loss to over 50 watts."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "WD-40 is a solvent/degreaser. It might clean the chain, but it strips the deep factory grease out of the pins and then evaporates, leaving the metal unprotected."
+                },
+                {
+                  "type": "mcq",
+                  "question": "What is the primary disadvantage of using a wet lubricant in a desert environment?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "It evaporates too quickly in the heat."
+                    },
+                    {
+                      "id": "b",
+                      "text": "It causes the chain to rust faster in dry air."
+                    },
+                    {
+                      "id": "c",
+                      "text": "Its tackiness creates an abrasive grinding paste with sand/dust."
+                    },
+                    {
+                      "id": "d",
+                      "text": "It becomes too thin and loses its lubricating properties."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "In dry/sandy areas, wet lube's sticky nature traps particulates, creating a paste that wears down the drivetrain much faster than if it were dry."
+                },
+                {
+                  "type": "mcq",
+                  "question": "According to 'Friction Facts' data, how much power can be lost to a dirty, unlubricated drivetrain?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "1-2 watts"
+                    },
+                    {
+                      "id": "b",
+                      "text": "5-8 watts"
+                    },
+                    {
+                      "id": "c",
+                      "text": "15-20 watts"
+                    },
+                    {
+                      "id": "d",
+                      "text": "50-60 watts"
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "Data shows that a dirty drivetrain can lose up to 15-20 watts, whereas a clean/optimized one loses only 3-5 watts."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Drivetrain Mechanics Mastery Quiz",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "Calculate the Mechanical Advantage ($MA$) for a rider using a $34t$ chainring and a $34t$ rear cog, with $175mm$ cranks and a $350mm$ wheel radius.",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0.5$"
+              },
+              {
+                "id": "b",
+                "text": "$1.0$"
+              },
+              {
+                "id": "c",
+                "text": "$2.0$"
+              },
+              {
+                "id": "d",
+                "text": "$0.88$"
+              }
+            ],
+            "correct_id": "a",
+            "explanation": "Using $MA = (L_{crank}/r_{wheel}) \\times (T_{rear}/T_{front})$, we get $(175/350) \\times (34/34) = 0.5 \\times 1 = 0.5$."
+          },
+          {
+            "type": "mcq",
+            "question": "If a chain has reached $1.0\\%$ elongation, what is the most likely result of installing a brand-new chain?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The shifting will become perfectly indexed."
+              },
+              {
+                "id": "b",
+                "text": "The chain will skip over the cassette teeth under load."
+              },
+              {
+                "id": "c",
+                "text": "The derailleur limit screws will need to be loosened."
+              },
+              {
+                "id": "d",
+                "text": "The chain pitch will automatically adjust to the cassette."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "At 1.0% wear, the cassette teeth have been reshaped (profiled). A new chain has a standard 0.5-inch pitch that no longer matches these 'shark fins', causing the chain to skip."
+          },
+          {
+            "type": "mcq",
+            "question": "What physical component causes the indexing problem known as 'cable stretch'?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The steel cable physically elongating like a spring."
+              },
+              {
+                "id": "b",
+                "text": "The teeth of the cassette becoming sharper."
+              },
+              {
+                "id": "c",
+                "text": "Compression of the outer cable housing."
+              },
+              {
+                "id": "d",
+                "text": "Thermal expansion of the derailleur cage."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "While called 'stretch', the issue is actually the compression of the cable housing ends or the seating of the housing into the frame stops, which creates effective slack in the cable."
+          },
+          {
+            "type": "mcq",
+            "question": "To shift the derailleur *closer* to the spokes because it is hesitating to move to the largest cog, how should the barrel adjuster be turned?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Clockwise (decreases tension)"
+              },
+              {
+                "id": "b",
+                "text": "Anti-clockwise (increases tension)"
+              },
+              {
+                "id": "c",
+                "text": "Tighten the H-screw"
+              },
+              {
+                "id": "d",
+                "text": "Loosen the B-screw"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Anti-clockwise turns increase cable tension, which pulls the derailleur 'inward' toward the wheel (and the larger cogs)."
+          },
+          {
+            "type": "mcq",
+            "question": "A rider's chain is 'profiling' the cassette. This is best described as:",
+            "options": [
+              {
+                "id": "a",
+                "text": "The chain pins becoming smaller through corrosion."
+              },
+              {
+                "id": "b",
+                "text": "The cassette teeth wearing into a symmetrical V-shape."
+              },
+              {
+                "id": "c",
+                "text": "The cassette teeth wearing into an asymmetrical 'shark fin' shape."
+              },
+              {
+                "id": "d",
+                "text": "The derailleur hanger bending toward the frame."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Profiling refers to the uneven wear on the trailing edge of the cassette teeth caused by an elongated chain, resulting in a hooked, shark-fin appearance."
+          },
+          {
+            "type": "mcq",
+            "question": "Which specific additive is common in wet lubricants to handle high-pressure metal contact?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Heptane carrier fluid"
+              },
+              {
+                "id": "b",
+                "text": "Volatile alcohols"
+              },
+              {
+                "id": "c",
+                "text": "Extreme-Pressure (EP) agents"
+              },
+              {
+                "id": "d",
+                "text": "Water-soluble detergents"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Wet lubricants often include Extreme-Pressure (EP) agents to maintain a lubricating film even under the high localized forces found between chain pins and bushings."
+          }
+        ]
+      }
+    },
+    {
+      "id": "braking-and-wheel-diagnostics",
+      "title": "Braking Systems and Roadside Wheel Stability",
+      "week": 2,
+      "learning_objectives": [
+        "Compare the physics of friction in rim brakes with the hydraulic pressure principles of disc brake systems",
+        "Diagnose braking power loss and perform emergency pad replacement and caliper centering",
+        "Understand the role of spoke tension in wheel integrity and perform basic roadside truing to correct lateral run-out",
+        "Detect mechanical play in hub bearings and assess structural loads to prevent catastrophic wheel failure"
+      ],
+      "segments": [
+        {
+          "id": "physics-of-friction",
+          "title": "The Physics of Friction and Rim Braking",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "Welcome to our discussion on the mechanics of stopping and the structural integrity of the bicycle wheel. We begin with the most fundamental force in braking: friction. Conventional rim brakes operate through mechanical friction. When you pull the brake lever, a steel cable pulls calipers together, pressing rubber pads against the wheel rim. This process converts the kinetic energy of your motion into thermal energy. From a physics perspective, we model this as the frictional force being equal to the coefficient of friction multiplied by the normal force. The normal force here is the clamping pressure you apply via the lever. One of the primary advantages of a rim brake is that the rim itself acts as a massive heat sink. Because the rim has a large surface area and is constantly moving through the air, it dissipates heat relatively well. However, this system is not without its thermodynamic limits. On extremely long, steep descents, the heat buildup can be so intense that it softens the adhesive on tubular tires or causes the air inside a clincher tube to expand so rapidly that the tire essentially explodes. This follows the ideal gas law where pressure is directly proportional to temperature. Furthermore, we must consider environmental variables. In dry conditions, the coefficient of friction for a standard pad on an alloy rim is quite high, usually around zero point five to zero point six. But the moment it rains, water acts as a lubricant on the rim surface. This can cause the coefficient of friction to drop by up to eighty percent. There is a terrifying delay as the pads must first sweep the water off the rim before the rubber can actually make effective contact to begin decelerating the bike. This variability in performance is one of the primary reasons the industry has shifted toward disc systems, especially for riders who find themselves in unpredictable weather or high stakes racing environments.",
+              "audio_path": null,
+              "transcript": "Welcome to our discussion on the mechanics of stopping and the structural integrity of the bicycle wheel. We begin with the most fundamental force in braking: friction. Conventional rim brakes operate through mechanical friction. When you pull the brake lever, a steel cable pulls calipers together, pressing rubber pads against the wheel rim. This process converts the kinetic energy of your motion into thermal energy. From a physics perspective, we model this as the frictional force being equal to the coefficient of friction multiplied by the normal force. The normal force here is the clamping pressure you apply via the lever. One of the primary advantages of a rim brake is that the rim itself acts as a massive heat sink. Because the rim has a large surface area and is constantly moving through the air, it dissipates heat relatively well. However, this system is not without its thermodynamic limits. On extremely long, steep descents, the heat buildup can be so intense that it softens the adhesive on tubular tires or causes the air inside a clincher tube to expand so rapidly that the tire essentially explodes. This follows the ideal gas law where pressure is directly proportional to temperature. Furthermore, we must consider environmental variables. In dry conditions, the coefficient of friction for a standard pad on an alloy rim is quite high, usually around zero point five to zero point six. But the moment it rains, water acts as a lubricant on the rim surface. This can cause the coefficient of friction to drop by up to eighty percent. There is a terrifying delay as the pads must first sweep the water off the rim before the rubber can actually make effective contact to begin decelerating the bike. This variability in performance is one of the primary reasons the industry has shifted toward disc systems, especially for riders who find themselves in unpredictable weather or high stakes racing environments."
+            },
+            {
+              "type": "mcq",
+              "question": "What is the primary thermodynamic risk of prolonged rim braking on a steep descent with clincher tires?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The brake cable will melt due to thermal conduction."
+                },
+                {
+                  "id": "b",
+                  "text": "The coefficient of friction will increase until the wheel locks."
+                },
+                {
+                  "id": "c",
+                  "text": "Air pressure inside the tube increases, potentially causing a blowout."
+                },
+                {
+                  "id": "d",
+                  "text": "The rubber pads will crystallize into a metal-like surface."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "According to the ideal gas law ($PV=nRT$), as the rim heats up, the air inside the tube increases in temperature ($T$), which leads to an increase in pressure ($P$), risking a blowout. Brake cables do not melt from this heat, the coefficient of friction generally drops (fade) rather than increases, and crystallization (glazing) is a separate process usually associated with disc pads or high-heat rim pads but is not the primary thermodynamic risk to the tire itself."
+            }
+          ]
+        },
+        {
+          "id": "hydraulics-pascals-law",
+          "title": "Hydraulic Systems and Pascal’s Principle",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Unlike mechanical rim brakes, hydraulic disc brakes utilize **Pascal's Principle**, which states that pressure applied to a confined fluid is transmitted undiminished in all directions. This allows for a significant mechanical advantage through **force multiplication**.\n\n### The Mathematical Model\nIn a hydraulic system, the pressure ($P$) is constant throughout the fluid. We can express this as:\n$$P = \\frac{F_1}{A_1} = \\frac{F_2}{A_2}$$\n\nWhere:\n- $F_1$ is the input force at the lever (Master Cylinder).\n- $A_1$ is the area of the Master Cylinder piston.\n- $F_2$ is the output force at the caliper (Slave Pistons).\n- $A_2$ is the total area of the Slave Pistons.\n\n### Worked Example: Force Multiplication\nConsider a hydraulic brake system where the rider applies a force of $60\\text{ N}$ to a master cylinder with an area of $120\\text{ mm}^2$. The caliper contains two pistons, each with an area of $360\\text{ mm}^2$.\n\n1. **Calculate the System Pressure ($P$):**\n   $$P = \\frac{F_1}{A_1} = \\frac{60\\text{ N}}{120\\text{ mm}^2} = 0.5\\text{ N/mm}^2$$\n\n2. **Calculate the Total Slave Piston Area ($A_2$):**\n   $$A_2 = 360\\text{ mm}^2 \\times 2 = 720\\text{ mm}^2$$\n\n3. **Calculate the Output Force ($F_2$):**\n   $$F_2 = P \\times A_2 = 0.5\\text{ N/mm}^2 \\times 720\\text{ mm}^2 = 360\\text{ N}$$\n\n**Result:** The system provides a **6:1 force multiplication ratio**, allowing the rider to exert much higher clamping forces on the rotor than would be possible through a simple mechanical cable alone."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkRGREZEIiAvPgoKICA8IS0tIEJyYWtlIFJvdG9yIChQYXJ0aWFsIHZpZXcgb2YgYSBkaXNjKSAtLT4KICA8Y2lyY2xlIGN4PSIxMDUwIiBjeT0iMzAwIiByPSIzMjAiIGZpbGw9IiNFMEUwRTAiIHN0cm9rZT0iI0IwQjBCMCIgc3Ryb2tlLXdpZHRoPSI0IiAvPgogIDxjaXJjbGUgY3g9IjEwNTAiIGN5PSIzMDAiIHI9IjI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDBEMEQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjEwLDEwIiAvPgogIAogIDwhLS0gQ2FsaXBlciBBc3NlbWJseSAtLT4KICA8cGF0aCBkPSJNIDYwMCAxNTAgTCA3MzAgMTUwIEwgNzMwIDQ1MCBMIDYwMCA0NTAgTCA2MDAgMzUwIEwgNjMwIDM1MCBMIDYzMCAyNTAgTCA2MDAgMjUwIFoiIGZpbGw9IiM5MDkwOTAiIHN0cm9rZT0iIzQwNDA0MCIgc3Ryb2tlLXdpZHRoPSIzIiAvPgogIAogIDwhLS0gSW50ZXJuYWwgRmx1aWQgQ2hhbm5lbHMgaW4gQ2FsaXBlciAtLT4KICA8cGF0aCBkPSJNIDU4MCAzMDAgTCA2NjAgMzAwIEwgNjYwIDIxMCBMIDY4MCAyMTAgTSA2NjAgMzAwIEwgNjYwIDM5MCBMIDY4MCAzOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0FERThGNCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIAogIDwhLS0gU2xhdmUgUGlzdG9ucyAtLT4KICA8IS0tIFBpc3RvbiBBIChNYXJrZXIgMykgLS0+CiAgPHJlY3QgeD0iNjcwIiB5PSIxODUiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MCIgcng9IjQiIGZpbGw9IiM2MDYwNjAiIC8+CiAgPHJlY3QgeD0iNzEwIiB5PSIxOTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzMwMzAzMCIgLz4gPCEtLSBCcmFrZSBQYWQgQSAtLT4KICAKICA8IS0tIFBpc3RvbiBCIChNYXJrZXIgNCkgLS0+CiAgPHJlY3QgeD0iNjcwIiB5PSIzNjUiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MCIgcng9IjQiIGZpbGw9IiM2MDYwNjAiIC8+CiAgPHJlY3QgeD0iNzEwIiB5PSIzNzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzMwMzAzMCIgLz4gPCEtLSBCcmFrZSBQYWQgQiAtLT4KCiAgPCEtLSBGbHVpZCBIb3NlIChNYXJrZXIgMikgLS0+CiAgPHBhdGggZD0iTSAyMDAgMjcwIFEgMzYwIDI3MCAzNjAgMzAwIFQgNTgwIDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzMzMzMzIiBzdHJva2Utd2lkdGg9IjE4IiAvPgogIDxwYXRoIGQ9Ik0gMjAwIDI3MCBRIDM2MCAyNzAgMzYwIDMwMCBUIDU4MCAzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0FERThGNCIgc3Ryb2tlLXdpZHRoPSIxMCIgLz4KCiAgPCEtLSBEaXJlY3Rpb24gQXJyb3dzIC0tPgogIDxwYXRoIGQ9Ik0gMjgwIDI3MCBMIDMwMCAyNzAiIHN0cm9rZT0iIzAwNzdCNiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgLz4KICA8cGF0aCBkPSJNIDQ1MCAzMDUgTCA0NzAgMzA1IiBzdHJva2U9IiMwMDc3QjYiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiIC8+CiAgPHBhdGggZD0iTSA2NjAgMjUwIEwgNjYwIDIzMCIgc3Ryb2tlPSIjMDA3N0I2IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIiAvPgogIDxwYXRoIGQ9Ik0gNjYwIDM1MCBMIDY2MCAzNzAiIHN0cm9rZT0iIzAwNzdCNiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgLz4KICAKICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjUiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI0IiBtYXJrZXJIZWlnaHQ9IjQiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6IiBmaWxsPSIjMDA3N0I2IiAvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIE1hc3RlciBDeWxpbmRlciAmIExldmVyIChNYXJrZXIgMSkgLS0+CiAgPHJlY3QgeD0iNzAiIHk9IjI0NSIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI1MCIgcng9IjUiIGZpbGw9IiM1MDUwNTAiIC8+CiAgPHJlY3QgeD0iODAiIHk9IjI1NSIgd2lkdGg9IjExMCIgaGVpZ2h0PSIzMCIgcng9IjIiIGZpbGw9IiNBREU4RjQiIC8+IDwhLS0gRmx1aWQgcmVzZXJ2b2lyIC0tPgogIAogIDwhLS0gTGV2ZXIgUGl2b3QgYW5kIEhhbmRsZSAtLT4KICA8Y2lyY2xlIGN4PSI3MCIgY3k9IjI3MCIgcj0iOCIgZmlsbD0iIzMwMzAzMCIgLz4KICA8cGF0aCBkPSJNIDcwIDI3MCBMIDMwIDE4MCBRIDIwIDE3MCAzMCAxNjAgTCA1MCAxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMwMzAzMCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0gNzAgMjcwIEwgMzAgMzYwIFEgMjAgMzcwIDMwIDM4MCBMIDUwIDM3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzAzMDMwIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CgogIDwhLS0gTnVtYmVyZWQgTWFya2VycyAtLT4KICA8IS0tIDE6IE1hc3RlciBDeWxpbmRlciAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIyNzAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMTIwIiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCI+MTwvdGV4dD4KCiAgPCEtLSAyOiBIb3NlIC0tPgogIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIzNjAiIHk9IjMwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj4yPC90ZXh0PgoKICA8IS0tIDM6IFNsYXZlIFBpc3RvbiBBIC0tPgogIDxjaXJjbGUgY3g9IjY4MCIgY3k9IjIxMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2ODAiIHk9IjIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj4zPC90ZXh0PgoKICA8IS0tIDQ6IFNsYXZlIFBpc3RvbiBCIC0tPgogIDxjaXJjbGUgY3g9IjY4MCIgY3k9IjM5MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2ODAiIHk9IjM5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj40PC90ZXh0PgoKICA8IS0tIDU6IEJyYWtlIFJvdG9yIC0tPgogIDxjaXJjbGUgY3g9Ijc2MCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI3NjAiIHk9IjMwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj41PC90ZXh0Pgo8L3N2Zz4=",
+              "instruction": "Label the components of the hydraulic brake system and the direction of fluid transmission.",
+              "targets": [
+                {
+                  "id": "master_cylinder",
+                  "x_pct": 15.0,
+                  "y_pct": 45.0,
+                  "correct_label": "Master Cylinder (Lever)"
+                },
+                {
+                  "id": "hydraulic_hose",
+                  "x_pct": 45.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Incompressible Fluid Hose"
+                },
+                {
+                  "id": "slave_piston_a",
+                  "x_pct": 85.0,
+                  "y_pct": 35.0,
+                  "correct_label": "Slave Piston A"
+                },
+                {
+                  "id": "slave_piston_b",
+                  "x_pct": 85.0,
+                  "y_pct": 65.0,
+                  "correct_label": "Slave Piston B"
+                },
+                {
+                  "id": "rotor",
+                  "x_pct": 95.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Brake Rotor"
+                }
+              ],
+              "word_bank": [
+                "Master Cylinder (Lever)",
+                "Incompressible Fluid Hose",
+                "Slave Piston A",
+                "Slave Piston B",
+                "Brake Rotor",
+                "Brake Cable",
+                "Mechanical Caliper Arm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "diagnosis-and-contamination",
+          "title": "Diagnosing Power Loss and Contamination",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "When your brakes stop performing as expected, the issue is often physical rather than mechanical. Two of the most common culprits are glazing and contamination. Glazing occurs when the brake pads are subjected to extreme heat over a short period. This causes the pad material to essentially crystallize, forming a smooth, mirror like sheen on the surface. You will notice a distinct drop in stopping power accompanied by a high pitched squeal. To fix this, you often have to remove the pads and sand them down to reveal fresh, porous material. Contamination is even more insidious. Even a microscopic amount of oil, grease, or even the natural oils from your skin can ruin the friction surface of a disc rotor or pad. You can often diagnose this by looking for rainbow streaks on the rotor surface or by a sudden, total loss of initial bite. In some cases, you can clean rotors with isopropyl alcohol, but contaminated pads usually act like sponges, soaking up the oil into their core. For safety, contaminated resin pads should almost always be replaced rather than cleaned. Another diagnostic indicator is the feel of the lever. If the lever feels spongy, it usually indicates air in the hydraulic line, which is compressible, unlike the brake fluid. However, if the power is simply low but the lever is firm, you are likely looking at a friction problem like glazing or contamination. Remember, disc rotors can reach temperatures exceeding four hundred degrees celsius on long descents, so always allow them to cool before performing a visual inspection or attempting any roadside maintenance.",
+              "audio_path": null,
+              "transcript": "When your brakes stop performing as expected, the issue is often physical rather than mechanical. Two of the most common culprits are glazing and contamination. Glazing occurs when the brake pads are subjected to extreme heat over a short period. This causes the pad material to essentially crystallize, forming a smooth, mirror like sheen on the surface. You will notice a distinct drop in stopping power accompanied by a high pitched squeal. To fix this, you often have to remove the pads and sand them down to reveal fresh, porous material. Contamination is even more insidious. Even a microscopic amount of oil, grease, or even the natural oils from your skin can ruin the friction surface of a disc rotor or pad. You can often diagnose this by looking for rainbow streaks on the rotor surface or by a sudden, total loss of initial bite. In some cases, you can clean rotors with isopropyl alcohol, but contaminated pads usually act like sponges, soaking up the oil into their core. For safety, contaminated resin pads should almost always be replaced rather than cleaned. Another diagnostic indicator is the feel of the lever. If the lever feels spongy, it usually indicates air in the hydraulic line, which is compressible, unlike the brake fluid. However, if the power is simply low but the lever is firm, you are likely looking at a friction problem like glazing or contamination. Remember, disc rotors can reach temperatures exceeding four hundred degrees celsius on long descents, so always allow them to cool before performing a visual inspection or attempting any roadside maintenance."
+            },
+            {
+              "type": "mcq",
+              "question": "Which visual cue specifically indicates contamination rather than glazing?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A 'mirror' sheen on the brake pad surface."
+                },
+                {
+                  "id": "b",
+                  "text": "Rainbow-colored streaks on the rotor."
+                },
+                {
+                  "id": "c",
+                  "text": "A high-pitched squeal during braking."
+                },
+                {
+                  "id": "d",
+                  "text": "Crystallization of the friction material."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Rainbow streaks on the rotor are a classic sign of oil or grease contamination. A mirror sheen, high-pitched squeal, and crystallization are all characteristic symptoms of glazing caused by high heat."
+            }
+          ]
+        },
+        {
+          "id": "emergency-maintenance",
+          "title": "Emergency Pad Replacement and Centering",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Performing roadside repairs requires a systematic approach to ensure safety and function. Two critical skills are pad replacement and caliper centering.\n\n### 1. Disc Pad Replacement\nIf your pads are worn or contaminated, follow these steps:\n1. **Remove the Wheel:** This exposes the caliper interior.\n2. **Remove the Pin:** Unscrew the safety pin or straighten the cotter pin that holds the pads in place.\n3. **Reset Pistons:** Use a clean, flat tool (like a plastic tire lever) to push the pistons back into their housings. This creates space for the new, thicker pads.\n4. **Install New Pads:** Slide the new pads in, replace the pin, and reinstall the wheel.\n\n**CRITICAL WARNING:** Never pull the brake lever while the pads or rotor are removed. This will cause the pistons to over-extend, potentially leaking fluid or becoming stuck.\n\n### 2. Caliper Centering\nRubbing brakes waste energy and cause heat buildup. Use these methods to center your calipers:\n\n- **The Squeeze Method (Disc):** Loosen the two mounting bolts on the caliper. Squeeze the brake lever firmly and hold it. While holding the lever, tighten the mounting bolts. This uses the rotor to center the caliper pistons.\n- **Centering Screw (Rim):** Most rim brakes have a small $2\\text{mm}$ or $3\\text{mm}$ hex screw on one of the caliper arms. Turning this screw adjusts the spring tension, moving the pads closer to or further from the rim until they are equidistant."
+            }
+          ]
+        },
+        {
+          "id": "wheel-integrity-tension",
+          "title": "Wheel Integrity and the Tensioned Structure",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "A bicycle wheel is one of the most efficient structures in engineering, but it is often misunderstood. We tend to think of the hub sitting on the spokes at the bottom of the wheel, but it is actually a pre stressed structure. The hub effectively hangs from the upper spokes. As you ride, the spokes at the top of the wheel increase slightly in tension while the spokes at the bottom, near the contact patch with the ground, experience a decrease in tension. This cycle of loading and unloading is why spoke quality and uniform tension are so critical. A standard rear drive side spoke is typically tensioned to between one hundred and ten and one hundred and thirty kilograms force. If that tension drops below sixty kilograms force, the spoke is at high risk of fatigue failure because the unloading cycle becomes too extreme. When a wheel develops a lateral run out, or a wobble, it is usually because one or more spokes have lost tension or because a high impact event has physically deformed the rim. To fix this at the roadside, you use the brake pads as a visual guide. By spinning the wheel and watching where the rim hits the pad, you can identify the high spot. The rule for correction is simple but requires precision: to move the rim to the right, you must either tighten the spokes attached to the right side of the hub or loosen the spokes attached to the left side. We always work in quarter turn increments. Over correcting leads to a hop in the wheel, known as radial run out, which is much harder to fix than a simple lateral wobble. If a spoke actually snaps, the wheel will immediately pull toward the opposite side. Your priority then is to remove the broken spoke or wrap it around its neighbor so it does not catch in your frame or derailleur, potentially causing a crash.",
+              "audio_path": null,
+              "transcript": "A bicycle wheel is one of the most efficient structures in engineering, but it is often misunderstood. We tend to think of the hub sitting on the spokes at the bottom of the wheel, but it is actually a pre stressed structure. The hub effectively hangs from the upper spokes. As you ride, the spokes at the top of the wheel increase slightly in tension while the spokes at the bottom, near the contact patch with the ground, experience a decrease in tension. This cycle of loading and unloading is why spoke quality and uniform tension are so critical. A standard rear drive side spoke is typically tensioned to between one hundred and ten and one hundred and thirty kilograms force. If that tension drops below sixty kilograms force, the spoke is at high risk of fatigue failure because the unloading cycle becomes too extreme. When a wheel develops a lateral run out, or a wobble, it is usually because one or more spokes have lost tension or because a high impact event has physically deformed the rim. To fix this at the roadside, you use the brake pads as a visual guide. By spinning the wheel and watching where the rim hits the pad, you can identify the high spot. The rule for correction is simple but requires precision: to move the rim to the right, you must either tighten the spokes attached to the right side of the hub or loosen the spokes attached to the left side. We always work in quarter turn increments. Over correcting leads to a hop in the wheel, known as radial run out, which is much harder to fix than a simple lateral wobble. If a spoke actually snaps, the wheel will immediately pull toward the opposite side. Your priority then is to remove the broken spoke or wrap it around its neighbor so it does not catch in your frame or derailleur, potentially causing a crash."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmRmZGZkIiAvPgogIAogIDwhLS0gR3JvdW5kIC0tPgogIDxsaW5lIHgxPSIxMDAiIHkxPSI1ODUiIHgyPSI3MDAiIHkyPSI1ODUiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSI0IiAvPgogIDxyZWN0IHg9IjEwMCIgeT0iNTg1IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjZjBmMGYwIiAvPgoKICA8IS0tIFRpcmUgYW5kIFJpbSAtLT4KICA8IS0tIE1haW4gc2hhcGUgaW5jbHVkaW5nIHNsaWdodCBjb21wcmVzc2lvbiBhdCB0aGUgYm90dG9tIC0tPgogIDxwYXRoIGQ9Ik0gNDAwLDMwIEEgMjcwLDI3MCAwIDEsMSAzOTkuOSwzMCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMjUiIC8+IDwhLS0gT3V0ZXIgVGlyZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQUFBIiBzdHJva2Utd2lkdGg9IjEyIiAvPiA8IS0tIFJpbSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjI1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc3IiBzdHJva2Utd2lkdGg9IjEiIC8+IDwhLS0gSW5uZXIgcmltIGVkZ2UgLS0+CgogIDwhLS0gSHViIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iNDUiIGZpbGw9IiM1NTUiIC8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIzOCIgZmlsbD0iIzg4OCIgLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjEwIiBmaWxsPSIjMzMzIiAvPgoKICA8IS0tIFNwb2tlczogVXBwZXIgKEluY3JlYXNlZCBUZW5zaW9uKSAtLT4KICA8ZyBzdHJva2U9IiM2NjYiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8bGluZSB4MT0iNDAwIiB5MT0iMjYyIiB4Mj0iNDAwIiB5Mj0iNDAiIC8+IDwhLS0gVG9wIHNwb2tlIC0tPgogICAgPGxpbmUgeDE9IjQyOCIgeTE9IjI3MCIgeDI9IjUyMCIgeTI9IjcwIiAvPgogICAgPGxpbmUgeDE9IjM3MiIgeTE9IjI3MCIgeDI9IjI4MCIgeTI9IjcwIiAvPgogICAgPGxpbmUgeDE9IjQzOCIgeTE9IjI4NSIgeDI9IjY1MCIgeTI9IjIwMCIgLz4KICAgIDxsaW5lIHgxPSIzNjIiIHkxPSIyODUiIHgyPSIxNTAiIHkyPSIyMDAiIC8+CiAgICA8IS0tIERpYWdvbmFsIGNyb3NzIHBhdHRlcm4gZm9yIHJlYWxpc20gLS0+CiAgICA8bGluZSB4MT0iNDEwIiB5MT0iMjY1IiB4Mj0iNDYwIiB5Mj0iNDUiIC8+CiAgICA8bGluZSB4MT0iMzkwIiB5MT0iMjY1IiB4Mj0iMzQwIiB5Mj0iNDUiIC8+CiAgPC9nPgoKICA8IS0tIFNwb2tlczogTG93ZXIgKERlLXRlbnNpb25pbmcgLyBTbGFja2VuZWQpIC0tPgogIDxnIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSIxLjUiPgogICAgPCEtLSBVc2luZyBzbGlnaHRseSB0aGlubmVyIGxpbmVzIG9yIHN1YnRsZSB3YXZ5IHBhdHRlcm5zIHRvIGltcGx5IHNsYWNrIC0tPgogICAgPGxpbmUgeDE9IjQwMCIgeTE9IjMzOCIgeDI9IjQwMCIgeTI9IjU2MCIgLz4gPCEtLSBCb3R0b20gc3Bva2UgLS0+CiAgICA8bGluZSB4MT0iNDI4IiB5MT0iMzMwIiB4Mj0iNTIwIiB5Mj0iNTMwIiAvPgogICAgPGxpbmUgeDE9IjM3MiIgeTE9IjMzMCIgeDI9IjI4MCIgeTI9IjUzMCIgLz4KICAgIDxsaW5lIHgxPSI0MzgiIHkxPSIzMTUiIHgyPSI2NTAiIHkyPSI0MDAiIC8+CiAgICA8bGluZSB4MT0iMzYyIiB5MT0iMzE1IiB4Mj0iMTUwIiB5Mj0iNDAwIiAvPgogIDwvZz4KCiAgPCEtLSBMb2FkIFZlY3RvciBBcnJvdyAtLT4KICA8bGluZSB4MT0iNDAwIiB5MT0iMTgwIiB4Mj0iNDAwIiB5Mj0iMjkwIiBzdHJva2U9IiNDMDAiIHN0cm9rZS13aWR0aD0iNiIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3doZWFkIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iMCIgcmVmWT0iMy41IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAgMCwgMTAgMy41LCAwIDciIGZpbGw9IiNDMDAiIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CgogIDwhLS0gTWFya2VycyAtLT4KICA8IS0tIE1hcmtlciAxOiBIdWIgKFN1c3BlbmRlZCkgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzA1IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IFVwcGVyIFNwb2tlcyAoSW5jcmVhc2VkIFRlbnNpb24pIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEyNSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBMb3dlciBTcG9rZXMgKERlLXRlbnNpb25pbmcpIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjQ4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjQ4NSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0PgoKICA8IS0tIE1hcmtlciA0OiBSaW0gKFByZS1zdHJlc3NlZCkgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIzNSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0Pgo8L3N2Zz4=",
+              "instruction": "Identify the structural components and the behavior of tension in a loaded wheel.",
+              "targets": [
+                {
+                  "id": "hub_load",
+                  "x_pct": 50.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Hub (Suspended)"
+                },
+                {
+                  "id": "upper_spokes",
+                  "x_pct": 50.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Upper Spokes (Increased Tension)"
+                },
+                {
+                  "id": "lower_spokes",
+                  "x_pct": 50.0,
+                  "y_pct": 80.0,
+                  "correct_label": "Lower Spokes (De-tensioning)"
+                },
+                {
+                  "id": "rim_structure",
+                  "x_pct": 50.0,
+                  "y_pct": 5.0,
+                  "correct_label": "Rim (Pre-stressed)"
+                }
+              ],
+              "word_bank": [
+                "Hub (Suspended)",
+                "Upper Spokes (Increased Tension)",
+                "Lower Spokes (De-tensioning)",
+                "Rim (Pre-stressed)",
+                "Compression Pillar",
+                "Hydraulic Slave"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hubs-and-loads",
+          "title": "Hub Bearings and Structural Loads",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Beyond the spokes, the hub itself is the heart of the wheel's rotation. Maintaining the hub is vital for both speed and safety.\n\n### Mechanical Play Diagnosis\nYou can detect issues in the hub bearings by holding the bike frame and attempting to rock the wheel laterally (side-to-side). \n- **The Sensation:** A 'clunking' or 'knocking' feeling indicates play in the bearings.\n- **Cup-and-Cone Hubs:** These are adjustable. They use loose ball bearings and require specialized **cone wrenches** to eliminate play while ensuring the wheel still spins freely. \n- **Cartridge Bearings:** These are sealed units. If you detect play in a cartridge hub, the bearing is usually worn out and must be replaced entirely; it cannot be adjusted.\n\n### Structural Load Limits\nA well-built wheel is incredibly strong in the vertical plane, often supporting over $400\\text{ kg}$ of load. However, wheels are vulnerable to **lateral loads**. \n- **Taco-ing:** This occurs when a side-impact or extreme lateral force exceeds the rim's structural stability, causing it to fold into a figure-eight shape.\n- **The 'Stomp Method':** In extreme roadside emergencies (common in bike-packing), a tacoed wheel can sometimes be partially straightened by placing the high spots of the rim on the ground and applying body weight to 'pop' the rim back toward its original circular shape. This is a last-resort measure to make the bike rideable to the nearest repair facility."
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "If you detect 'play' in a sealed cartridge bearing hub during a roadside check, what is the most likely course of action?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Tighten the cone nuts with a cone wrench."
+                    },
+                    {
+                      "id": "b",
+                      "text": "The bearing is 'shot' and will eventually require replacement."
+                    },
+                    {
+                      "id": "c",
+                      "text": "Loosen the spokes to relieve pressure on the hub."
+                    },
+                    {
+                      "id": "d",
+                      "text": "Apply more grease to the outside of the seal."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Sealed cartridge bearings are not adjustable. Play in these units indicates the internal races or balls are worn, requiring a full replacement of the cartridge. Cup-and-cone bearings are the ones that can be adjusted with cone wrenches."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Which rule should be followed when performing roadside truing to avoid creating a 'hop' in the rim?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Always tighten spokes by at least two full turns."
+                    },
+                    {
+                      "id": "b",
+                      "text": "Only adjust spokes on the non-drive side."
+                    },
+                    {
+                      "id": "c",
+                      "text": "The Quarter-Turn Rule: work in small, incremental adjustments."
+                    },
+                    {
+                      "id": "d",
+                      "text": "Completely loosen the opposite spoke before tightening the high spot."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "The 'Quarter-Turn Rule' ensures that changes to the rim's lateral position are gradual and do not significantly alter the radial roundness (causing a hop) or create uneven tension."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "case-study-analysis",
+          "title": "Case Study: Structural Failure on the GDMBR",
+          "blocks": [
+            {
+              "type": "essay",
+              "prompt": "Evaluate a scenario where a rider on the Great Divide Mountain Bike Route (GDMBR) experiences a 'tacoed' front wheel after hitting a rut with a heavy front load. Explain the structural reason for this failure and outline the 'stomp method' recovery process, including why uniform tension must still be addressed afterward.",
+              "min_words": 150,
+              "max_words": 400,
+              "rubric": "1. Identification of lateral load failure/instability (25 points). 2. Accurate description of the stomp method (25 points). 3. Explanation of why body-weight correction is only a temporary fix (25 points). 4. Discussion of the importance of returning to uniform spoke tension for long-term integrity (25 points)."
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Braking and Wheel Diagnostics Mastery Quiz",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "A hydraulic system has a master cylinder area of $100\\text{ mm}^2$ and total slave piston area of $1000\\text{ mm}^2$. If $40\\text{ N}$ of force is applied at the lever, what is the output force at the pads?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4\\text{ N}$"
+              },
+              {
+                "id": "b",
+                "text": "$40\\text{ N}$"
+              },
+              {
+                "id": "c",
+                "text": "$400\\text{ N}$"
+              },
+              {
+                "id": "d",
+                "text": "$1000\\text{ N}$"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Pressure $P = F/A = 40/100 = 0.4\\text{ N/mm}^2$. Output force $F_2 = P \\times A_2 = 0.4 \\times 1000 = 400\\text{ N}$."
+          },
+          {
+            "type": "mcq",
+            "question": "What happens to a wheel's spoke tension as the hub is loaded by a rider's weight?",
+            "options": [
+              {
+                "id": "a",
+                "text": "All spokes increase in tension equally."
+              },
+              {
+                "id": "b",
+                "text": "Upper spokes increase in tension; lower spokes decrease in tension."
+              },
+              {
+                "id": "c",
+                "text": "Upper spokes decrease in tension; lower spokes increase in tension."
+              },
+              {
+                "id": "d",
+                "text": "Tension remains static because the rim is a rigid body."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "In a pre-stressed bicycle wheel, the hub 'hangs' from the upper spokes, increasing their tension, while the spokes at the bottom experience a decrease in tension (de-tensioning) as they approach the ground contact patch."
+          },
+          {
+            "type": "mcq",
+            "question": "If a rim is rubbing against the LEFT brake pad, which adjustment will pull the rim back to the center?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Loosen spokes attached to the right hub flange."
+              },
+              {
+                "id": "b",
+                "text": "Tighten spokes attached to the right hub flange."
+              },
+              {
+                "id": "c",
+                "text": "Tighten spokes attached to the left hub flange."
+              },
+              {
+                "id": "d",
+                "text": "Loosen all drive-side spokes."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "To move the rim toward the right, you must increase the tension on the right-side spokes to pull the rim in that direction."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the primary cause of 'brake fade' in rim brakes during long descents?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The coefficient of friction dropping due to water lubricant."
+              },
+              {
+                "id": "b",
+                "text": "The cable stretching under the influence of cold weather."
+              },
+              {
+                "id": "c",
+                "text": "Excessive heat reducing the friction efficiency of the pad-rim interface."
+              },
+              {
+                "id": "d",
+                "text": "Air entering the master cylinder."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Brake fade refers to the loss of stopping power caused by high temperatures at the friction surface, common during long descents."
+          },
+          {
+            "type": "mcq",
+            "question": "At what spoke tension level does a rear drive-side spoke become highly susceptible to fatigue failure?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Above $150\\text{ kgf}$"
+              },
+              {
+                "id": "b",
+                "text": "Between $110\\text{ and }130\\text{ kgf}$"
+              },
+              {
+                "id": "c",
+                "text": "Below $60\\text{ kgf}$"
+              },
+              {
+                "id": "d",
+                "text": "Exactly $0\\text{ kgf}$ only"
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Fatigue failure is most common when tension drops significantly (below $60\\text{ kgf}$), as the 'unloading' cycle becomes too extreme, stressing the spoke elbow."
+          },
+          {
+            "type": "mcq",
+            "question": "Why is 'Modulation' typically superior in hydraulic disc brakes compared to mechanical rim brakes?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cables are more efficient than fluids at transmitting power."
+              },
+              {
+                "id": "b",
+                "text": "The compressibility of hydraulic fluid allows for more 'give'."
+              },
+              {
+                "id": "c",
+                "text": "Incompressibility of fluid and reduced internal friction allow for precise force control."
+              },
+              {
+                "id": "d",
+                "text": "Steel rotors are softer than aluminum rims."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Hydraulics offer better modulation because fluid is nearly incompressible and the system lacks the friction and stretch found in steel cables and housing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "emergency-repairs-and-expedition-load",
+      "title": "Advanced Roadside Diagnostics and Load Mechanics",
+      "week": 3,
+      "learning_objectives": [
+        "Execute emergency field repairs including tire booting, tube patching, and using a chain breaker to bypass broken links",
+        "Analyze the physics of center of gravity and torque distribution when loading panniers and frame bags for long-distance travel",
+        "Troubleshoot bottom bracket and headset play using portable torque-calibrated tools to maintain frame alignment",
+        "Synthesize a customized repair kit by prioritizing tools based on the failure probability of specific mechanical components"
+      ],
+      "segments": [
+        {
+          "id": "field-repairs-tire-tube",
+          "title": "Emergency Field Repairs: Tires and Tubes",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "When you are hundreds of miles from a bike shop, a tire failure is more than an inconvenience; it is a mechanical stoppage that requires immediate intervention. We differentiate between a puncture, which can be fixed with a simple patch, and a slash or cut in the tire casing. If the casing of the tire is compromised by a cut larger than three millimeters, a standard inner tube will herniate through that gap under pressure. Think of it like a hernia in a biological system; the internal pressure pushes the tube out through the breach until it makes contact with the road or sharp edges, causing an immediate second blowout. To prevent this, we use what is called a boot. A boot is a structural reinforcement that sits between the tube and the tire wall. While professional adhesive boots are the gold standard, in a true emergency, you can use improvised materials that possess high tensile strength but very little stretch. A classic example is a currency note. Because many modern banknotes are infused with polymer fibers, they resist the tensile stress applied by the high pressure tube and provide a temporary structural bridge across the slash. Another excellent option is a Tyvek shipping envelope or even a piece of robust denier plastic. Beyond the tire, we must address the chemical reality of tube patching. Most riders use sticker patches for convenience, but for expedition loading, we require the molecular bond of vulcanization. This is not a glue based process in the traditional sense. Instead, it is a chemical reaction where a polyisoprene solvent dissolves the outer layer of the butyl rubber. When the catalyst in the patch meets this dissolved surface, the two pieces of rubber fuse into one continuous material. The most common mistake made in the field is impatience. You must allow the fluid to flash off, which means waiting for the solvent to evaporate until the surface looks matte rather than shiny. If you apply the patch while the fluid is still wet, you trap the solvent and prevent the chemical bond from forming, leading to a patch that will inevitably peel under the high heat generated by long descents.",
+              "audio_path": null,
+              "transcript": "When you are hundreds of miles from a bike shop, a tire failure is more than an inconvenience; it is a mechanical stoppage that requires immediate intervention. We differentiate between a puncture, which can be fixed with a simple patch, and a slash or cut in the tire casing. If the casing of the tire is compromised by a cut larger than three millimeters, a standard inner tube will herniate through that gap under pressure. Think of it like a hernia in a biological system; the internal pressure pushes the tube out through the breach until it makes contact with the road or sharp edges, causing an immediate second blowout. To prevent this, we use what is called a boot. A boot is a structural reinforcement that sits between the tube and the tire wall. While professional adhesive boots are the gold standard, in a true emergency, you can use improvised materials that possess high tensile strength but very little stretch. A classic example is a currency note. Because many modern banknotes are infused with polymer fibers, they resist the tensile stress applied by the high pressure tube and provide a temporary structural bridge across the slash. Another excellent option is a Tyvek shipping envelope or even a piece of robust denier plastic. Beyond the tire, we must address the chemical reality of tube patching. Most riders use sticker patches for convenience, but for expedition loading, we require the molecular bond of vulcanization. This is not a glue based process in the traditional sense. Instead, it is a chemical reaction where a polyisoprene solvent dissolves the outer layer of the butyl rubber. When the catalyst in the patch meets this dissolved surface, the two pieces of rubber fuse into one continuous material. The most common mistake made in the field is impatience. You must allow the fluid to flash off, which means waiting for the solvent to evaporate until the surface looks matte rather than shiny. If you apply the patch while the fluid is still wet, you trap the solvent and prevent the chemical bond from forming, leading to a patch that will inevitably peel under the high heat generated by long descents."
+            },
+            {
+              "type": "text",
+              "content": "## The Chemistry of Vulcanization\n\nUnlike an adhesive bond (like a sticker), **chemical vulcanization** creates a cold-fusion bond between the patch and the inner tube. \n\n### The Process Steps:\n1. **Abrasion:** Use sandpaper or a metal grater to roughen the surface of the tube. This increases the surface area and removes the mold-release agents (waxy coating) from the manufacturing process.\n2. **Solvent Application:** Apply the polyisoprene fluid thinly. \n3. **Flash-off:** Wait 2–3 minutes. The fluid must evaporate until it reaches a **matte finish**. This is critical; the solvent's job is to prep the rubber, not to act as a glue.\n4. **Application:** Press the patch firmly from the center outward to exclude air bubbles.\n\n### Critical Failure Point: Heat\nUnder heavy expedition loads, friction from braking can raise rim temperatures above $150^\\circ\\text{C}$. \n- **Glueless patches:** Often fail as the heat softens the adhesive.\n- **Vulcanized patches:** Remain stable because they are chemically identical to the surrounding tube."
+            },
+            {
+              "type": "mcq",
+              "question": "What is the primary reason for allowing the vulcanizing fluid to 'flash off' before applying the patch?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "To allow the fluid to reach a higher temperature via friction."
+                },
+                {
+                  "id": "b",
+                  "text": "To ensure the solvent evaporates so the chemical catalyst can fuse the rubber layers."
+                },
+                {
+                  "id": "c",
+                  "text": "To increase the tackiness of the adhesive so the patch sticks immediately."
+                },
+                {
+                  "id": "d",
+                  "text": "To prevent the patch from sliding during the first 10 miles of riding."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Option b is correct because the fluid is a solvent that must evaporate (flash off) to prepare the surface for the chemical fusion; trapped liquid solvent prevents the molecular bond. Option a is incorrect because temperature change is not the goal of flashing off. Option c is incorrect because vulcanization is not a standard adhesive/glue process. Option d is incorrect because the bond should be permanent before the tube is even reinstalled."
+            }
+          ]
+        },
+        {
+          "id": "chain-bypassing-mechanics",
+          "title": "Drivetrain Emergencies: Chain Bypassing",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Converting to Single-Speed\n\nWhen a rear derailleur is snapped or a derailleur hanger is broken beyond repair, you must bypass the derailleur to remain mobile. This involves shortening the chain using a **chain breaker** and creating a direct link between a front chainring and a single rear cog.\n\n### The Straight Chainline Rule\nBecause there is no longer a derailleur cage to provide tension or guide the chain, any lateral misalignment will cause the chain to 'walk' off the teeth under torque. \n\n**Mechanical Steps:**\n1. Use the chain tool to drive out a rivet and remove the damaged derailleur.\n2. Select a rear cog that aligns horizontally with the chosen front chainring.\n3. Wrap the chain around the chosen pair and identify the shortest length that allows the chain to connect.\n4. **Important:** Aim for a cog that provides a moderate 'limp-home' gear ratio (e.g., 34/18 or 34/20) to avoid excessive torque on the single-speed setup."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmNmY2ZjIiAvPgoKICA8IS0tIEJpY3ljbGUgRnJhbWUgRWxlbWVudHMgKFNpbXBsaWZpZWQpIC0tPgogIDxwYXRoIGQ9Ik0gMTYwIDMwMCBMIDQwMCAxMDAgTCA2NDAgMjcwIEwgMTYwIDMwMCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNiZGMzYzciIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4gPCEtLSBUcmlhbmdsZSAtLT4KICA8bGluZSB4MT0iNDAwIiB5MT0iMTAwIiB4Mj0iMzgwIiB5Mj0iNDAiIHN0cm9rZT0iI2JkYzNjNyIgc3Ryb2tlLXdpZHRoPSI4IiAvPiA8IS0tIFNlYXQgcG9zdCAtLT4KICA8bGluZSB4MT0iMTYwIiB5MT0iMzAwIiB4Mj0iNjQwIiB5Mj0iMjcwIiBzdHJva2U9IiNiZGMzYzciIHN0cm9rZS13aWR0aD0iOCIgLz4gPCEtLSBDaGFpbnN0YXkgLS0+CiAgCiAgPCEtLSBSZWFyIENhc3NldHRlIChNdWx0aXBsZSBjb2dzKSAtLT4KICA8Y2lyY2xlIGN4PSI2NDAiIGN5PSIyNzAiIHI9IjUwIiBmaWxsPSIjOTVhNWE2IiAvPgogIDxjaXJjbGUgY3g9IjY0MCIgY3k9IjI3MCIgcj0iNDIiIGZpbGw9IiM3ZjhjOGQiIC8+CiAgPGNpcmNsZSBjeD0iNjQwIiBjeT0iMjcwIiByPSIzNCIgZmlsbD0iIzk1YTVhNiIgLz4KICA8Y2lyY2xlIGN4PSI2NDAiIGN5PSIyNzAiIHI9IjI2IiBmaWxsPSIjN2Y4YzhkIiAvPgoKICA8IS0tIEZyb250IENoYWlucmluZyAtLT4KICA8Y2lyY2xlIGN4PSIxNjAiIGN5PSIzMDAiIHI9Ijg1IiBmaWxsPSIjMzQ0OTVlIiAvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjMwMCIgcj0iNzUiIGZpbGw9IiMyYzNlNTAiIC8+CiAgPHBhdGggZD0iTSAxNjAgMjE1IEwgMTcwIDM4NSBNIDc1IDMwMCBMIDI0NSAzMDAiIHN0cm9rZT0iIzVkNmQ3ZSIgc3Ryb2tlLXdpZHRoPSIxMCIgLz4gPCEtLSBDcmFuayBBcm0gZGV0YWlsIC0tPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjMwMCIgcj0iMTUiIGZpbGw9IiNiZGMzYzciIC8+CgogIDwhLS0gQnlwYXNzZWQgRGVyYWlsbGV1ciAoQnJva2VuL0RhbmdsaW5nKSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NjAsIDQ1MCkgcm90YXRlKDE1KSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTUiIGhlaWdodD0iNDAiIGZpbGw9IiM1NTUiIHJ4PSIyIiAvPiA8IS0tIEJvZHkgLS0+CiAgICA8Y2lyY2xlIGN4PSI3IiBjeT0iNDAiIHI9IjEyIiBmaWxsPSIjNzc3IiBzdHJva2U9IiMzMzMiIC8+IDwhLS0gUHVsbGV5IDEgLS0+CiAgICA8cmVjdCB4PSIyIiB5PSI0MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjNTU1IiAvPiA8IS0tIENhZ2UgLS0+CiAgICA8Y2lyY2xlIGN4PSI3IiBjeT0iODAiIHI9IjEyIiBmaWxsPSIjNzc3IiBzdHJva2U9IiMzMzMiIC8+IDwhLS0gUHVsbGV5IDIgLS0+CiAgICA8IS0tIEJyb2tlbiBDYWJsZSAtLT4KICAgIDxwYXRoIGQ9Ik0gNSAtMTAgUSAyMCAtMzAgNDAgLTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZjhjOGQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCIgLz4KICA8L2c+CgogIDwhLS0gU2luZ2xlLVNwZWVkIENoYWluIEJ5cGFzcyBQYXRoIC0tPgogIDwhLS0gVG9wIHJ1bjogZnJvbSB0b3Agb2YgY2hhaW5yaW5nIHRvIHRvcCBvZiBjb2cgLS0+CiAgPHBhdGggZD0iTSAxNjAgMjE1IEwgNjQwIDIzNiIgc3Ryb2tlPSIjMjIyIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CiAgPCEtLSBCb3R0b20gcnVuOiBmcm9tIGJvdHRvbSBvZiBjb2cgdG8gYm90dG9tIG9mIGNoYWlucmluZyAoc2hvcnRlbmVkLCB0aWdodCkgLS0+CiAgPHBhdGggZD0iTSA2NDAgMzA0IEwgMTYwIDM4NSIgc3Ryb2tlPSIjMjIyIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CiAgPCEtLSBDaGFpbiB3cmFwIG9uIGZyb250IHJpbmcgLS0+CiAgPHBhdGggZD0iTSAxNjAgMjE1IEEgODUgODUgMCAwIDAgMTYwIDM4NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjIyIiBzdHJva2Utd2lkdGg9IjEwIiAvPgogIDwhLS0gQ2hhaW4gd3JhcCBvbiByZWFyIGNvZyAoTWFya2VyIDIncyBjb2cpIC0tPgogIDxwYXRoIGQ9Ik0gNjQwIDIzNiBBIDM0IDM0IDAgMCAxIDY0MCAzMDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSIxMCIgLz4KCiAgPCEtLSBNYXJrZXJzIC0tPgogIDwhLS0gMTogRnJvbnQgQ2hhaW5yaW5nIC0tPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIxNjAiIHk9IjMwNSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PgoKICA8IS0tIDI6IFNlbGVjdGVkIFJlYXIgQ29nIC0tPgogIDxjaXJjbGUgY3g9IjY0MCIgY3k9IjI3MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2NDAiIHk9IjI3NSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgoKICA8IS0tIDM6IFN0cmFpZ2h0IENoYWlubGluZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIyNDUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KCiAgPCEtLSA0OiBCeXBhc3NlZCBEZXJhaWxsZXVyIC0tPgogIDxjaXJjbGUgY3g9IjY4MCIgY3k9IjQ4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2ODAiIHk9IjQ4NSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0PgoKICA8IS0tIDU6IENoYWluIFRlbnNpb24gLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzYwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzY1IiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjU8L3RleHQ+Cjwvc3ZnPg==",
+              "instruction": "Label the components and mechanical alignment required for a successful single-speed bypass of a broken derailleur.",
+              "targets": [
+                {
+                  "id": "t1",
+                  "x_pct": 20.0,
+                  "y_pct": 50.0,
+                  "correct_label": "Front Chainring"
+                },
+                {
+                  "id": "t2",
+                  "x_pct": 80.0,
+                  "y_pct": 45.0,
+                  "correct_label": "Selected Rear Cog"
+                },
+                {
+                  "id": "t3",
+                  "x_pct": 50.0,
+                  "y_pct": 40.0,
+                  "correct_label": "Straight Chainline"
+                },
+                {
+                  "id": "t4",
+                  "x_pct": 85.0,
+                  "y_pct": 80.0,
+                  "correct_label": "Bypassed Derailleur"
+                },
+                {
+                  "id": "t5",
+                  "x_pct": 50.0,
+                  "y_pct": 60.0,
+                  "correct_label": "Chain Tension"
+                }
+              ],
+              "word_bank": [
+                "Front Chainring",
+                "Selected Rear Cog",
+                "Straight Chainline",
+                "Bypassed Derailleur",
+                "Chain Tension",
+                "Cassette Lockring",
+                "Jockey Wheel"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "physics-of-load-distribution",
+          "title": "Physics of Load Distribution",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "The way you pack your bike fundamentally changes its handling through the physics of Center of Gravity and Torque. The Center of Gravity, or CoG, is the theoretical point where the combined mass of the bicycle, the rider, and all the gear is concentrated. If you load your heaviest gear high up, such as on top of a rear rack, you raise the Center of Gravity. This increases what we call the tipping lever. During a corner, a higher CoG makes the bike feel much more unstable because the gravitational force has a longer lever arm to pull the bike over. Conversely, keeping weight low, like in low rider panniers mounted on the fork, brings that CoG closer to the ground, stabilizing the system. Then we have the issue of distribution between the front and rear. Many riders make the mistake of putting everything in the back. This causes a significant rearward shift in the CoG. If you exceed a sixty forty rear to front weight ratio, you drastically decrease the normal force acting on the front tire. This is a primary cause of speed wobble or shimmy. This is a self sustaining oscillation where the frame begins to flex and vibrate because the front wheel lacks the downward pressure to damp out road imperfections. To combat this, we often use frame bags, which place the densest items water and tools exactly in the center of the wheel base and at the lowest point within the frame triangle. This minimizes the moment of inertia, making the bike much easier to flick through corners even when fully loaded.",
+              "audio_path": null,
+              "transcript": "The way you pack your bike fundamentally changes its handling through the physics of Center of Gravity and Torque. The Center of Gravity, or CoG, is the theoretical point where the combined mass of the bicycle, the rider, and all the gear is concentrated. If you load your heaviest gear high up, such as on top of a rear rack, you raise the Center of Gravity. This increases what we call the tipping lever. During a corner, a higher CoG makes the bike feel much more unstable because the gravitational force has a longer lever arm to pull the bike over. Conversely, keeping weight low, like in low rider panniers mounted on the fork, brings that CoG closer to the ground, stabilizing the system. Then we have the issue of distribution between the front and rear. Many riders make the mistake of putting everything in the back. This causes a significant rearward shift in the CoG. If you exceed a sixty forty rear to front weight ratio, you drastically decrease the normal force acting on the front tire. This is a primary cause of speed wobble or shimmy. This is a self sustaining oscillation where the frame begins to flex and vibrate because the front wheel lacks the downward pressure to damp out road imperfections. To combat this, we often use frame bags, which place the densest items water and tools exactly in the center of the wheel base and at the lowest point within the frame triangle. This minimizes the moment of inertia, making the bike much easier to flick through corners even when fully loaded."
+            },
+            {
+              "type": "text",
+              "content": "## Calculating the Center of Mass ($x_{cm}$)\n\nTo understand how gear placement affects handling, we can calculate the horizontal Center of Mass ($x_{cm}$) relative to the front axle. \n\n### The Formula:\n$$x_{cm} = \\frac{(m_{bike} \\times x_1) + (m_{front\\_load} \\times x_2) + (m_{rear\\_load} \\times x_3)}{M_{total}}$$\n\n*   $m$: mass (kg)\n*   $x$: distance from the front axle (m)\n\n### Worked Example:\nConsider a touring bike with the following specs:\n- **Bike mass ($m_1$):** $12\\text{kg}$ at $0.5\\text{m}$ from front axle.\n- **Front Load ($m_2$):** $4\\text{kg}$ at $0.05\\text{m}$ from front axle (low-rider racks).\n- **Rear Load ($m_3$):** $10\\text{kg}$ at $1.0\\text{m}$ from front axle.\n- **Total Mass ($M$):** $26\\text{kg}$.\n\n**Step 1: Calculate the moments**\n$$(12 \\times 0.5) + (4 \\times 0.05) + (10 \\times 1.0) = 6 + 0.2 + 10 = 16.2 \\text{ kg}\\cdot\\text{m}$$\n\n**Step 2: Divide by total mass**\n$$\\frac{16.2}{26} = 0.623\\text{m}$$\n\n**Interpretation:** The CoG is $62.3\\text{cm}$ behind the front axle. If the wheelbase is $100\\text{cm}$, this indicates a $62.3\\%$ rear-biased weight distribution. While acceptable, if this reached $70\\%$, the front end would become light and prone to high-speed oscillations (speed wobble)."
+            }
+          ]
+        },
+        {
+          "id": "steering-mechanics-torque",
+          "title": "Torque and Steering Moments",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## The Physics of Steering: $T = F \\times d$\n\nWhen we mount gear on the front of the bike, we introduce a **Steering Moment**. Torque ($T$) is defined as the force ($F$) applied at a distance ($d$) from the pivot point (the steering axis).\n\n- **Handlebar Bags:** These mount high and far forward. This increases the distance ($d$) from the steering axis. Even a light load can create significant torque, requiring more muscular effort to correct steering deviations.\n- **Low-Rider Racks:** These mount the panniers lower and closer to the steering axis. By minimizing $d$, we reduce the torque caused by the load shifting, resulting in more stable, predictable handling."
+            },
+            {
+              "type": "image_task",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkNGQ0ZDIiAvPgoKICA8IS0tIEdyb3VuZCAvIFBlcnNwZWN0aXZlIEd1aWRlbGluZXMgLS0+CiAgPGxpbmUgeDE9IjUwIiB5MT0iNTAwIiB4Mj0iNzUwIiB5Mj0iNTAwIiBzdHJva2U9IiNFRUVFRUUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAKICA8IS0tIFN0ZWVyaW5nIFN5c3RlbSAoVG9wIERvd24gVmlldyB3aXRoIFBlcnNwZWN0aXZlKSAtLT4KICAKICA8IS0tIE1haW4gSGFuZGxlYmFyIC0tPgogIDxwYXRoIGQ9Ik0gNDAwIDgwIEMgNDAwIDgwLCA0MjAgMTAwLCA0MDAgMTIwIEwgNDAwIDM2MCBDIDM4MCAzODAsIDQwMCA0MDAsIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJDM0U1MCIgc3Ryb2tlLXdpZHRoPSIyOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0gNDAwIDEyMCBMIDQwMCAzNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0NDk1RSIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIAogIDwhLS0gSGFuZCBHcmlwcyAtLT4KICA8cmVjdCB4PSIzODgiIHk9IjEwMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjYwIiByeD0iNSIgZmlsbD0iIzFBMUExQSIgLz4KICA8cmVjdCB4PSIzODgiIHk9IjMyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjYwIiByeD0iNSIgZmlsbD0iIzFBMUExQSIgLz4KCiAgPCEtLSBTdGVtIC8gU3RlZXJpbmcgQXhpcyBIZWFkIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjI0MCIgcj0iMjUiIGZpbGw9IiM5NUE1QTYiIC8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMjQwIiByPSIxOCIgZmlsbD0iIzdGOEM4RCIgLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNDAiIHI9IjgiIGZpbGw9IiMzMzMiIC8+CgogIDwhLS0gRnJvbnQgUmFjayAvIExvYWQgRXh0ZW5zaW9uIC0tPgogIDxsaW5lIHgxPSI0MDAiIHkxPSIyNDAiIHgyPSI2NDAiIHkyPSIxODAiIHN0cm9rZT0iI0JEQzNDNyIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIDxsaW5lIHgxPSI0MDAiIHkxPSIyNDAiIHgyPSI2NDAiIHkyPSIxODAiIHN0cm9rZT0iIzdGOEM4RCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI1LDUiIC8+CgogIDwhLS0gTG9hZCBNYXNzIChCYWcpIC0tPgogIDxyZWN0IHg9IjYxMCIgeT0iMTQwIiB3aWR0aD0iNzAiIGhlaWdodD0iODAiIHJ4PSI4IiBmaWxsPSIjMjk4MEI5IiAvPgogIDxyZWN0IHg9IjYxNSIgeT0iMTQ1IiB3aWR0aD0iNjAiIGhlaWdodD0iNzAiIHJ4PSI0IiBmaWxsPSIjMzQ5OERCIiAvPgogIDwhLS0gU3RyYXBzIG9uIGJhZyAtLT4KICA8cmVjdCB4PSI2MjUiIHk9IjE0MCIgd2lkdGg9IjUiIGhlaWdodD0iODAiIGZpbGw9IiMyQzNFNTAiIG9wYWNpdHk9IjAuMyIgLz4KICA8cmVjdCB4PSI2NTAiIHk9IjE0MCIgd2lkdGg9IjUiIGhlaWdodD0iODAiIGZpbGw9IiMyQzNFNTAiIG9wYWNpdHk9IjAuMyIgLz4KCiAgPCEtLSBNb21lbnQgQXJtIEluZGljYXRvciBMaW5lIC0tPgogIDxwYXRoIGQ9Ik0gNDE1IDIzMCBMIDYzMCAxNzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M0NjIyRCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI0LDIiIG9wYWNpdHk9IjAuNiIgLz4KCiAgPCEtLSBUb3JxdWUgSW5kaWNhdG9yIEFycm93IGF0IEhhbmRsZWJhciAtLT4KICA8cGF0aCBkPSJNIDM3MCAxMjAgUSAzNTAgMTIwIDM1MCAxNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M0NjIyRCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93aGVhZCIgbWFya2VyV2lkdGg9IjEwIiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjAiIHJlZlk9IjMuNSIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIwIDAsIDEwIDMuNSwgMCA3IiBmaWxsPSIjQzQ2MjJEIiAvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIE51bWJlcmVkIE1hcmtlcnMgLS0+CiAgCiAgPCEtLSBNYXJrZXIgMTogU3RlZXJpbmcgQXhpcyAoU3RlbSkgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMjQwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IE1vbWVudCBBcm0gLS0+CiAgPGNpcmNsZSBjeD0iNTIwIiBjeT0iMjEwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjUyMCIgeT0iMjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjI8L3RleHQ+CgogIDwhLS0gTWFya2VyIDM6IExvYWQgTWFzcyAtLT4KICA8Y2lyY2xlIGN4PSI2NDAiIGN5PSIxODAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNjQwIiB5PSIxODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNDogQ29ycmVjdGl2ZSBUb3JxdWUgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTIwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMTI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjQ8L3RleHQ+Cgo8L3N2Zz4=",
+              "instruction": "Identify the factors contributing to the Steering Moment on a loaded handlebar setup.",
+              "targets": [
+                {
+                  "id": "ax1",
+                  "x_pct": 50.0,
+                  "y_pct": 40.0,
+                  "correct_label": "Steering Axis (Stem)"
+                },
+                {
+                  "id": "ax2",
+                  "x_pct": 65.0,
+                  "y_pct": 35.0,
+                  "correct_label": "Moment Arm (d)"
+                },
+                {
+                  "id": "ax3",
+                  "x_pct": 80.0,
+                  "y_pct": 30.0,
+                  "correct_label": "Load Mass (F)"
+                },
+                {
+                  "id": "ax4",
+                  "x_pct": 50.0,
+                  "y_pct": 20.0,
+                  "correct_label": "Corrective Torque"
+                }
+              ],
+              "word_bank": [
+                "Steering Axis (Stem)",
+                "Moment Arm (d)",
+                "Load Mass (F)",
+                "Corrective Torque",
+                "Brake Caliper",
+                "Friction Coefficient"
+              ]
+            },
+            {
+              "type": "mcq",
+              "question": "If a cyclist moves their gear from a handlebar bag to low-rider panniers closer to the fork blades, how does the steering torque (T) change if the weight remains the same?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "T increases because the weight is lower to the ground."
+                },
+                {
+                  "id": "b",
+                  "text": "T decreases because the distance (d) from the steering axis is reduced."
+                },
+                {
+                  "id": "c",
+                  "text": "T remains the same because the force (F) is constant."
+                },
+                {
+                  "id": "d",
+                  "text": "T increases because low-rider racks add more frame weight."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Option b is correct because Torque is the product of force and distance ($T = F \\times d$). Reducing the distance from the steering axis (d) reduces the resulting torque. Option a is incorrect; height affects CoG, not steering moment directly. Option c is incorrect; although force is constant, distance is not. Option d is incorrect because the rack weight is negligible compared to the torque reduction from positioning."
+            }
+          ]
+        },
+        {
+          "id": "diagnostics-bb-headset",
+          "title": "Advanced Diagnostics: Headset and Bottom Bracket",
+          "blocks": [
+            {
+              "type": "audio",
+              "text": "One of the most elusive mechanical issues on a long trip is bearing play in the headset or bottom bracket. To diagnose headset play, you should stand over the bike, engage the front brake firmly, and rock the bike forward and backward. If you feel a clunk or a small mechanical shift in your hands, the bearings connecting your fork to the frame are loose. For threadless headsets, there is a very specific sequence to fix this. You must first loosen the stem pinch bolts. Many beginners try to tighten the top cap while the stem is still clamped tight, which does absolutely nothing except risk stripping the bolt. The top cap is merely a pre load mechanism. It pulls the fork up into the frame to compress the bearings. Once the play is gone, you then tighten the stem bolts to actually lock everything in place. Be careful not to over tighten that top cap. If you do, you can pit the bearings, creating what we call indexed steering, where the bike wants to stay in one position and resists those tiny, subconscious balancing adjustments we make while riding. Moving down to the bottom bracket, play is felt as lateral movement in the crank arms. If you can wiggle your crank arm toward or away from the frame, the bottom bracket is loose. On an expedition, you must use torque calibrated tools. Most cockpit bolts have a limit of five to six Newton meters. If you exceed this by even two Newton meters, you risk catastrophic failure, especially with carbon fiber components. Conversely, if the bottom bracket is too loose, you risk fretting, where the hardened steel spindle actually grinds away the softer aluminum of your crank arm, eventually ruining the interface forever.",
+              "audio_path": null,
+              "transcript": "One of the most elusive mechanical issues on a long trip is bearing play in the headset or bottom bracket. To diagnose headset play, you should stand over the bike, engage the front brake firmly, and rock the bike forward and backward. If you feel a clunk or a small mechanical shift in your hands, the bearings connecting your fork to the frame are loose. For threadless headsets, there is a very specific sequence to fix this. You must first loosen the stem pinch bolts. Many beginners try to tighten the top cap while the stem is still clamped tight, which does absolutely nothing except risk stripping the bolt. The top cap is merely a pre load mechanism. It pulls the fork up into the frame to compress the bearings. Once the play is gone, you then tighten the stem bolts to actually lock everything in place. Be careful not to over tighten that top cap. If you do, you can pit the bearings, creating what we call indexed steering, where the bike wants to stay in one position and resists those tiny, subconscious balancing adjustments we make while riding. Moving down to the bottom bracket, play is felt as lateral movement in the crank arms. If you can wiggle your crank arm toward or away from the frame, the bottom bracket is loose. On an expedition, you must use torque calibrated tools. Most cockpit bolts have a limit of five to six Newton meters. If you exceed this by even two Newton meters, you risk catastrophic failure, especially with carbon fiber components. Conversely, if the bottom bracket is too loose, you risk fretting, where the hardened steel spindle actually grinds away the softer aluminum of your crank arm, eventually ruining the interface forever."
+            },
+            {
+              "type": "quiz",
+              "title": "Summary quiz",
+              "questions": [
+                {
+                  "type": "mcq",
+                  "question": "What is the correct order for adjusting a loose threadless headset?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Tighten top cap, then loosen stem bolts."
+                    },
+                    {
+                      "id": "b",
+                      "text": "Loosen stem bolts, tighten top cap, then re-tighten stem bolts."
+                    },
+                    {
+                      "id": "c",
+                      "text": "Tighten stem bolts as hard as possible, then check top cap."
+                    },
+                    {
+                      "id": "d",
+                      "text": "Remove top cap, apply grease, then tighten stem bolts."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Stem bolts clamp the stem to the steerer tube; they must be loosened so the top cap can pull the fork up to tension the bearings. Once tensioned, the stem bolts are re-tightened to maintain the adjustment."
+                },
+                {
+                  "type": "mcq",
+                  "question": "What happens if a headset top cap is over-tightened?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "The handlebars will spin more freely."
+                    },
+                    {
+                      "id": "b",
+                      "text": "The fork will fall out of the frame."
+                    },
+                    {
+                      "id": "c",
+                      "text": "Bearings can become 'pitted,' leading to indexed steering."
+                    },
+                    {
+                      "id": "d",
+                      "text": "The stem will snap immediately."
+                    }
+                  ],
+                  "correct_id": "c",
+                  "explanation": "Excessive preload forces the bearing balls into the races, creating small indentations or 'pits' that make steering feel notched or 'indexed'."
+                },
+                {
+                  "type": "mcq",
+                  "question": "What is 'fretting' in the context of a bottom bracket?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "A chemical reaction between grease and steel."
+                    },
+                    {
+                      "id": "b",
+                      "text": "Micro-abrasion where a harder spindle wears down a softer crank arm due to looseness."
+                    },
+                    {
+                      "id": "c",
+                      "text": "The sound a chain makes when it is dry."
+                    },
+                    {
+                      "id": "d",
+                      "text": "When the bearing seals fail due to high pressure washing."
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "Fretting occurs when parts that are supposed to be fixed move slightly against each other; in this case, the steel spindle grinds the softer aluminum crank."
+                },
+                {
+                  "type": "mcq",
+                  "question": "Which torque range is typical for M5 bolts on stems and handlebars?",
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "1-2 Nm"
+                    },
+                    {
+                      "id": "b",
+                      "text": "5-6 Nm"
+                    },
+                    {
+                      "id": "c",
+                      "text": "15-20 Nm"
+                    },
+                    {
+                      "id": "d",
+                      "text": "40-50 Nm"
+                    }
+                  ],
+                  "correct_id": "b",
+                  "explanation": "5-6 Nm is the standard industry torque for most small cockpit fasteners; exceeding this can crack carbon or strip threads."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "repair-kit-synthesis",
+          "title": "Repair Kit Synthesis and Failure Probability",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "## Prioritizing Your Kit: The 'Functions per Gram' Metric\n\nWhen packing for an expedition, every gram counts. We prioritize tools based on the probability of failure and the severity of the impact.\n\n### The Priority Hierarchy:\n1.  **High Probability / High Repairability (Tires/Tubes):** These account for $40\\text{--}50\\%$ of all mechanical failures. You must carry a comprehensive patch kit, spare tubes, and a boot.\n2.  **Moderate Probability / Critical Impact (Spokes/Chain):** A broken spoke or chain link will stop the bike. A spoke key and chain breaker are non-negotiable.\n3.  **Low Probability / Terminal Impact (Derailleur Hanger):** A broken hanger is rare, but if it snaps, the bike becomes unridable (without a bypass). A spare hanger weighs only $15\\text{g}$ but can save an entire trip.\n\n### Tool Selection Guide\n| Component | Failure Probability | Tool Required | Multi-use? |\n| :--- | :--- | :--- | :--- |\n| Tire/Tube | High | Patch Kit, Boot, Pump | No |\n| Chain | Moderate | Chain Tool, Master Link | Yes (Chain tool often on multi-tool) |\n| M5 Bolts | Moderate | 5mm Hex Key | Yes (Brakes, Racks, Derailleurs) |\n| Hanger | Low | Spare Hanger | No |"
+            },
+            {
+              "type": "essay",
+              "prompt": "You are preparing for a 1,000-mile unsupported expedition. Based on the failure probability data and load mechanics discussed, justify the inclusion of a spare derailleur hanger and a 5Nm preset torque key in your kit. How do these tools address specific mechanical risks associated with heavy loads and long-distance travel?",
+              "min_words": 150,
+              "max_words": 400,
+              "rubric": "Understanding of Failure Probability (30 points); Application of Torque Limits and Material Safety (30 points); Analysis of Expedition Risks (20 points); Logical Argument/Justification (20 points)"
+            }
+          ]
+        }
+      ],
+      "summary_quiz": {
+        "type": "quiz",
+        "title": "Final Summary Quiz",
+        "questions": [
+          {
+            "type": "mcq",
+            "question": "A tire cut is larger than 3mm. Why is a standard patch insufficient?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The patch will not stick to the outside of the tire."
+              },
+              {
+                "id": "b",
+                "text": "The inner tube will herniate through the gap because a patch lacks structural reinforcement."
+              },
+              {
+                "id": "c",
+                "text": "The tire will lose its aerodynamic properties."
+              },
+              {
+                "id": "d",
+                "text": "The patch will melt due to road friction."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "A patch is designed to seal air, but a 'boot' is required to provide the structural tension needed to keep the tube inside the tire casing when the casing itself is torn."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the 'Straight Chainline' rule in a derailleur bypass?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The chain must be as tight as a guitar string."
+              },
+              {
+                "id": "b",
+                "text": "The chain must be routed through the broken derailleur anyway."
+              },
+              {
+                "id": "c",
+                "text": "The front ring and rear cog must align vertically to prevent the chain from walking off."
+              },
+              {
+                "id": "d",
+                "text": "The chain must only be used on the largest possible cog."
+              }
+            ],
+            "correct_id": "c",
+            "explanation": "Without a derailleur cage to guide it, any lateral angle will pull the chain off the teeth under the high torque of pedaling."
+          },
+          {
+            "type": "mcq",
+            "question": "Calculate the CoG: Bike is 10kg at 0.5m. Rear load is 10kg at 1.0m. Front load is 0kg. Where is the CoG from the front axle?",
+            "options": [
+              {
+                "id": "a",
+                "text": "0.5m"
+              },
+              {
+                "id": "b",
+                "text": "0.75m"
+              },
+              {
+                "id": "c",
+                "text": "1.0m"
+              },
+              {
+                "id": "d",
+                "text": "0.65m"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Moment = $(10 \\times 0.5) + (10 \\times 1.0) = 5 + 10 = 15$. Total mass = $20$. $15 / 20 = 0.75\\text{m}$."
+          },
+          {
+            "type": "mcq",
+            "question": "Why does a front-heavy bike (handlebar bag) require more steering effort?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It increases the friction of the front tire."
+              },
+              {
+                "id": "b",
+                "text": "It increases the Steering Moment (Torque) by increasing the distance from the pivot axis."
+              },
+              {
+                "id": "c",
+                "text": "It lowers the center of gravity too much."
+              },
+              {
+                "id": "d",
+                "text": "It makes the chain more likely to snap."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "Torque is force times distance. Placing weight far from the steering axis (like on handlebars) increases the lever arm, requiring more force to counteract the weight's movement."
+          },
+          {
+            "type": "mcq",
+            "question": "What is the primary function of the headset top cap?",
+            "options": [
+              {
+                "id": "a",
+                "text": "To keep the stem from falling off."
+              },
+              {
+                "id": "b",
+                "text": "To set the bearing pre-load."
+              },
+              {
+                "id": "c",
+                "text": "To provide a mounting point for a computer."
+              },
+              {
+                "id": "d",
+                "text": "To steer the bike."
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "The top cap is used only to pull the fork and stem together to tension the bearings before the stem bolts are tightened."
+          },
+          {
+            "type": "mcq",
+            "question": "At what wear measurement should a 12-inch span of chain be replaced to prevent cassette damage?",
+            "options": [
+              {
+                "id": "a",
+                "text": "12 1/32 inches"
+              },
+              {
+                "id": "b",
+                "text": "12 1/16 inches (0.5%)"
+              },
+              {
+                "id": "c",
+                "text": "12 1/4 inches"
+              },
+              {
+                "id": "d",
+                "text": "13 inches"
+              }
+            ],
+            "correct_id": "b",
+            "explanation": "At 12 1/16 inches (0.5% wear), replacement is recommended; at 1% wear (12 1/8 inches), the chain will begin to rapidly wear down the cassette teeth."
+          }
+        ]
+      }
+    }
+  ],
+  "final_test": null
+}

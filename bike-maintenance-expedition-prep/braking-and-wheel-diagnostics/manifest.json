@@ -1,0 +1,429 @@
+{
+  "id": "braking-and-wheel-diagnostics",
+  "title": "Braking Systems and Roadside Wheel Stability",
+  "week": 2,
+  "learning_objectives": [
+    "Compare the physics of friction in rim brakes with the hydraulic pressure principles of disc brake systems",
+    "Diagnose braking power loss and perform emergency pad replacement and caliper centering",
+    "Understand the role of spoke tension in wheel integrity and perform basic roadside truing to correct lateral run-out",
+    "Detect mechanical play in hub bearings and assess structural loads to prevent catastrophic wheel failure"
+  ],
+  "segments": [
+    {
+      "id": "physics-of-friction",
+      "title": "The Physics of Friction and Rim Braking",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "Welcome to our discussion on the mechanics of stopping and the structural integrity of the bicycle wheel. We begin with the most fundamental force in braking: friction. Conventional rim brakes operate through mechanical friction. When you pull the brake lever, a steel cable pulls calipers together, pressing rubber pads against the wheel rim. This process converts the kinetic energy of your motion into thermal energy. From a physics perspective, we model this as the frictional force being equal to the coefficient of friction multiplied by the normal force. The normal force here is the clamping pressure you apply via the lever. One of the primary advantages of a rim brake is that the rim itself acts as a massive heat sink. Because the rim has a large surface area and is constantly moving through the air, it dissipates heat relatively well. However, this system is not without its thermodynamic limits. On extremely long, steep descents, the heat buildup can be so intense that it softens the adhesive on tubular tires or causes the air inside a clincher tube to expand so rapidly that the tire essentially explodes. This follows the ideal gas law where pressure is directly proportional to temperature. Furthermore, we must consider environmental variables. In dry conditions, the coefficient of friction for a standard pad on an alloy rim is quite high, usually around zero point five to zero point six. But the moment it rains, water acts as a lubricant on the rim surface. This can cause the coefficient of friction to drop by up to eighty percent. There is a terrifying delay as the pads must first sweep the water off the rim before the rubber can actually make effective contact to begin decelerating the bike. This variability in performance is one of the primary reasons the industry has shifted toward disc systems, especially for riders who find themselves in unpredictable weather or high stakes racing environments.",
+          "audio_path": "audio/seg00_blk00.mp3",
+          "transcript": "Welcome to our discussion on the mechanics of stopping and the structural integrity of the bicycle wheel. We begin with the most fundamental force in braking: friction. Conventional rim brakes operate through mechanical friction. When you pull the brake lever, a steel cable pulls calipers together, pressing rubber pads against the wheel rim. This process converts the kinetic energy of your motion into thermal energy. From a physics perspective, we model this as the frictional force being equal to the coefficient of friction multiplied by the normal force. The normal force here is the clamping pressure you apply via the lever. One of the primary advantages of a rim brake is that the rim itself acts as a massive heat sink. Because the rim has a large surface area and is constantly moving through the air, it dissipates heat relatively well. However, this system is not without its thermodynamic limits. On extremely long, steep descents, the heat buildup can be so intense that it softens the adhesive on tubular tires or causes the air inside a clincher tube to expand so rapidly that the tire essentially explodes. This follows the ideal gas law where pressure is directly proportional to temperature. Furthermore, we must consider environmental variables. In dry conditions, the coefficient of friction for a standard pad on an alloy rim is quite high, usually around zero point five to zero point six. But the moment it rains, water acts as a lubricant on the rim surface. This can cause the coefficient of friction to drop by up to eighty percent. There is a terrifying delay as the pads must first sweep the water off the rim before the rubber can actually make effective contact to begin decelerating the bike. This variability in performance is one of the primary reasons the industry has shifted toward disc systems, especially for riders who find themselves in unpredictable weather or high stakes racing environments."
+        },
+        {
+          "type": "mcq",
+          "question": "What is the primary thermodynamic risk of prolonged rim braking on a steep descent with clincher tires?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The brake cable will melt due to thermal conduction."
+            },
+            {
+              "id": "b",
+              "text": "The coefficient of friction will increase until the wheel locks."
+            },
+            {
+              "id": "c",
+              "text": "Air pressure inside the tube increases, potentially causing a blowout."
+            },
+            {
+              "id": "d",
+              "text": "The rubber pads will crystallize into a metal-like surface."
+            }
+          ],
+          "correct_id": "c",
+          "explanation": "According to the ideal gas law ($PV=nRT$), as the rim heats up, the air inside the tube increases in temperature ($T$), which leads to an increase in pressure ($P$), risking a blowout. Brake cables do not melt from this heat, the coefficient of friction generally drops (fade) rather than increases, and crystallization (glazing) is a separate process usually associated with disc pads or high-heat rim pads but is not the primary thermodynamic risk to the tire itself."
+        }
+      ]
+    },
+    {
+      "id": "hydraulics-pascals-law",
+      "title": "Hydraulic Systems and Pascal’s Principle",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Unlike mechanical rim brakes, hydraulic disc brakes utilize **Pascal's Principle**, which states that pressure applied to a confined fluid is transmitted undiminished in all directions. This allows for a significant mechanical advantage through **force multiplication**.\n\n### The Mathematical Model\nIn a hydraulic system, the pressure ($P$) is constant throughout the fluid. We can express this as:\n$$P = \\frac{F_1}{A_1} = \\frac{F_2}{A_2}$$\n\nWhere:\n- $F_1$ is the input force at the lever (Master Cylinder).\n- $A_1$ is the area of the Master Cylinder piston.\n- $F_2$ is the output force at the caliper (Slave Pistons).\n- $A_2$ is the total area of the Slave Pistons.\n\n### Worked Example: Force Multiplication\nConsider a hydraulic brake system where the rider applies a force of $60\\text{ N}$ to a master cylinder with an area of $120\\text{ mm}^2$. The caliper contains two pistons, each with an area of $360\\text{ mm}^2$.\n\n1. **Calculate the System Pressure ($P$):**\n   $$P = \\frac{F_1}{A_1} = \\frac{60\\text{ N}}{120\\text{ mm}^2} = 0.5\\text{ N/mm}^2$$\n\n2. **Calculate the Total Slave Piston Area ($A_2$):**\n   $$A_2 = 360\\text{ mm}^2 \\times 2 = 720\\text{ mm}^2$$\n\n3. **Calculate the Output Force ($F_2$):**\n   $$F_2 = P \\times A_2 = 0.5\\text{ N/mm}^2 \\times 720\\text{ mm}^2 = 360\\text{ N}$$\n\n**Result:** The system provides a **6:1 force multiplication ratio**, allowing the rider to exert much higher clamping forces on the rotor than would be possible through a simple mechanical cable alone."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkRGREZEIiAvPgoKICA8IS0tIEJyYWtlIFJvdG9yIChQYXJ0aWFsIHZpZXcgb2YgYSBkaXNjKSAtLT4KICA8Y2lyY2xlIGN4PSIxMDUwIiBjeT0iMzAwIiByPSIzMjAiIGZpbGw9IiNFMEUwRTAiIHN0cm9rZT0iI0IwQjBCMCIgc3Ryb2tlLXdpZHRoPSI0IiAvPgogIDxjaXJjbGUgY3g9IjEwNTAiIGN5PSIzMDAiIHI9IjI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDBEMEQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjEwLDEwIiAvPgogIAogIDwhLS0gQ2FsaXBlciBBc3NlbWJseSAtLT4KICA8cGF0aCBkPSJNIDYwMCAxNTAgTCA3MzAgMTUwIEwgNzMwIDQ1MCBMIDYwMCA0NTAgTCA2MDAgMzUwIEwgNjMwIDM1MCBMIDYzMCAyNTAgTCA2MDAgMjUwIFoiIGZpbGw9IiM5MDkwOTAiIHN0cm9rZT0iIzQwNDA0MCIgc3Ryb2tlLXdpZHRoPSIzIiAvPgogIAogIDwhLS0gSW50ZXJuYWwgRmx1aWQgQ2hhbm5lbHMgaW4gQ2FsaXBlciAtLT4KICA8cGF0aCBkPSJNIDU4MCAzMDAgTCA2NjAgMzAwIEwgNjYwIDIxMCBMIDY4MCAyMTAgTSA2NjAgMzAwIEwgNjYwIDM5MCBMIDY4MCAzOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0FERThGNCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIAogIDwhLS0gU2xhdmUgUGlzdG9ucyAtLT4KICA8IS0tIFBpc3RvbiBBIChNYXJrZXIgMykgLS0+CiAgPHJlY3QgeD0iNjcwIiB5PSIxODUiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MCIgcng9IjQiIGZpbGw9IiM2MDYwNjAiIC8+CiAgPHJlY3QgeD0iNzEwIiB5PSIxOTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzMwMzAzMCIgLz4gPCEtLSBCcmFrZSBQYWQgQSAtLT4KICAKICA8IS0tIFBpc3RvbiBCIChNYXJrZXIgNCkgLS0+CiAgPHJlY3QgeD0iNjcwIiB5PSIzNjUiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MCIgcng9IjQiIGZpbGw9IiM2MDYwNjAiIC8+CiAgPHJlY3QgeD0iNzEwIiB5PSIzNzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzMwMzAzMCIgLz4gPCEtLSBCcmFrZSBQYWQgQiAtLT4KCiAgPCEtLSBGbHVpZCBIb3NlIChNYXJrZXIgMikgLS0+CiAgPHBhdGggZD0iTSAyMDAgMjcwIFEgMzYwIDI3MCAzNjAgMzAwIFQgNTgwIDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzMzMzMzIiBzdHJva2Utd2lkdGg9IjE4IiAvPgogIDxwYXRoIGQ9Ik0gMjAwIDI3MCBRIDM2MCAyNzAgMzYwIDMwMCBUIDU4MCAzMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0FERThGNCIgc3Ryb2tlLXdpZHRoPSIxMCIgLz4KCiAgPCEtLSBEaXJlY3Rpb24gQXJyb3dzIC0tPgogIDxwYXRoIGQ9Ik0gMjgwIDI3MCBMIDMwMCAyNzAiIHN0cm9rZT0iIzAwNzdCNiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgLz4KICA8cGF0aCBkPSJNIDQ1MCAzMDUgTCA0NzAgMzA1IiBzdHJva2U9IiMwMDc3QjYiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiIC8+CiAgPHBhdGggZD0iTSA2NjAgMjUwIEwgNjYwIDIzMCIgc3Ryb2tlPSIjMDA3N0I2IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIiAvPgogIDxwYXRoIGQ9Ik0gNjYwIDM1MCBMIDY2MCAzNzAiIHN0cm9rZT0iIzAwNzdCNiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIgLz4KICAKICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjUiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI0IiBtYXJrZXJIZWlnaHQ9IjQiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTSAwIDAgTCAxMCA1IEwgMCAxMCB6IiBmaWxsPSIjMDA3N0I2IiAvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIE1hc3RlciBDeWxpbmRlciAmIExldmVyIChNYXJrZXIgMSkgLS0+CiAgPHJlY3QgeD0iNzAiIHk9IjI0NSIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI1MCIgcng9IjUiIGZpbGw9IiM1MDUwNTAiIC8+CiAgPHJlY3QgeD0iODAiIHk9IjI1NSIgd2lkdGg9IjExMCIgaGVpZ2h0PSIzMCIgcng9IjIiIGZpbGw9IiNBREU4RjQiIC8+IDwhLS0gRmx1aWQgcmVzZXJ2b2lyIC0tPgogIAogIDwhLS0gTGV2ZXIgUGl2b3QgYW5kIEhhbmRsZSAtLT4KICA8Y2lyY2xlIGN4PSI3MCIgY3k9IjI3MCIgcj0iOCIgZmlsbD0iIzMwMzAzMCIgLz4KICA8cGF0aCBkPSJNIDcwIDI3MCBMIDMwIDE4MCBRIDIwIDE3MCAzMCAxNjAgTCA1MCAxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMwMzAzMCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0gNzAgMjcwIEwgMzAgMzYwIFEgMjAgMzcwIDMwIDM4MCBMIDUwIDM3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzAzMDMwIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CgogIDwhLS0gTnVtYmVyZWQgTWFya2VycyAtLT4KICA8IS0tIDE6IE1hc3RlciBDeWxpbmRlciAtLT4KICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIyNzAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMTIwIiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCI+MTwvdGV4dD4KCiAgPCEtLSAyOiBIb3NlIC0tPgogIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIzNjAiIHk9IjMwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj4yPC90ZXh0PgoKICA8IS0tIDM6IFNsYXZlIFBpc3RvbiBBIC0tPgogIDxjaXJjbGUgY3g9IjY4MCIgY3k9IjIxMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2ODAiIHk9IjIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj4zPC90ZXh0PgoKICA8IS0tIDQ6IFNsYXZlIFBpc3RvbiBCIC0tPgogIDxjaXJjbGUgY3g9IjY4MCIgY3k9IjM5MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI2ODAiIHk9IjM5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj40PC90ZXh0PgoKICA8IS0tIDU6IEJyYWtlIFJvdG9yIC0tPgogIDxjaXJjbGUgY3g9Ijc2MCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI3NjAiIHk9IjMwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIj41PC90ZXh0Pgo8L3N2Zz4=",
+          "instruction": "Label the components of the hydraulic brake system and the direction of fluid transmission.",
+          "targets": [
+            {
+              "id": "master_cylinder",
+              "x_pct": 15.0,
+              "y_pct": 45.0,
+              "correct_label": "Master Cylinder (Lever)"
+            },
+            {
+              "id": "hydraulic_hose",
+              "x_pct": 45.0,
+              "y_pct": 50.0,
+              "correct_label": "Incompressible Fluid Hose"
+            },
+            {
+              "id": "slave_piston_a",
+              "x_pct": 85.0,
+              "y_pct": 35.0,
+              "correct_label": "Slave Piston A"
+            },
+            {
+              "id": "slave_piston_b",
+              "x_pct": 85.0,
+              "y_pct": 65.0,
+              "correct_label": "Slave Piston B"
+            },
+            {
+              "id": "rotor",
+              "x_pct": 95.0,
+              "y_pct": 50.0,
+              "correct_label": "Brake Rotor"
+            }
+          ],
+          "word_bank": [
+            "Master Cylinder (Lever)",
+            "Incompressible Fluid Hose",
+            "Slave Piston A",
+            "Slave Piston B",
+            "Brake Rotor",
+            "Brake Cable",
+            "Mechanical Caliper Arm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnosis-and-contamination",
+      "title": "Diagnosing Power Loss and Contamination",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "When your brakes stop performing as expected, the issue is often physical rather than mechanical. Two of the most common culprits are glazing and contamination. Glazing occurs when the brake pads are subjected to extreme heat over a short period. This causes the pad material to essentially crystallize, forming a smooth, mirror like sheen on the surface. You will notice a distinct drop in stopping power accompanied by a high pitched squeal. To fix this, you often have to remove the pads and sand them down to reveal fresh, porous material. Contamination is even more insidious. Even a microscopic amount of oil, grease, or even the natural oils from your skin can ruin the friction surface of a disc rotor or pad. You can often diagnose this by looking for rainbow streaks on the rotor surface or by a sudden, total loss of initial bite. In some cases, you can clean rotors with isopropyl alcohol, but contaminated pads usually act like sponges, soaking up the oil into their core. For safety, contaminated resin pads should almost always be replaced rather than cleaned. Another diagnostic indicator is the feel of the lever. If the lever feels spongy, it usually indicates air in the hydraulic line, which is compressible, unlike the brake fluid. However, if the power is simply low but the lever is firm, you are likely looking at a friction problem like glazing or contamination. Remember, disc rotors can reach temperatures exceeding four hundred degrees celsius on long descents, so always allow them to cool before performing a visual inspection or attempting any roadside maintenance.",
+          "audio_path": "audio/seg02_blk00.mp3",
+          "transcript": "When your brakes stop performing as expected, the issue is often physical rather than mechanical. Two of the most common culprits are glazing and contamination. Glazing occurs when the brake pads are subjected to extreme heat over a short period. This causes the pad material to essentially crystallize, forming a smooth, mirror like sheen on the surface. You will notice a distinct drop in stopping power accompanied by a high pitched squeal. To fix this, you often have to remove the pads and sand them down to reveal fresh, porous material. Contamination is even more insidious. Even a microscopic amount of oil, grease, or even the natural oils from your skin can ruin the friction surface of a disc rotor or pad. You can often diagnose this by looking for rainbow streaks on the rotor surface or by a sudden, total loss of initial bite. In some cases, you can clean rotors with isopropyl alcohol, but contaminated pads usually act like sponges, soaking up the oil into their core. For safety, contaminated resin pads should almost always be replaced rather than cleaned. Another diagnostic indicator is the feel of the lever. If the lever feels spongy, it usually indicates air in the hydraulic line, which is compressible, unlike the brake fluid. However, if the power is simply low but the lever is firm, you are likely looking at a friction problem like glazing or contamination. Remember, disc rotors can reach temperatures exceeding four hundred degrees celsius on long descents, so always allow them to cool before performing a visual inspection or attempting any roadside maintenance."
+        },
+        {
+          "type": "mcq",
+          "question": "Which visual cue specifically indicates contamination rather than glazing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A 'mirror' sheen on the brake pad surface."
+            },
+            {
+              "id": "b",
+              "text": "Rainbow-colored streaks on the rotor."
+            },
+            {
+              "id": "c",
+              "text": "A high-pitched squeal during braking."
+            },
+            {
+              "id": "d",
+              "text": "Crystallization of the friction material."
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "Rainbow streaks on the rotor are a classic sign of oil or grease contamination. A mirror sheen, high-pitched squeal, and crystallization are all characteristic symptoms of glazing caused by high heat."
+        }
+      ]
+    },
+    {
+      "id": "emergency-maintenance",
+      "title": "Emergency Pad Replacement and Centering",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Performing roadside repairs requires a systematic approach to ensure safety and function. Two critical skills are pad replacement and caliper centering.\n\n### 1. Disc Pad Replacement\nIf your pads are worn or contaminated, follow these steps:\n1. **Remove the Wheel:** This exposes the caliper interior.\n2. **Remove the Pin:** Unscrew the safety pin or straighten the cotter pin that holds the pads in place.\n3. **Reset Pistons:** Use a clean, flat tool (like a plastic tire lever) to push the pistons back into their housings. This creates space for the new, thicker pads.\n4. **Install New Pads:** Slide the new pads in, replace the pin, and reinstall the wheel.\n\n**CRITICAL WARNING:** Never pull the brake lever while the pads or rotor are removed. This will cause the pistons to over-extend, potentially leaking fluid or becoming stuck.\n\n### 2. Caliper Centering\nRubbing brakes waste energy and cause heat buildup. Use these methods to center your calipers:\n\n- **The Squeeze Method (Disc):** Loosen the two mounting bolts on the caliper. Squeeze the brake lever firmly and hold it. While holding the lever, tighten the mounting bolts. This uses the rotor to center the caliper pistons.\n- **Centering Screw (Rim):** Most rim brakes have a small $2\\text{mm}$ or $3\\text{mm}$ hex screw on one of the caliper arms. Turning this screw adjusts the spring tension, moving the pads closer to or further from the rim until they are equidistant."
+        }
+      ]
+    },
+    {
+      "id": "wheel-integrity-tension",
+      "title": "Wheel Integrity and the Tensioned Structure",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "A bicycle wheel is one of the most efficient structures in engineering, but it is often misunderstood. We tend to think of the hub sitting on the spokes at the bottom of the wheel, but it is actually a pre stressed structure. The hub effectively hangs from the upper spokes. As you ride, the spokes at the top of the wheel increase slightly in tension while the spokes at the bottom, near the contact patch with the ground, experience a decrease in tension. This cycle of loading and unloading is why spoke quality and uniform tension are so critical. A standard rear drive side spoke is typically tensioned to between one hundred and ten and one hundred and thirty kilograms force. If that tension drops below sixty kilograms force, the spoke is at high risk of fatigue failure because the unloading cycle becomes too extreme. When a wheel develops a lateral run out, or a wobble, it is usually because one or more spokes have lost tension or because a high impact event has physically deformed the rim. To fix this at the roadside, you use the brake pads as a visual guide. By spinning the wheel and watching where the rim hits the pad, you can identify the high spot. The rule for correction is simple but requires precision: to move the rim to the right, you must either tighten the spokes attached to the right side of the hub or loosen the spokes attached to the left side. We always work in quarter turn increments. Over correcting leads to a hop in the wheel, known as radial run out, which is much harder to fix than a simple lateral wobble. If a spoke actually snaps, the wheel will immediately pull toward the opposite side. Your priority then is to remove the broken spoke or wrap it around its neighbor so it does not catch in your frame or derailleur, potentially causing a crash.",
+          "audio_path": "audio/seg04_blk00.mp3",
+          "transcript": "A bicycle wheel is one of the most efficient structures in engineering, but it is often misunderstood. We tend to think of the hub sitting on the spokes at the bottom of the wheel, but it is actually a pre stressed structure. The hub effectively hangs from the upper spokes. As you ride, the spokes at the top of the wheel increase slightly in tension while the spokes at the bottom, near the contact patch with the ground, experience a decrease in tension. This cycle of loading and unloading is why spoke quality and uniform tension are so critical. A standard rear drive side spoke is typically tensioned to between one hundred and ten and one hundred and thirty kilograms force. If that tension drops below sixty kilograms force, the spoke is at high risk of fatigue failure because the unloading cycle becomes too extreme. When a wheel develops a lateral run out, or a wobble, it is usually because one or more spokes have lost tension or because a high impact event has physically deformed the rim. To fix this at the roadside, you use the brake pads as a visual guide. By spinning the wheel and watching where the rim hits the pad, you can identify the high spot. The rule for correction is simple but requires precision: to move the rim to the right, you must either tighten the spokes attached to the right side of the hub or loosen the spokes attached to the left side. We always work in quarter turn increments. Over correcting leads to a hop in the wheel, known as radial run out, which is much harder to fix than a simple lateral wobble. If a spoke actually snaps, the wheel will immediately pull toward the opposite side. Your priority then is to remove the broken spoke or wrap it around its neighbor so it does not catch in your frame or derailleur, potentially causing a crash."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmRmZGZkIiAvPgogIAogIDwhLS0gR3JvdW5kIC0tPgogIDxsaW5lIHgxPSIxMDAiIHkxPSI1ODUiIHgyPSI3MDAiIHkyPSI1ODUiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSI0IiAvPgogIDxyZWN0IHg9IjEwMCIgeT0iNTg1IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjE1IiBmaWxsPSIjZjBmMGYwIiAvPgoKICA8IS0tIFRpcmUgYW5kIFJpbSAtLT4KICA8IS0tIE1haW4gc2hhcGUgaW5jbHVkaW5nIHNsaWdodCBjb21wcmVzc2lvbiBhdCB0aGUgYm90dG9tIC0tPgogIDxwYXRoIGQ9Ik0gNDAwLDMwIEEgMjcwLDI3MCAwIDEsMSAzOTkuOSwzMCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMjUiIC8+IDwhLS0gT3V0ZXIgVGlyZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQUFBIiBzdHJva2Utd2lkdGg9IjEyIiAvPiA8IS0tIFJpbSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjI1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc3IiBzdHJva2Utd2lkdGg9IjEiIC8+IDwhLS0gSW5uZXIgcmltIGVkZ2UgLS0+CgogIDwhLS0gSHViIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iNDUiIGZpbGw9IiM1NTUiIC8+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIzOCIgZmlsbD0iIzg4OCIgLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjEwIiBmaWxsPSIjMzMzIiAvPgoKICA8IS0tIFNwb2tlczogVXBwZXIgKEluY3JlYXNlZCBUZW5zaW9uKSAtLT4KICA8ZyBzdHJva2U9IiM2NjYiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8bGluZSB4MT0iNDAwIiB5MT0iMjYyIiB4Mj0iNDAwIiB5Mj0iNDAiIC8+IDwhLS0gVG9wIHNwb2tlIC0tPgogICAgPGxpbmUgeDE9IjQyOCIgeTE9IjI3MCIgeDI9IjUyMCIgeTI9IjcwIiAvPgogICAgPGxpbmUgeDE9IjM3MiIgeTE9IjI3MCIgeDI9IjI4MCIgeTI9IjcwIiAvPgogICAgPGxpbmUgeDE9IjQzOCIgeTE9IjI4NSIgeDI9IjY1MCIgeTI9IjIwMCIgLz4KICAgIDxsaW5lIHgxPSIzNjIiIHkxPSIyODUiIHgyPSIxNTAiIHkyPSIyMDAiIC8+CiAgICA8IS0tIERpYWdvbmFsIGNyb3NzIHBhdHRlcm4gZm9yIHJlYWxpc20gLS0+CiAgICA8bGluZSB4MT0iNDEwIiB5MT0iMjY1IiB4Mj0iNDYwIiB5Mj0iNDUiIC8+CiAgICA8bGluZSB4MT0iMzkwIiB5MT0iMjY1IiB4Mj0iMzQwIiB5Mj0iNDUiIC8+CiAgPC9nPgoKICA8IS0tIFNwb2tlczogTG93ZXIgKERlLXRlbnNpb25pbmcgLyBTbGFja2VuZWQpIC0tPgogIDxnIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSIxLjUiPgogICAgPCEtLSBVc2luZyBzbGlnaHRseSB0aGlubmVyIGxpbmVzIG9yIHN1YnRsZSB3YXZ5IHBhdHRlcm5zIHRvIGltcGx5IHNsYWNrIC0tPgogICAgPGxpbmUgeDE9IjQwMCIgeTE9IjMzOCIgeDI9IjQwMCIgeTI9IjU2MCIgLz4gPCEtLSBCb3R0b20gc3Bva2UgLS0+CiAgICA8bGluZSB4MT0iNDI4IiB5MT0iMzMwIiB4Mj0iNTIwIiB5Mj0iNTMwIiAvPgogICAgPGxpbmUgeDE9IjM3MiIgeTE9IjMzMCIgeDI9IjI4MCIgeTI9IjUzMCIgLz4KICAgIDxsaW5lIHgxPSI0MzgiIHkxPSIzMTUiIHgyPSI2NTAiIHkyPSI0MDAiIC8+CiAgICA8bGluZSB4MT0iMzYyIiB5MT0iMzE1IiB4Mj0iMTUwIiB5Mj0iNDAwIiAvPgogIDwvZz4KCiAgPCEtLSBMb2FkIFZlY3RvciBBcnJvdyAtLT4KICA8bGluZSB4MT0iNDAwIiB5MT0iMTgwIiB4Mj0iNDAwIiB5Mj0iMjkwIiBzdHJva2U9IiNDMDAiIHN0cm9rZS13aWR0aD0iNiIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3doZWFkIiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iMCIgcmVmWT0iMy41IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAgMCwgMTAgMy41LCAwIDciIGZpbGw9IiNDMDAiIC8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CgogIDwhLS0gTWFya2VycyAtLT4KICA8IS0tIE1hcmtlciAxOiBIdWIgKFN1c3BlbmRlZCkgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzA1IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IFVwcGVyIFNwb2tlcyAoSW5jcmVhc2VkIFRlbnNpb24pIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjEyMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEyNSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBMb3dlciBTcG9rZXMgKERlLXRlbnNpb25pbmcpIC0tPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjQ4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0MDAiIHk9IjQ4NSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0PgoKICA8IS0tIE1hcmtlciA0OiBSaW0gKFByZS1zdHJlc3NlZCkgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIzNSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0Pgo8L3N2Zz4=",
+          "instruction": "Identify the structural components and the behavior of tension in a loaded wheel.",
+          "targets": [
+            {
+              "id": "hub_load",
+              "x_pct": 50.0,
+              "y_pct": 50.0,
+              "correct_label": "Hub (Suspended)"
+            },
+            {
+              "id": "upper_spokes",
+              "x_pct": 50.0,
+              "y_pct": 20.0,
+              "correct_label": "Upper Spokes (Increased Tension)"
+            },
+            {
+              "id": "lower_spokes",
+              "x_pct": 50.0,
+              "y_pct": 80.0,
+              "correct_label": "Lower Spokes (De-tensioning)"
+            },
+            {
+              "id": "rim_structure",
+              "x_pct": 50.0,
+              "y_pct": 5.0,
+              "correct_label": "Rim (Pre-stressed)"
+            }
+          ],
+          "word_bank": [
+            "Hub (Suspended)",
+            "Upper Spokes (Increased Tension)",
+            "Lower Spokes (De-tensioning)",
+            "Rim (Pre-stressed)",
+            "Compression Pillar",
+            "Hydraulic Slave"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hubs-and-loads",
+      "title": "Hub Bearings and Structural Loads",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Beyond the spokes, the hub itself is the heart of the wheel's rotation. Maintaining the hub is vital for both speed and safety.\n\n### Mechanical Play Diagnosis\nYou can detect issues in the hub bearings by holding the bike frame and attempting to rock the wheel laterally (side-to-side). \n- **The Sensation:** A 'clunking' or 'knocking' feeling indicates play in the bearings.\n- **Cup-and-Cone Hubs:** These are adjustable. They use loose ball bearings and require specialized **cone wrenches** to eliminate play while ensuring the wheel still spins freely. \n- **Cartridge Bearings:** These are sealed units. If you detect play in a cartridge hub, the bearing is usually worn out and must be replaced entirely; it cannot be adjusted.\n\n### Structural Load Limits\nA well-built wheel is incredibly strong in the vertical plane, often supporting over $400\\text{ kg}$ of load. However, wheels are vulnerable to **lateral loads**. \n- **Taco-ing:** This occurs when a side-impact or extreme lateral force exceeds the rim's structural stability, causing it to fold into a figure-eight shape.\n- **The 'Stomp Method':** In extreme roadside emergencies (common in bike-packing), a tacoed wheel can sometimes be partially straightened by placing the high spots of the rim on the ground and applying body weight to 'pop' the rim back toward its original circular shape. This is a last-resort measure to make the bike rideable to the nearest repair facility."
+        },
+        {
+          "type": "quiz",
+          "title": "Summary quiz",
+          "questions": [
+            {
+              "type": "mcq",
+              "question": "If you detect 'play' in a sealed cartridge bearing hub during a roadside check, what is the most likely course of action?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tighten the cone nuts with a cone wrench."
+                },
+                {
+                  "id": "b",
+                  "text": "The bearing is 'shot' and will eventually require replacement."
+                },
+                {
+                  "id": "c",
+                  "text": "Loosen the spokes to relieve pressure on the hub."
+                },
+                {
+                  "id": "d",
+                  "text": "Apply more grease to the outside of the seal."
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Sealed cartridge bearings are not adjustable. Play in these units indicates the internal races or balls are worn, requiring a full replacement of the cartridge. Cup-and-cone bearings are the ones that can be adjusted with cone wrenches."
+            },
+            {
+              "type": "mcq",
+              "question": "Which rule should be followed when performing roadside truing to avoid creating a 'hop' in the rim?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Always tighten spokes by at least two full turns."
+                },
+                {
+                  "id": "b",
+                  "text": "Only adjust spokes on the non-drive side."
+                },
+                {
+                  "id": "c",
+                  "text": "The Quarter-Turn Rule: work in small, incremental adjustments."
+                },
+                {
+                  "id": "d",
+                  "text": "Completely loosen the opposite spoke before tightening the high spot."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "The 'Quarter-Turn Rule' ensures that changes to the rim's lateral position are gradual and do not significantly alter the radial roundness (causing a hop) or create uneven tension."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-study-analysis",
+      "title": "Case Study: Structural Failure on the GDMBR",
+      "blocks": [
+        {
+          "type": "essay",
+          "prompt": "Evaluate a scenario where a rider on the Great Divide Mountain Bike Route (GDMBR) experiences a 'tacoed' front wheel after hitting a rut with a heavy front load. Explain the structural reason for this failure and outline the 'stomp method' recovery process, including why uniform tension must still be addressed afterward.",
+          "min_words": 150,
+          "max_words": 400,
+          "rubric": "1. Identification of lateral load failure/instability (25 points). 2. Accurate description of the stomp method (25 points). 3. Explanation of why body-weight correction is only a temporary fix (25 points). 4. Discussion of the importance of returning to uniform spoke tension for long-term integrity (25 points)."
+        }
+      ]
+    }
+  ],
+  "summary_quiz": {
+    "type": "quiz",
+    "title": "Braking and Wheel Diagnostics Mastery Quiz",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "A hydraulic system has a master cylinder area of $100\\text{ mm}^2$ and total slave piston area of $1000\\text{ mm}^2$. If $40\\text{ N}$ of force is applied at the lever, what is the output force at the pads?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$4\\text{ N}$"
+          },
+          {
+            "id": "b",
+            "text": "$40\\text{ N}$"
+          },
+          {
+            "id": "c",
+            "text": "$400\\text{ N}$"
+          },
+          {
+            "id": "d",
+            "text": "$1000\\text{ N}$"
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Pressure $P = F/A = 40/100 = 0.4\\text{ N/mm}^2$. Output force $F_2 = P \\times A_2 = 0.4 \\times 1000 = 400\\text{ N}$."
+      },
+      {
+        "type": "mcq",
+        "question": "What happens to a wheel's spoke tension as the hub is loaded by a rider's weight?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All spokes increase in tension equally."
+          },
+          {
+            "id": "b",
+            "text": "Upper spokes increase in tension; lower spokes decrease in tension."
+          },
+          {
+            "id": "c",
+            "text": "Upper spokes decrease in tension; lower spokes increase in tension."
+          },
+          {
+            "id": "d",
+            "text": "Tension remains static because the rim is a rigid body."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "In a pre-stressed bicycle wheel, the hub 'hangs' from the upper spokes, increasing their tension, while the spokes at the bottom experience a decrease in tension (de-tensioning) as they approach the ground contact patch."
+      },
+      {
+        "type": "mcq",
+        "question": "If a rim is rubbing against the LEFT brake pad, which adjustment will pull the rim back to the center?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Loosen spokes attached to the right hub flange."
+          },
+          {
+            "id": "b",
+            "text": "Tighten spokes attached to the right hub flange."
+          },
+          {
+            "id": "c",
+            "text": "Tighten spokes attached to the left hub flange."
+          },
+          {
+            "id": "d",
+            "text": "Loosen all drive-side spokes."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "To move the rim toward the right, you must increase the tension on the right-side spokes to pull the rim in that direction."
+      },
+      {
+        "type": "mcq",
+        "question": "What is the primary cause of 'brake fade' in rim brakes during long descents?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The coefficient of friction dropping due to water lubricant."
+          },
+          {
+            "id": "b",
+            "text": "The cable stretching under the influence of cold weather."
+          },
+          {
+            "id": "c",
+            "text": "Excessive heat reducing the friction efficiency of the pad-rim interface."
+          },
+          {
+            "id": "d",
+            "text": "Air entering the master cylinder."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Brake fade refers to the loss of stopping power caused by high temperatures at the friction surface, common during long descents."
+      },
+      {
+        "type": "mcq",
+        "question": "At what spoke tension level does a rear drive-side spoke become highly susceptible to fatigue failure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Above $150\\text{ kgf}$"
+          },
+          {
+            "id": "b",
+            "text": "Between $110\\text{ and }130\\text{ kgf}$"
+          },
+          {
+            "id": "c",
+            "text": "Below $60\\text{ kgf}$"
+          },
+          {
+            "id": "d",
+            "text": "Exactly $0\\text{ kgf}$ only"
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Fatigue failure is most common when tension drops significantly (below $60\\text{ kgf}$), as the 'unloading' cycle becomes too extreme, stressing the spoke elbow."
+      },
+      {
+        "type": "mcq",
+        "question": "Why is 'Modulation' typically superior in hydraulic disc brakes compared to mechanical rim brakes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cables are more efficient than fluids at transmitting power."
+          },
+          {
+            "id": "b",
+            "text": "The compressibility of hydraulic fluid allows for more 'give'."
+          },
+          {
+            "id": "c",
+            "text": "Incompressibility of fluid and reduced internal friction allow for precise force control."
+          },
+          {
+            "id": "d",
+            "text": "Steel rotors are softer than aluminum rims."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Hydraulics offer better modulation because fluid is nearly incompressible and the system lacks the friction and stretch found in steel cables and housing."
+      }
+    ]
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "id": "field-troubleshooting-drivetrains",
+  "title": "Field Troubleshooting: Drivetrains and Gear Mechanics",
+  "week": 1,
+  "learning_objectives": [
+    "Explain the physics of gear ratios and how mechanical advantage changes during uphill versus flat-terrain cycling",
+    "Diagnose and correct indexing issues in the field by adjusting cable tension and limit screw settings",
+    "Assess drivetrain wear (chain 'stretch' and cassette profiling) to predict and prevent mechanical failure",
+    "Analyze the chemical properties of lubricants to select the optimal solution for specific environmental conditions"
+  ],
+  "segments": [
+    {
+      "id": "physics-of-gears",
+      "title": "The Physics of Mechanical Advantage",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "Welcome to the fundamental physics of the bicycle drivetrain. At its core, the bicycle is a machine designed to transform the human body's relatively low torque and low angular velocity into a range of speeds and forces suitable for various terrains. We understand this through the gear ratio, which is the simple relationship between the number of teeth on your front chainring and those on your rear sprocket. When we calculate the gear ratio, we are looking at how many times the rear wheel rotates for every single full rotation of the pedals. A high gear ratio, like a fifty tooth front ring paired with an eleven tooth rear cog, yields a high speed but requires significant force to turn. Conversely, a low gear ratio, often called a granny gear, uses a small front chainring and a large rear cog. This maximizes our mechanical advantage. In physics terms, mechanical advantage is the factor by which a machine multiplies the force put into it. When you are climbing a steep hill, you are fighting gravity. By using a lower gear ratio, you increase your mechanical advantage, allowing you to overcome that gravitational force with less pressure on the pedals, although you must increase your cadence or your pedaling speed to maintain forward motion. Power is the product of torque and angular velocity. The beauty of a multi gear system is that it allows a rider to keep their power output relatively constant, swapping high torque and low velocity for climbing with low torque and high velocity for descents or flat roads. Understanding this relationship is the first step in diagnosing why a drivetrain might be struggling under specific loads.",
+          "audio_path": "audio/seg00_blk00.mp3",
+          "transcript": "Welcome to the fundamental physics of the bicycle drivetrain. At its core, the bicycle is a machine designed to transform the human body's relatively low torque and low angular velocity into a range of speeds and forces suitable for various terrains. We understand this through the gear ratio, which is the simple relationship between the number of teeth on your front chainring and those on your rear sprocket. When we calculate the gear ratio, we are looking at how many times the rear wheel rotates for every single full rotation of the pedals. A high gear ratio, like a fifty tooth front ring paired with an eleven tooth rear cog, yields a high speed but requires significant force to turn. Conversely, a low gear ratio, often called a granny gear, uses a small front chainring and a large rear cog. This maximizes our mechanical advantage. In physics terms, mechanical advantage is the factor by which a machine multiplies the force put into it. When you are climbing a steep hill, you are fighting gravity. By using a lower gear ratio, you increase your mechanical advantage, allowing you to overcome that gravitational force with less pressure on the pedals, although you must increase your cadence or your pedaling speed to maintain forward motion. Power is the product of torque and angular velocity. The beauty of a multi gear system is that it allows a rider to keep their power output relatively constant, swapping high torque and low velocity for climbing with low torque and high velocity for descents or flat roads. Understanding this relationship is the first step in diagnosing why a drivetrain might be struggling under specific loads."
+        },
+        {
+          "type": "text",
+          "content": "## Quantifying Performance: Gear Inches and Development\n\nTo compare bicycles with different wheel sizes or gearing setups, mechanics use two primary metrics: **Gear Inches (GI)** and **Development**.\n\n### Mathematical Definitions\n- **Gear Ratio ($R$):** $R = \\frac{T_{front}}{T_{rear}}$\n- **Gear Inches ($GI$):** $GI = D \\times R$ (where $D$ is the wheel diameter in inches)\n- **Development ($Dev$):** The distance traveled per pedal stroke in meters. \n$$Dev = GI \\times \\pi \\times 0.0254$$\n- **Mechanical Advantage ($MA$):** \n$$MA = \\frac{L_{crank}}{r_{wheel}} \\times \\frac{T_{rear}}{T_{front}}$$\n\n### Worked Example\nImagine a bikepacker climbing a $10\\%$ grade with a $29$-inch wheel, a $30t$ front chainring, and a $50t$ rear climbing cog.\n\n1. **Calculate GI:** \n   $$29 \\times (30/50) = 17.4 \\text{ Gear Inches}$$\n2. **Calculate Development:** \n   $$17.4 \\times 3.14159 \\times 0.0254 = 1.38 \\text{ meters per stroke}$$\n\nIf the rider shifts to an $11t$ cog for a sprint:\n1. **Calculate GI:** \n   $$29 \\times (30/11) = 79.1 \\text{ Gear Inches}$$\n2. **Calculate Development:** \n   $$79.1 \\times 3.14159 \\times 0.0254 = 6.31 \\text{ meters per stroke}$$\n\n**Conclusion:** The sprinting gear covers nearly $5 \\times$ the distance per stroke but requires $5 \\times$ the torque output from the rider's legs."
+        },
+        {
+          "type": "mcq",
+          "question": "If a rider is struggling to maintain a high cadence on a steep climb, which adjustment to the gear ratio would provide the most relief?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Decrease the number of teeth on the rear cog."
+            },
+            {
+              "id": "b",
+              "text": "Increase the number of teeth on the front chainring."
+            },
+            {
+              "id": "c",
+              "text": "Decrease the number of teeth on the front chainring."
+            },
+            {
+              "id": "d",
+              "text": "Increase the wheel diameter."
+            }
+          ],
+          "correct_id": "c",
+          "explanation": "Decreasing the front chainring size (c) reduces the gear ratio, which increases mechanical advantage. Options a and b would increase the gear ratio, making the climb harder. Increasing wheel diameter (d) increases the effective gearing, also making it harder."
+        }
+      ]
+    },
+    {
+      "id": "indexing-mechanics",
+      "title": "Indexing and Cable Tension",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "Modern bicycle shifting relies on the principle of indexing. In the early days of cycling, shifting was friction based, meaning the rider had to feel for the correct position. Today, shifters use precise internal notches that pull a set length of steel cable with every click, usually between two point five and three millimeters. This cable pull moves the derailleur a specific lateral distance across the cassette to align the jockey wheels with the next cog. When shifting feels clunky or the chain hesitates, we are usually dealing with an indexing issue. Most often, this is caused by what people call cable stretch, though it is actually the compression of the cable housing over time. This creates a slackness in the system. The tool for correcting this in the field is the barrel adjuster. If your chain hesitates when you are trying to shift to a larger, easier gear, your cable tension is too low. To fix this, you turn the barrel adjuster anti clockwise. This effectively lengthens the housing, pulling the cable tighter and moving the derailleur inward toward the wheel. If the chain hesitates when shifting to a smaller cog, the tension is too high, and you turn the adjuster clockwise. Mastering this small dial is the difference between a smooth ride and a frustrating mechanical failure on the trail.",
+          "audio_path": "audio/seg01_blk00.mp3",
+          "transcript": "Modern bicycle shifting relies on the principle of indexing. In the early days of cycling, shifting was friction based, meaning the rider had to feel for the correct position. Today, shifters use precise internal notches that pull a set length of steel cable with every click, usually between two point five and three millimeters. This cable pull moves the derailleur a specific lateral distance across the cassette to align the jockey wheels with the next cog. When shifting feels clunky or the chain hesitates, we are usually dealing with an indexing issue. Most often, this is caused by what people call cable stretch, though it is actually the compression of the cable housing over time. This creates a slackness in the system. The tool for correcting this in the field is the barrel adjuster. If your chain hesitates when you are trying to shift to a larger, easier gear, your cable tension is too low. To fix this, you turn the barrel adjuster anti clockwise. This effectively lengthens the housing, pulling the cable tighter and moving the derailleur inward toward the wheel. If the chain hesitates when shifting to a smaller cog, the tension is too high, and you turn the adjuster clockwise. Mastering this small dial is the difference between a smooth ride and a frustrating mechanical failure on the trail."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDYwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZmNmY2ZjIiAvPgoKICA8IS0tIFJlYXIgRGVyYWlsbGV1ciBTaGFkb3cgLS0+CiAgPHBhdGggZD0iTSAxMjAsMTMwIFEgMTUwLDExMCAyMDAsMTQwIEwgNTgwLDIxMCBMIDYyMCwzMDAgTCA1MjAsNTQwIEwgNDQwLDU0MCBMIDQwMCwzMjAgWiIgZmlsbD0iI2VlZWVlZSIgLz4KCiAgPCEtLSBNb3VudGluZyBIYW5nZXIgYW5kIEItS251Y2tsZSAtLT4KICA8Y2lyY2xlIGN4PSIxMzAiIGN5PSIxMjAiIHI9IjE1IiBmaWxsPSIjNDQ0IiAvPgogIDxyZWN0IHg9IjExNSIgeT0iMTE1IiB3aWR0aD0iMzAiIGhlaWdodD0iNDAiIHJ4PSI1IiBmaWxsPSIjNTU1IiAvPgogIDxwYXRoIGQ9Ik0gMTIwLDE0MCBMIDE4MCwxNjAgTCAxODAsMjQwIEwgMTIwLDIyMCBaIiBmaWxsPSIjNjY2IiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAKICA8IS0tIEJhcnJlbCBBZGp1c3RlciAoTWFya2VyIDQgcmVnaW9uKSAtLT4KICA8cmVjdCB4PSIxNDAiIHk9IjE2NSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjMwIiByeD0iNCIgZmlsbD0iIzMzMyIgLz4KICA8cmVjdCB4PSIxMzUiIHk9IjE3MiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0iIzk5OSIgLz4KICA8bGluZSB4MT0iODAiIHkxPSIxODAiIHgyPSIxMzUiIHkyPSIxODAiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSI2IiAvPiA8IS0tIEhvdXNpbmcgLS0+CiAgPGxpbmUgeDE9IjE4MCIgeTE9IjE4MCIgeDI9IjUyMCIgeTI9IjI4MCIgc3Ryb2tlPSIjYWFhIiBzdHJva2Utd2lkdGg9IjIiIC8+IDwhLS0gRXhwb3NlZCBDYWJsZSAtLT4KCiAgPCEtLSBQYXJhbGxlbCBMaW5rYWdlIChNYXJrZXIgMSByZWdpb24pIC0tPgogIDxwYXRoIGQ9Ik0gMTgwLDE3MCBMIDU1MCwyMjAgTCA1NTAsMjYwIEwgMTgwLDIxMCBaIiBmaWxsPSIjODg4IiBzdHJva2U9IiM0NDQiIHN0cm9rZS13aWR0aD0iMiIgLz4gPCEtLSBVcHBlciBhcm0gLS0+CiAgPHBhdGggZD0iTSAxODAsMjMwIEwgNTUwLDI4MCBMIDU1MCwzMjAgTCAxODAsMjcwIFoiIGZpbGw9IiM3NzciIHN0cm9rZT0iIzQ0NCIgc3Ryb2tlLXdpZHRoPSIyIiAvPiA8IS0tIExvd2VyIGFybSAtLT4KICA8cmVjdCB4PSIzNTAiIHk9IjIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzk5OSIgc3Ryb2tlPSIjNDQ0IiBzdHJva2Utd2lkdGg9IjEiIHJ4PSI1IiAvPiA8IS0tIE1haW4gTGluayBCb2R5IC0tPgoKICA8IS0tIFAtS251Y2tsZSBhbmQgTGltaXQgU2NyZXdzIChNYXJrZXIgMiAmIDMgcmVnaW9uKSAtLT4KICA8cGF0aCBkPSJNIDU1MCwyMjAgTCA2NTAsMjAwIEwgNjUwLDMyMCBMIDU1MCwzNDAgWiIgZmlsbD0iIzY2NiIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPCEtLSBIaWdoIExpbWl0IFNjcmV3IC0tPgogIDxjaXJjbGUgY3g9IjYwMCIgY3k9IjE1MCIgcj0iOCIgZmlsbD0iI2RkZCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjU5NiIgeTE9IjE1MCIgeDI9IjYwNCIgeTI9IjE1MCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjYwMCIgeTE9IjE0NiIgeDI9IjYwMCIgeTI9IjE1NCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBMb3cgTGltaXQgU2NyZXcgLS0+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMjEwIiByPSI4IiBmaWxsPSIjZGRkIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNTk2IiB5MT0iMjEwIiB4Mj0iNjA0IiB5Mj0iMjEwIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8bGluZSB4MT0iNjAwIiB5MT0iMjA2IiB4Mj0iNjAwIiB5Mj0iMjE0IiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSIgLz4KCiAgPCEtLSBEZXJhaWxsZXVyIENhZ2UgYW5kIEpvY2tleSBXaGVlbHMgKE1hcmtlciA1IHJlZ2lvbikgLS0+CiAgPHBhdGggZD0iTSA1ODAsMzAwIEwgNDUwLDM1MCBMIDUyMCw1MzAgTCA1NjAsNTEwIFoiIGZpbGw9IiM0NDQiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSIyIiAvPiA8IS0tIElubmVyIFBsYXRlIC0tPgogIAogIDwhLS0gVXBwZXIgSm9ja2V5IFdoZWVsIChHdWlkZSBQdWxsZXkpIC0tPgogIDxjaXJjbGUgY3g9IjQ4MCIgY3k9IjM1MCIgcj0iMjgiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxjaXJjbGUgY3g9IjQ4MCIgY3k9IjM1MCIgcj0iMTAiIGZpbGw9IiM5OTkiIC8+IDwhLS0gUHVsbGV5IGJvbHQgLS0+CiAgPHBhdGggZD0iTSA0ODAsMzIyIEwgNDg1LDMzMCBMIDQ3NSwzMzAgWiIgZmlsbD0iIzAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMzAsIDQ4MCwgMzUwKSIgLz4KICA8cGF0aCBkPSJNIDQ4MCwzMjIgTCA0ODUsMzMwIEwgNDc1LDMzMCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDE1MCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDIxMCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDI3MCwgNDgwLCAzNTApIiAvPgogIDxwYXRoIGQ9Ik0gNDgwLDMyMiBMIDQ4NSwzMzAgTCA0NzUsMzMwIFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDMzMCwgNDgwLCAzNTApIiAvPgoKICA8IS0tIExvd2VyIEpvY2tleSBXaGVlbCAoVGVuc2lvbiBQdWxsZXkpIC0tPgogIDxjaXJjbGUgY3g9IjUxMCIgY3k9IjUwMCIgcj0iMzIiIGZpbGw9IiMyMjIiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDxjaXJjbGUgY3g9IjUxMCIgY3k9IjUwMCIgcj0iMTAiIGZpbGw9IiM5OTkiIC8+IDwhLS0gUHVsbGV5IGJvbHQgLS0+CiAgPHBhdGggZD0iTSA1MTAsNDY4IEwgNTE2LDQ3OCBMIDUwNCw0NzggWiIgZmlsbD0iIzAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoMCwgNTEwLCA1MDApIiAvPgogIDxwYXRoIGQ9Ik0gNTEwLDQ2OCBMIDUxNiw0NzggTCA1MDQsNDc4IFoiIGZpbGw9IiMwMDAiIHRyYW5zZm9ybT0icm90YXRlKDQ1LCA1MTAsIDUwMCkiIC8+CiAgPHBhdGggZD0iTSA1MTAsNDY4IEwgNTE2LDQ3OCBMIDUwNCw0NzggWiIgZmlsbD0iIzAwMCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgxODAsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgyMjUsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAsIDUxMCwgNTAwKSIgLz4KICA8cGF0aCBkPSJNIDUxMCw0NjggTCA1MTYsNDc4IEwgNTA0LDQ3OCBaIiBmaWxsPSIjMDAwIiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUsIDUxMCwgNTAwKSIgLz4KCiAgPCEtLSBPdXRlciBDYWdlIFBsYXRlIChQYXJ0aWFsKSAtLT4KICA8cGF0aCBkPSJNIDQ2MCwzMzAgTCA0NDAsMzUwIEwgNTEwLDU0MCBMIDUzNSw1MjAgWiIgZmlsbD0iIzU1NSIgZmlsbC1vcGFjaXR5PSIwLjgiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSIxIiAvPgoKICA8IS0tIE51bWJlcmVkIE1hcmtlcnMgLS0+CiAgPCEtLSBNYXJrZXIgMTogUGFyYWxsZWwgTGlua2FnZSAtLT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iNDAwIiB5PSIyNDAiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IEhpZ2ggTGltaXQgU2NyZXcgLS0+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMTUwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjYwMCIgeT0iMTUwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBMb3cgTGltaXQgU2NyZXcgLS0+CiAgPGNpcmNsZSBjeD0iNjAwIiBjeT0iMjEwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjYwMCIgeT0iMjEwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj4zPC90ZXh0PgoKICA8IS0tIE1hcmtlciA0OiBCYXJyZWwgQWRqdXN0ZXIgLS0+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMTgwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjE2MCIgeT0iMTgwIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj40PC90ZXh0PgoKICA8IS0tIE1hcmtlciA1OiBKb2NrZXkgV2hlZWxzIC0tPgogIDxjaXJjbGUgY3g9IjQ4MCIgY3k9IjQ4MCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI0ODAiIHk9IjQ4MCIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCI+NTwvdGV4dD4KPC9zdmc+",
+          "instruction": "Label the key components of the rear derailleur system used for indexing and range management.",
+          "targets": [
+            {
+              "id": "target1",
+              "x_pct": 50.0,
+              "y_pct": 40.0,
+              "correct_label": "Parallel Linkage"
+            },
+            {
+              "id": "target2",
+              "x_pct": 75.0,
+              "y_pct": 25.0,
+              "correct_label": "High Limit Screw"
+            },
+            {
+              "id": "target3",
+              "x_pct": 75.0,
+              "y_pct": 35.0,
+              "correct_label": "Low Limit Screw"
+            },
+            {
+              "id": "target4",
+              "x_pct": 20.0,
+              "y_pct": 30.0,
+              "correct_label": "Barrel Adjuster"
+            },
+            {
+              "id": "target5",
+              "x_pct": 60.0,
+              "y_pct": 80.0,
+              "correct_label": "Jockey Wheels"
+            }
+          ],
+          "word_bank": [
+            "Parallel Linkage",
+            "High Limit Screw",
+            "Low Limit Screw",
+            "Barrel Adjuster",
+            "Jockey Wheels",
+            "B-Gap Screw",
+            "Quick Release"
+          ]
+        },
+        {
+          "type": "mcq",
+          "question": "A rider finds that their chain is making a rubbing noise against the next larger cog while in the middle of the cassette. How should they adjust the barrel adjuster?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Turn it anti-clockwise to increase cable tension."
+            },
+            {
+              "id": "b",
+              "text": "Turn it clockwise to decrease cable tension."
+            },
+            {
+              "id": "c",
+              "text": "Tighten the High Limit (H) screw."
+            },
+            {
+              "id": "d",
+              "text": "Loosen the Low Limit (L) screw."
+            }
+          ],
+          "correct_id": "b",
+          "explanation": "If the chain is rubbing against a larger cog, the derailleur is being pulled too far inward, meaning the cable tension is too high. Turning the barrel adjuster clockwise (b) reduces cable tension. Limit screws (c and d) do not affect middle-gear alignment."
+        }
+      ]
+    },
+    {
+      "id": "limit-screws",
+      "title": "Limit Screws: The Safety Guards",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## The Role of Limit Screws\n\nWhile indexing handles the precision of shifting between gears, **Limit Screws** act as physical boundaries for the derailleur's range of motion. They are stop-bolts that prevent the chain from leaving the cassette entirely.\n\n### High (H) Limit Screw\n- **Function:** Restricts the outward travel of the derailleur.\n- **Risk:** If set too loose, the chain can jump off the smallest cog and wedge between the frame's dropout and the cassette, potentially damaging the frame.\n\n### Low (L) Limit Screw\n- **Function:** Restricts the inward travel of the derailleur toward the wheel.\n- **Risk:** If set too loose, the derailleur can shift the chain over the largest cog and directly into the spinning spokes. This is a **catastrophic failure** that often results in a broken derailleur, snapped spokes, and a crashed rider.\n\n### Common Diagnostic Errors\nMany novice mechanics attempt to fix skipping in the middle of the cassette by turning limit screws. This is a mistake. Limit screws **only** affect the extreme ends of the derailleur's path. If your gears are skipping on the 4th or 5th cog, the issue is cable tension or a bent derailleur hanger, not the limit screws."
+        },
+        {
+          "type": "mcq",
+          "question": "Under what circumstance would you adjust the Low (L) limit screw?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The chain is hesitating to shift from the 3rd to the 4th cog."
+            },
+            {
+              "id": "b",
+              "text": "The chain falls off the smallest cog into the frame."
+            },
+            {
+              "id": "c",
+              "text": "The chain is jumping past the largest cog into the spokes."
+            },
+            {
+              "id": "d",
+              "text": "The shifter feels too stiff when moving to a harder gear."
+            }
+          ],
+          "correct_id": "c",
+          "explanation": "The Low (L) screw prevents over-shifting past the largest cog into the spokes (c). The High (H) screw handles the smallest cog (b), and middle-gear indexing is handled by the barrel adjuster (a)."
+        }
+      ]
+    },
+    {
+      "id": "chain-wear",
+      "title": "Drivetrain Wear and Elongation",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "A common term in bike shops is chain stretch, but it is a bit of a misnomer. Bicycle chains are made of steel, and they do not actually stretch like a rubber band under the force of your legs. Instead, what we are seeing is elongation due to wear. Inside every link of your chain, there are pins and bushings. As you ride, especially in grit or mud, these metal components grind against each other. Over thousands of revolutions, this friction wears down the surface of the pins and the internal diameter of the bushings. This creates microscopic gaps at every single link. When you multiply those tiny gaps across a chain with over one hundred links, the total length of the chain increases. This is critical because the teeth on your cassette and chainrings are designed to mesh with a specific chain pitch, which is the distance between pins. The industry standard is exactly zero point five inches from pin center to pin center. When a chain elongates, it no longer sits deep in the valley between the teeth. Instead, it rides higher up on the tooth profile. This concentrates all the force of your pedaling onto the tips of the teeth rather than distributing it. If you catch this early, you only need to replace the chain. If you wait too long, the chain will actually reshape the cassette teeth into what we call a shark fin profile. At that point, putting a new chain on will result in the chain skipping under load, because the new chain's pitch doesn't match the deformed teeth of the old cassette.",
+          "audio_path": "audio/seg03_blk00.mp3",
+          "transcript": "A common term in bike shops is chain stretch, but it is a bit of a misnomer. Bicycle chains are made of steel, and they do not actually stretch like a rubber band under the force of your legs. Instead, what we are seeing is elongation due to wear. Inside every link of your chain, there are pins and bushings. As you ride, especially in grit or mud, these metal components grind against each other. Over thousands of revolutions, this friction wears down the surface of the pins and the internal diameter of the bushings. This creates microscopic gaps at every single link. When you multiply those tiny gaps across a chain with over one hundred links, the total length of the chain increases. This is critical because the teeth on your cassette and chainrings are designed to mesh with a specific chain pitch, which is the distance between pins. The industry standard is exactly zero point five inches from pin center to pin center. When a chain elongates, it no longer sits deep in the valley between the teeth. Instead, it rides higher up on the tooth profile. This concentrates all the force of your pedaling onto the tips of the teeth rather than distributing it. If you catch this early, you only need to replace the chain. If you wait too long, the chain will actually reshape the cassette teeth into what we call a shark fin profile. At that point, putting a new chain on will result in the chain skipping under load, because the new chain's pitch doesn't match the deformed teeth of the old cassette."
+        },
+        {
+          "type": "image_task",
+          "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkNGQ0ZDIiAvPgoKICA8IS0tIERlZmluaXRpb25zIGZvciBncmFkaWVudHMgYW5kIHNoYWRvd3MgLS0+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1ldGFsLWdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2JkYzNjNyIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5NWE1YTYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdmOGM4ZCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBpbi1ncmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3ZjhjOGQiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZWNmMGYxIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5NWE1YTYiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJob2xlLXNoYWRvdyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSI3MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMzMzM7IHN0b3Atb3BhY2l0eTowLjMiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzMzMzsgc3RvcC1vcGFjaXR5OjAiIC8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KCiAgPCEtLSBDaGFpbiBMaW5rIENvbXBvbmVudHMgLSBCYWNrIFBsYXRlcyAtLT4KICA8IS0tIEJhY2sgSW5uZXIgUGxhdGUgLS0+CiAgPHJlY3QgeD0iMTAwIiB5PSIyMzAiIHdpZHRoPSIzNjAiIGhlaWdodD0iMTQwIiByeD0iNzAiIGZpbGw9IiM3ZjhjOGQiIHN0cm9rZT0iIzM0NDk1ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDwhLS0gQmFjayBPdXRlciBQbGF0ZSAtLT4KICA8cmVjdCB4PSIzNDAiIHk9IjIxMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIxODAiIHJ4PSI5MCIgZmlsbD0iIzk1YTVhNiIgc3Ryb2tlPSIjMmMzZTUwIiBzdHJva2Utd2lkdGg9IjIiIC8+CgogIDwhLS0gVGhlIEpvaW50IEFzc2VtYmx5IGF0ICg0MDAsIDMwMCkgLS0+CiAgCiAgPCEtLSBSb2xsZXIgLS0+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjMwMCIgcng9IjY1IiByeT0iNjUiIGZpbGw9IiM1ZDZkN2UiIHN0cm9rZT0iIzJjM2U1MCIgc3Ryb2tlLXdpZHRoPSIxLjUiIC8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjMwMCIgcng9IjU1IiByeT0iNTUiIGZpbGw9InVybCgjbWV0YWwtZ3JhZCkiIHN0cm9rZT0iIzM0NDk1ZSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIAogIDwhLS0gUGluICh2aXNpYmxlIGluIGNlbnRlcikgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIyOCIgZmlsbD0iIzJjM2U1MCIgLz4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjI1IiBmaWxsPSJ1cmwoI3Bpbi1ncmFkKSIgc3Ryb2tlPSIjMzQ0OTVlIiBzdHJva2Utd2lkdGg9IjEiIC8+CgogIDwhLS0gRnJvbnQgUGxhdGVzIChDdXRhd2F5IHN0eWxlIHRvIHNob3cgaW50ZXJuYWwgaW50ZXJhY3Rpb24pIC0tPgogIAogIDwhLS0gSW5uZXIgUGxhdGUgKExlZnQpIC0tPgogIDxwYXRoIGQ9Ik0gMTAwIDIzMCBBIDcwIDcwIDAgMCAxIDI0MCAyMzAgTCAyNDAgMzcwIEEgNzAgNzAgMCAwIDEgMTAwIDM3MCBaIiBmaWxsPSIjOTVhNWE2IiBzdHJva2U9IiMzNDQ5NWUiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC45IiAvPgogIDxyZWN0IHg9IjEwMCIgeT0iMjMwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE0MCIgcng9IjcwIiBmaWxsPSIjYmRjM2M3IiBzdHJva2U9IiMzNDQ5NWUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICAKICA8IS0tIE91dGVyIFBsYXRlIChSaWdodCkgLS0+CiAgPHBhdGggZD0iTSA3MDAgMjEwIEEgOTAgOTAgMCAwIDAgNTYwIDIxMCBMIDU2MCAzOTAgQSA5MCA5MCAwIDAgMCA3MDAgMzkwIFoiIGZpbGw9IiM3ZjhjOGQiIHN0cm9rZT0iIzJjM2U1MCIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjkiIC8+CiAgPHJlY3QgeD0iNTIwIiB5PSIyMTAiIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iOTAiIGZpbGw9IiM5NWE1YTYiIHN0cm9rZT0iIzJjM2U1MCIgc3Ryb2tlLXdpZHRoPSIyIiAvPgoKICA8IS0tIFN1YnRsZSBkZXRhaWxzIHRvIHNob3cgYXNzZW1ibHkgZGVwdGggLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMiIgc3Ryb2tlLXdpZHRoPSIxIiAvPgoKICA8IS0tIE1hcmtlciAxOiBQaW4gKENlbnRlcikgLS0+CiAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIxNCIgZmlsbD0iI0M0NjIyRCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDx0ZXh0IHg9IjQwMCIgeT0iMzA1IiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+CgogIDwhLS0gTWFya2VyIDI6IFJvbGxlciAoU3VyZmFjZSBvZiB0aGUgY3lsaW5kZXIpIC0tPgogIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjMzMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSIzNjAiIHk9IjMzNSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgoKICA8IS0tIE1hcmtlciAzOiBJbm5lciBQbGF0ZSAoVGhlIHBsYXRlIHRvIHRoZSBsZWZ0KSAtLT4KICA8Y2lyY2xlIGN4PSIyNDAiIGN5PSIzMDAiIHI9IjE0IiBmaWxsPSIjQzQ2MjJEIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHRleHQgeD0iMjQwIiB5PSIzMDUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KCiAgPCEtLSBNYXJrZXIgNDogT3V0ZXIgUGxhdGUgKFRoZSBwbGF0ZSB0byB0aGUgcmlnaHQpIC0tPgogIDxjaXJjbGUgY3g9IjU2MCIgY3k9IjMwMCIgcj0iMTQiIGZpbGw9IiNDNDYyMkQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8dGV4dCB4PSI1NjAiIHk9IjMwNSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0Pgo8L3N2Zz4=",
+          "instruction": "Identify the internal components of a chain link that contribute to 'stretch' through friction and wear.",
+          "targets": [
+            {
+              "id": "t1",
+              "x_pct": 50.0,
+              "y_pct": 50.0,
+              "correct_label": "Pin"
+            },
+            {
+              "id": "t2",
+              "x_pct": 45.0,
+              "y_pct": 55.0,
+              "correct_label": "Roller"
+            },
+            {
+              "id": "t3",
+              "x_pct": 30.0,
+              "y_pct": 50.0,
+              "correct_label": "Inner Plate"
+            },
+            {
+              "id": "t4",
+              "x_pct": 70.0,
+              "y_pct": 50.0,
+              "correct_label": "Outer Plate"
+            }
+          ],
+          "word_bank": [
+            "Pin",
+            "Roller",
+            "Inner Plate",
+            "Outer Plate",
+            "Jockey Cog",
+            "Cassette Tooth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maintenance-thresholds",
+      "title": "Failure Prediction and Replacement",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## Wear Thresholds for Field Maintenance\n\nFor riders in remote areas, such as the Great Divide Mountain Bike Route, understanding when a drivetrain will fail is a survival skill. We measure elongation as a percentage of the original length.\n\n| Elongation % | Action Required | Expected Outcome |\n| :--- | :--- | :--- |\n| **0.5%** | Replace Chain | Preserves life of 11/12-speed cassettes. |\n| **0.75%** | Replace Chain Immediately | Cassette likely worn; monitor for skipping. |\n| **1.0% +** | Replace Chain & Cassette | \"Point of no return\"; a new chain will not mesh. |\n\n### The \"Shark Fin\" Test\nVisually inspect the cassette teeth. \n1. **New Teeth:** Symmetrical, flat-topped or slightly chamfered.\n2. **Worn Teeth:** The trailing edge (the side the chain pulls against) is scooped out. The tooth looks like a breaking wave or a **shark fin**.\n\n**Field Tip:** If you are mid-expedition and your chain is at $1.0\\%$ but not skipping, **do not** replace just the chain. The old chain and old cassette have \"worn together.\" Adding a new chain to a $1.0\\%$ worn cassette will cause immediate skipping under load, rendering the bike unrideable on climbs."
+        },
+        {
+          "type": "essay",
+          "prompt": "You are 500 miles into a 2,000-mile bikepacking trip. You measure your chain and find $0.8\\%$ elongation. Your spare chain is in your pack, but you do not have a spare cassette. Explain your decision-making process: do you replace the chain now or wait? Justify your answer based on mechanical principles.",
+          "min_words": 150,
+          "max_words": 400,
+          "rubric": "1. Identification of the 0.75% threshold as a critical decision point (20 pts). 2. Analysis of the risk of chain skipping if a new chain is introduced to a worn cassette (30 pts). 3. Discussion of 'wearing together' vs. preventive maintenance (30 pts). 4. Clear logical conclusion for the specific scenario (20 pts)."
+        }
+      ]
+    },
+    {
+      "id": "lubricant-chemistry",
+      "title": "Lubricant Chemistry and Environment",
+      "blocks": [
+        {
+          "type": "audio",
+          "text": "The final piece of the drivetrain puzzle is lubrication. Lubricants serve two main purposes: reducing the metal on metal friction between pins and bushings, and preventing oxidation or rust. Choosing the right lubricant is entirely dependent on your environment. Wet lubricants are high viscosity synthetic oils with additives. They are hydrophobic, meaning they repel water, and they do not evaporate. This makes them essential for riding in rain, mud, or river crossings. However, their tackiness is a double edged sword. In dry, dusty conditions, a wet lube acts like a magnet for grit, creating an abrasive paste that actually accelerates wear. On the other hand, dry lubricants consist of a solid, like Teflon or wax, dissolved in a volatile carrier fluid like alcohol. You apply it wet, the carrier evaporates, and you are left with a dry, waxy film. This is perfect for arid, dusty environments because the dust won't stick. But, as soon as it rains, a dry lube will wash off almost instantly. Finally, there are ceramic and wax emulsions. These are highly efficient because they fill the microscopic imperfections in the metal surfaces. According to industry data, a clean, waxed drivetrain can save you up to fifteen watts of power compared to a dirty one. But remember, wax requires a perfectly clean, chemically degreased chain to bond. If you apply wax over old oil, it will simply flake off.",
+          "audio_path": "audio/seg05_blk00.mp3",
+          "transcript": "The final piece of the drivetrain puzzle is lubrication. Lubricants serve two main purposes: reducing the metal on metal friction between pins and bushings, and preventing oxidation or rust. Choosing the right lubricant is entirely dependent on your environment. Wet lubricants are high viscosity synthetic oils with additives. They are hydrophobic, meaning they repel water, and they do not evaporate. This makes them essential for riding in rain, mud, or river crossings. However, their tackiness is a double edged sword. In dry, dusty conditions, a wet lube acts like a magnet for grit, creating an abrasive paste that actually accelerates wear. On the other hand, dry lubricants consist of a solid, like Teflon or wax, dissolved in a volatile carrier fluid like alcohol. You apply it wet, the carrier evaporates, and you are left with a dry, waxy film. This is perfect for arid, dusty environments because the dust won't stick. But, as soon as it rains, a dry lube will wash off almost instantly. Finally, there are ceramic and wax emulsions. These are highly efficient because they fill the microscopic imperfections in the metal surfaces. According to industry data, a clean, waxed drivetrain can save you up to fifteen watts of power compared to a dirty one. But remember, wax requires a perfectly clean, chemically degreased chain to bond. If you apply wax over old oil, it will simply flake off."
+        },
+        {
+          "type": "quiz",
+          "title": "Summary quiz",
+          "questions": [
+            {
+              "type": "mcq",
+              "question": "Which lubricant is best suited for a multi-day trip through a rainforest?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "PTFE-based Dry Lube"
+                },
+                {
+                  "id": "b",
+                  "text": "High-viscosity Wet Lube"
+                },
+                {
+                  "id": "c",
+                  "text": "Isopropyl Alcohol"
+                },
+                {
+                  "id": "d",
+                  "text": "Standard WD-40"
+                }
+              ],
+              "correct_id": "b",
+              "explanation": "Wet lubes (b) are highly water-resistant and don't wash off in the rain. Dry lubes (a) wash off, alcohol (c) is a cleaner, and WD-40 (d) is a solvent that evaporates too quickly."
+            },
+            {
+              "type": "mcq",
+              "question": "Why is standard WD-40 discouraged as a long-term chain lubricant?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It is too thick and attracts too much grit."
+                },
+                {
+                  "id": "b",
+                  "text": "It reacts chemically with the aluminum of the cassette."
+                },
+                {
+                  "id": "c",
+                  "text": "It is primarily a solvent that strips internal grease and evaporates."
+                },
+                {
+                  "id": "d",
+                  "text": "It increases the wattage loss to over 50 watts."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "WD-40 is a solvent/degreaser. It might clean the chain, but it strips the deep factory grease out of the pins and then evaporates, leaving the metal unprotected."
+            },
+            {
+              "type": "mcq",
+              "question": "What is the primary disadvantage of using a wet lubricant in a desert environment?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It evaporates too quickly in the heat."
+                },
+                {
+                  "id": "b",
+                  "text": "It causes the chain to rust faster in dry air."
+                },
+                {
+                  "id": "c",
+                  "text": "Its tackiness creates an abrasive grinding paste with sand/dust."
+                },
+                {
+                  "id": "d",
+                  "text": "It becomes too thin and loses its lubricating properties."
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "In dry/sandy areas, wet lube's sticky nature traps particulates, creating a paste that wears down the drivetrain much faster than if it were dry."
+            },
+            {
+              "type": "mcq",
+              "question": "According to 'Friction Facts' data, how much power can be lost to a dirty, unlubricated drivetrain?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1-2 watts"
+                },
+                {
+                  "id": "b",
+                  "text": "5-8 watts"
+                },
+                {
+                  "id": "c",
+                  "text": "15-20 watts"
+                },
+                {
+                  "id": "d",
+                  "text": "50-60 watts"
+                }
+              ],
+              "correct_id": "c",
+              "explanation": "Data shows that a dirty drivetrain can lose up to 15-20 watts, whereas a clean/optimized one loses only 3-5 watts."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary_quiz": {
+    "type": "quiz",
+    "title": "Drivetrain Mechanics Mastery Quiz",
+    "questions": [
+      {
+        "type": "mcq",
+        "question": "Calculate the Mechanical Advantage ($MA$) for a rider using a $34t$ chainring and a $34t$ rear cog, with $175mm$ cranks and a $350mm$ wheel radius.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$0.5$"
+          },
+          {
+            "id": "b",
+            "text": "$1.0$"
+          },
+          {
+            "id": "c",
+            "text": "$2.0$"
+          },
+          {
+            "id": "d",
+            "text": "$0.88$"
+          }
+        ],
+        "correct_id": "a",
+        "explanation": "Using $MA = (L_{crank}/r_{wheel}) \\times (T_{rear}/T_{front})$, we get $(175/350) \\times (34/34) = 0.5 \\times 1 = 0.5$."
+      },
+      {
+        "type": "mcq",
+        "question": "If a chain has reached $1.0\\%$ elongation, what is the most likely result of installing a brand-new chain?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The shifting will become perfectly indexed."
+          },
+          {
+            "id": "b",
+            "text": "The chain will skip over the cassette teeth under load."
+          },
+          {
+            "id": "c",
+            "text": "The derailleur limit screws will need to be loosened."
+          },
+          {
+            "id": "d",
+            "text": "The chain pitch will automatically adjust to the cassette."
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "At 1.0% wear, the cassette teeth have been reshaped (profiled). A new chain has a standard 0.5-inch pitch that no longer matches these 'shark fins', causing the chain to skip."
+      },
+      {
+        "type": "mcq",
+        "question": "What physical component causes the indexing problem known as 'cable stretch'?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The steel cable physically elongating like a spring."
+          },
+          {
+            "id": "b",
+            "text": "The teeth of the cassette becoming sharper."
+          },
+          {
+            "id": "c",
+            "text": "Compression of the outer cable housing."
+          },
+          {
+            "id": "d",
+            "text": "Thermal expansion of the derailleur cage."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "While called 'stretch', the issue is actually the compression of the cable housing ends or the seating of the housing into the frame stops, which creates effective slack in the cable."
+      },
+      {
+        "type": "mcq",
+        "question": "To shift the derailleur *closer* to the spokes because it is hesitating to move to the largest cog, how should the barrel adjuster be turned?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clockwise (decreases tension)"
+          },
+          {
+            "id": "b",
+            "text": "Anti-clockwise (increases tension)"
+          },
+          {
+            "id": "c",
+            "text": "Tighten the H-screw"
+          },
+          {
+            "id": "d",
+            "text": "Loosen the B-screw"
+          }
+        ],
+        "correct_id": "b",
+        "explanation": "Anti-clockwise turns increase cable tension, which pulls the derailleur 'inward' toward the wheel (and the larger cogs)."
+      },
+      {
+        "type": "mcq",
+        "question": "A rider's chain is 'profiling' the cassette. This is best described as:",
+        "options": [
+          {
+            "id": "a",
+            "text": "The chain pins becoming smaller through corrosion."
+          },
+          {
+            "id": "b",
+            "text": "The cassette teeth wearing into a symmetrical V-shape."
+          },
+          {
+            "id": "c",
+            "text": "The cassette teeth wearing into an asymmetrical 'shark fin' shape."
+          },
+          {
+            "id": "d",
+            "text": "The derailleur hanger bending toward the frame."
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Profiling refers to the uneven wear on the trailing edge of the cassette teeth caused by an elongated chain, resulting in a hooked, shark-fin appearance."
+      },
+      {
+        "type": "mcq",
+        "question": "Which specific additive is common in wet lubricants to handle high-pressure metal contact?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Heptane carrier fluid"
+          },
+          {
+            "id": "b",
+            "text": "Volatile alcohols"
+          },
+          {
+            "id": "c",
+            "text": "Extreme-Pressure (EP) agents"
+          },
+          {
+            "id": "d",
+            "text": "Water-soluble detergents"
+          }
+        ],
+        "correct_id": "c",
+        "explanation": "Wet lubricants often include Extreme-Pressure (EP) agents to maintain a lubricating film even under the high localized forces found between chain pins and bushings."
+      }
+    ]
+  }
+}
